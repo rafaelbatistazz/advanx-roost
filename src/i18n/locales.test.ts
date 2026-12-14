@@ -21,6 +21,12 @@ describe('locale files', () => {
     expect(Object.keys(ptFlat).sort()).toEqual(Object.keys(enFlat).sort());
   });
 
+  // pt-BR plural rules put 0 in "one" ("0 gravação"); i18next uses <key>_zero first when count is 0.
+  it('have a _zero form for every plural', () => {
+    const missing = Object.keys(ptFlat).filter((key) => key.endsWith('_other') && !(key.replace(/_other$/, '_zero') in ptFlat));
+    expect(missing).toEqual([]);
+  });
+
   it('keep the same interpolation variables', () => {
     const mismatched = Object.keys(enFlat).filter((key) => vars(enFlat[key]).join() !== vars(ptFlat[key] ?? '').join());
     expect(mismatched).toEqual(['pages.admin.Content.searchContenttype']);

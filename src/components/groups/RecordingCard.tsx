@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Play, Trash2, Edit2, Loader2 } from 'lucide-react';
 import { deleteRecording } from '@/services/group';
+import { deleteR2Recording } from '@/services/r2-video';
 import VideoPlayerModal from './VideoPlayerModal';
 import { t, locale } from '@/i18n';
 
@@ -30,7 +31,8 @@ export default function RecordingCard({ recording, canEdit, onDeleted, onEdit }:
 
         try {
             setIsDeleting(true);
-            await deleteRecording(recording.id);
+            // R2 lessons go through the backend so the bucket file is removed too.
+            await (recording.video_platform === 'r2' ? deleteR2Recording(recording.id) : deleteRecording(recording.id));
             onDeleted(recording.id);
         } catch (error) {
             console.error('Error deleting recording:', error);

@@ -1,3 +1,4 @@
+import { t } from '@/i18n';
 import type {
     Profile,
     Showcase,
@@ -84,21 +85,21 @@ export interface ShowcaseStats {
 
 // Category display info
 export const SHOWCASE_CATEGORY_INFO: Record<ShowcaseCategory, { label: string; icon: string; color: string }> = {
-    web_app: { label: 'Web App', icon: 'Globe', color: '#3B82F6' },
-    mobile_app: { label: 'Mobile App', icon: 'Smartphone', color: '#8B5CF6' },
-    saas: { label: 'SaaS', icon: 'Cloud', color: '#06B6D4' },
-    tool: { label: 'Tool', icon: 'Wrench', color: '#F59E0B' },
-    api: { label: 'API', icon: 'Code', color: '#10B981' },
-    website: { label: 'Website', icon: 'Layout', color: '#EC4899' },
-    game: { label: 'Game', icon: 'Gamepad2', color: '#EF4444' },
-    extension: { label: 'Extension', icon: 'Puzzle', color: '#84CC16' },
-    other: { label: 'Other', icon: 'Package', color: '#6B7280' },
+    web_app: { label: t('types.showcase.category.webApp'), icon: 'Globe', color: '#3B82F6' },
+    mobile_app: { label: t('types.showcase.category.mobileApp'), icon: 'Smartphone', color: '#8B5CF6' },
+    saas: { label: t('types.showcase.category.saas'), icon: 'Cloud', color: '#06B6D4' },
+    tool: { label: t('types.showcase.category.tool'), icon: 'Wrench', color: '#F59E0B' },
+    api: { label: t('types.showcase.category.api'), icon: 'Code', color: '#10B981' },
+    website: { label: t('types.showcase.category.website'), icon: 'Layout', color: '#EC4899' },
+    game: { label: t('types.showcase.category.game'), icon: 'Gamepad2', color: '#EF4444' },
+    extension: { label: t('types.showcase.category.extension'), icon: 'Puzzle', color: '#84CC16' },
+    other: { label: t('types.showcase.category.other'), icon: 'Package', color: '#6B7280' },
 };
 
 // Status display info
 export const SHOWCASE_STATUS_INFO: Record<ShowcaseStatus, { label: string; color: string; bgColor: string }> = {
-    pending: { label: 'Pending Review', color: 'text-yellow-600', bgColor: 'bg-yellow-100' },
-    approved: { label: 'Approved', color: 'text-green-600', bgColor: 'bg-green-100' },
-    rejected: { label: 'Rejected', color: 'text-red-600', bgColor: 'bg-red-100' },
-    featured: { label: 'Featured', color: 'text-purple-600', bgColor: 'bg-purple-100' },
+    pending: { label: t('types.showcase.status.pendingReview'), color: 'text-yellow-600', bgColor: 'bg-yellow-100' },
+    approved: { label: t('types.showcase.status.approved'), color: 'text-green-600', bgColor: 'bg-green-100' },
+    rejected: { label: t('types.showcase.status.rejected'), color: 'text-red-600', bgColor: 'bg-red-100' },
+    featured: { label: t('types.showcase.status.featured'), color: 'text-purple-600', bgColor: 'bg-purple-100' },
 };

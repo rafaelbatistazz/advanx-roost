@@ -57,7 +57,9 @@
         "refunded": "Reembolsada",
         "subscriptionNoLongerActivePlease": "Sua assinatura não está mais ativa. Renove para continuar acessando a comunidade.",
         "daysLeft_one": "{{count}} dia restante",
-        "daysLeft_other": "{{count}} dias restantes"
+        "daysLeft_other": "{{count}} dias restantes",
+        "daysRemaining_zero": " ({{count}} dias restantes)",
+        "daysLeft_zero": "{{count}} dias restantes"
       }
     },
     "events": {
@@ -177,7 +179,8 @@
         "cancel": "Cancelar",
         "submitting": "Enviando...",
         "imagesAttached_one": "{{count}} imagem anexada",
-        "imagesAttached_other": "{{count}} imagens anexadas"
+        "imagesAttached_other": "{{count}} imagens anexadas",
+        "imagesAttached_zero": "{{count}} imagens anexadas"
       }
     },
     "feed": {
@@ -219,7 +222,9 @@
         "hideReplies_one": "Ocultar {{count}} resposta",
         "hideReplies_other": "Ocultar {{count}} respostas",
         "showReplies_one": "Mostrar {{count}} resposta",
-        "showReplies_other": "Mostrar {{count}} respostas"
+        "showReplies_other": "Mostrar {{count}} respostas",
+        "hideReplies_zero": "Ocultar {{count}} respostas",
+        "showReplies_zero": "Mostrar {{count}} respostas"
       },
       "CommentSection": {
         "addComment": "Adicionar comentário",
@@ -227,7 +232,8 @@
         "noCommentsYetFirstComment": "Ainda não há comentários. Seja o primeiro a comentar!",
         "loadAllComments": "Ver todos os comentários",
         "commentCount_one": "{{count}} comentário",
-        "commentCount_other": "{{count}} comentários"
+        "commentCount_other": "{{count}} comentários",
+        "commentCount_zero": "{{count}} comentários"
       },
       "CreatePostModal": {
         "fileNameTooLargeMaximum": "O arquivo {{name}} é grande demais. O tamanho máximo é 10 MB.",
@@ -248,7 +254,8 @@
         "saveChanges": "Salvar alterações",
         "post": "Publicar",
         "imagesAttached_one": "{{count}} imagem anexada",
-        "imagesAttached_other": "{{count}} imagens anexadas"
+        "imagesAttached_other": "{{count}} imagens anexadas",
+        "imagesAttached_zero": "{{count}} imagens anexadas"
       },
       "MediaGallery": {
         "more": "mais",
@@ -284,7 +291,8 @@
         "react": "Reagir",
         "comment": "Comentar",
         "reactionCount_one": "{{count}} reação",
-        "reactionCount_other": "{{count}} reações"
+        "reactionCount_other": "{{count}} reações",
+        "reactionCount_zero": "{{count}} reações"
       },
       "PostFeed": {
         "sureWantDeletePost": "Tem certeza de que deseja excluir esta publicação?",
@@ -298,7 +306,8 @@
         "noPostsYet": "Ainda não há publicações",
         "firstShareSomethingCommunity": "Seja o primeiro a compartilhar algo com a comunidade!",
         "showNewPosts_one": "Mostrar {{count}} nova publicação",
-        "showNewPosts_other": "Mostrar {{count}} novas publicações"
+        "showNewPosts_other": "Mostrar {{count}} novas publicações",
+        "showNewPosts_zero": "Mostrar {{count}} novas publicações"
       },
       "ReactorListModal": {
         "like": "Curtir",
@@ -345,7 +354,8 @@
         "describeWhatVideoCovers": "Descreva o que este vídeo aborda...",
         "cancel": "Cancelar",
         "saving": "Salvando...",
-        "saveChanges": "Salvar alterações"
+        "saveChanges": "Salvar alterações",
+        "videoUrlPlaceholder": "https://youtube.com/watch?v=... ou https://vimeo.com/..."
       },
       "CreateGroupModal": {
         "urlAlreadyTaken": "Esta URL já está em uso",
@@ -404,7 +414,8 @@
         "download": "Baixar",
         "delete": "Excluir",
         "filesUploaded_one": "{{count}} arquivo enviado",
-        "filesUploaded_other": "{{count}} arquivos enviados"
+        "filesUploaded_other": "{{count}} arquivos enviados",
+        "filesUploaded_zero": "{{count}} arquivos enviados"
       },
       "GroupCard": {
         "premium": "Premium",
@@ -415,7 +426,8 @@
         "joinClassroom": "Entrar no curso",
         "upgradeJoin": "Faça upgrade para entrar",
         "memberCount_one": "{{count}} membro",
-        "memberCount_other": "{{count}} membros"
+        "memberCount_other": "{{count}} membros",
+        "memberCount_zero": "{{count}} membros"
       },
       "GroupHeader": {
         "settings": "Configurações",
@@ -450,13 +462,14 @@
         "titleZ2": "Título Z-A",
         "addRecording": "Adicionar gravação",
         "noRecordingsYet": "Ainda não há gravações",
-        "shareYoutubeVimeoVideosStudents": "Compartilhe vídeos do YouTube ou do Vimeo com seus alunos.",
+        "shareYoutubeVimeoVideosStudents": "Compartilhe vídeos do YouTube, do Vimeo ou do Cloudflare R2 com seus alunos.",
         "courseRecordingsWillAppearHere": "As gravações do curso aparecerão aqui quando os instrutores publicarem.",
         "addFirstRecording": "Adicionar a primeira gravação",
         "showing": "Mostrando",
         "lengthRecordings": "de {{length}} gravações",
         "recordingsAvailable_one": "{{count}} gravação disponível",
-        "recordingsAvailable_other": "{{count}} gravações disponíveis"
+        "recordingsAvailable_other": "{{count}} gravações disponíveis",
+        "recordingsAvailable_zero": "{{count}} gravações disponíveis"
       },
       "MarkdownPreviewModal": {
         "failedFetchFile": "Não foi possível buscar o arquivo",
@@ -489,7 +502,8 @@
         "cancel": "Cancelar",
         "uploading": "Enviando...",
         "uploadFiles_one": "Enviar {{count}} arquivo",
-        "uploadFiles_other": "Enviar {{count}} arquivos"
+        "uploadFiles_other": "Enviar {{count}} arquivos",
+        "uploadFiles_zero": "Enviar {{count}} arquivos"
       },
       "VideoPlayerModal": {
         "closeVideo": "Fechar vídeo"
@@ -559,7 +573,8 @@
           "courseModulesWillAppearHere": "Os módulos do curso aparecerão aqui quando os instrutores publicarem.",
           "createFirstModule": "Criar o primeiro módulo",
           "modulesAvailable_one": "{{count}} módulo disponível",
-          "modulesAvailable_other": "{{count}} módulos disponíveis"
+          "modulesAvailable_other": "{{count}} módulos disponíveis",
+          "modulesAvailable_zero": "{{count}} módulos disponíveis"
         }
       },
       "R2RecordingModal": {
@@ -583,6 +598,11 @@
       },
       "R2VideoPlayer": {
         "videoUnavailable": "Vídeo indisponível"
+      },
+      "groupTabsConfig": {
+        "feed": "Mural",
+        "assets": "Materiais",
+        "recordings": "Gravações"
       }
     },
     "leaderboard": {
@@ -753,6 +773,20 @@
         "closeNavigation": "Fechar menu",
         "openNavigation": "Abrir menu",
         "mobileNavigation": "Menu de navegação"
+      },
+      "items": {
+        "home": "Início",
+        "explore": "Explorar",
+        "classrooms": "Cursos",
+        "showcase": "Vitrine",
+        "calendar": "Agenda",
+        "members": "Membros",
+        "leaderboard": "Ranking",
+        "messages": "Mensagens",
+        "liveRoom": "Sala ao vivo",
+        "activations": "Ativações",
+        "roadmapIssues": "Roadmap e erros",
+        "guide": "Guia"
       }
     },
     "notifications": {
@@ -792,7 +826,8 @@
         "premium": "(Premium)",
         "memberCount_one": "{{count}} membro",
         "memberCount_other": "{{count}} membros",
-        "search3": "Buscar..."
+        "search3": "Buscar...",
+        "memberCount_zero": "{{count}} membros"
       }
     },
     "settings": {
@@ -1047,7 +1082,8 @@
       "submitRequest": "Enviar solicitação",
       "activationsRemaining_one": "{{count}} ativação restante este mês",
       "activationsRemaining_other": "{{count}} ativações restantes este mês",
-      "downloadUnavailable": "Este download está indisponível ou você não tem mais acesso."
+      "downloadUnavailable": "Este download está indisponível ou você não tem mais acesso.",
+      "activationsRemaining_zero": "{{count}} ativações restantes este mês"
     },
     "Calendar": {
       "calendar": "Agenda",
@@ -1062,7 +1098,7 @@
     },
     "Explore": {
       "about": "Sobre",
-      "welcome": "Boas-vindas a",
+      "welcome": "{{name}}: boas-vindas!",
       "members": "Membros",
       "online": "Online",
       "topContributors": "Quem mais participa",
@@ -1339,7 +1375,7 @@
     },
     "Home": {
       "about": "Sobre",
-      "welcome": "Boas-vindas a",
+      "welcome": "{{name}}: boas-vindas!",
       "members": "Membros",
       "online": "Online",
       "topContributors": "Quem mais participa",
@@ -1347,7 +1383,8 @@
       "join": "Entrar",
       "welcomeBack": "Olá de novo,",
       "exploreFeedMeetMembersFind": "Explore o feed, conheça os membros e encontre seu próximo curso.",
-      "whatWouldLikeShareCommunity": "O que você quer compartilhar com a comunidade hoje?"
+      "whatWouldLikeShareCommunity": "O que você quer compartilhar com a comunidade hoje?",
+      "there": "você"
     },
     "Leaderboard": {
       "classroomNotFound": "Curso não encontrado",
@@ -1435,7 +1472,9 @@
       "commentCount_one": "{{count}} comentário",
       "commentCount_other": "{{count}} comentários",
       "reactionCount_one": "{{count}} reação",
-      "reactionCount_other": "{{count}} reações"
+      "reactionCount_other": "{{count}} reações",
+      "commentCount_zero": "{{count}} comentários",
+      "reactionCount_zero": "{{count}} reações"
     },
     "Profile": {
       "userNotFound": "Usuário não encontrado",
@@ -1574,7 +1613,8 @@
       "loading": "Carregando...",
       "loadMore": "Carregar mais",
       "projectsFound_one": "{{count}} projeto encontrado",
-      "projectsFound_other": "{{count}} projetos encontrados"
+      "projectsFound_other": "{{count}} projetos encontrados",
+      "projectsFound_zero": "{{count}} projetos encontrados"
     },
     "ShowcaseDetail": {
       "showcaseNotFound": "Projeto não encontrado",
@@ -1596,7 +1636,8 @@
       "nextProjectImage": "Próxima imagem do projeto",
       "imageValue": "Imagem {{value}}",
       "reviewCount_one": "{{count}} avaliação",
-      "reviewCount_other": "{{count}} avaliações"
+      "reviewCount_other": "{{count}} avaliações",
+      "reviewCount_zero": "{{count}} avaliações"
     },
     "ShowcaseSubmit": {
       "pleaseUploadImageFile": "Envie um arquivo de imagem",
@@ -1754,7 +1795,8 @@
         "adminNotes": "Notas do admin",
         "processing": "Processando...",
         "activationsPerMonth_one": "{{count}} ativação/mês",
-        "activationsPerMonth_other": "{{count}} ativações/mês"
+        "activationsPerMonth_other": "{{count}} ativações/mês",
+        "activationsPerMonth_zero": "{{count}} ativações/mês"
       },
       "Announcements": {
         "info": "Informação",
@@ -2127,7 +2169,10 @@
         "ifBelieveWasMistakePlease": "Se você acha que houve um engano, fale com o suporte.",
         "signOut": "Sair",
         "minuteCount_one": "{{count}} minuto",
-        "minuteCount_other": "{{count}} minutos"
+        "minuteCount_other": "{{count}} minutos",
+        "dayCount_zero": "{{count}} dias",
+        "hourCount_zero": "{{count}} horas",
+        "minuteCount_zero": "{{count}} minutos"
       },
       "ConfirmEmail": {
         "failedResendEmail": "Não foi possível reenviar o e-mail",
@@ -2288,8 +2333,13 @@
         "checking": "Verificando...",
         "checkSubscriptionStatus": "Verificar status da assinatura",
         "alreadyPurchasedClickCheckSubscription": "Já assinou? Clique em \"Verificar status da assinatura\" para atualizar. Se o problema continuar, fale com o suporte.",
-        "signOut": "Sair"
-      }
+        "signOut": "Sair",
+        "daysRemaining_zero": "{{count}} dias restantes",
+        "hoursRemaining_zero": "{{count}} horas restantes"
+      },
+      "emailPlaceholder": "voce@exemplo.com",
+      "showPassword": "Mostrar senha",
+      "hidePassword": "Ocultar senha"
     }
   },
   "services": {
@@ -2366,5 +2416,41 @@
     "defaultName": "Comunidade",
     "defaultTagline": "Aprender, criar e crescer juntos",
     "defaultDescription": "Comunidade para aprender e crescer junto"
+  },
+  "types": {
+    "showcase": {
+      "category": {
+        "webApp": "Aplicativo web",
+        "mobileApp": "Aplicativo móvel",
+        "saas": "SaaS",
+        "tool": "Ferramenta",
+        "api": "API",
+        "website": "Site",
+        "game": "Jogo",
+        "extension": "Extensão",
+        "other": "Outro"
+      },
+      "status": {
+        "pendingReview": "Aguardando análise",
+        "approved": "Aprovado",
+        "rejected": "Recusado",
+        "featured": "Destaque"
+      }
+    },
+    "featureRequest": {
+      "status": {
+        "underReview": "Em análise",
+        "planned": "Planejado",
+        "inProgress": "Em andamento",
+        "released": "Lançado",
+        "declined": "Recusado",
+        "duplicate": "Duplicado"
+      },
+      "type": {
+        "feature": "Recurso",
+        "bug": "Erro",
+        "improvement": "Melhoria"
+      }
+    }
   }
 }

@@ -73,7 +73,7 @@ curl -s "${H[@]}" -X PATCH $ROOST/api/v1/manage/modules/<moduleId> -d '{"title":
 | DELETE | `/recordings/:recordingId` | — apaga só esta aula (e os comentários/conclusões dela) |
 
 `video_platform` e `video_id` saem do `video_url`, com as mesmas regras do formulário do Roost. Sem `thumbnail_url`, usa a miniatura do YouTube/Vimeo.
-Aula com vídeo no R2 (`video_platform = 'r2'`): `PATCH` com `video_url` responde `409` (trocar o link deixaria o arquivo órfão no R2); apague a aula e crie outra.
+Aula com vídeo no R2 (`video_platform = 'r2'`): `PATCH` com `video_url` responde `409` (trocar o link deixaria o arquivo órfão no R2); apague a aula e crie outra. `DELETE` de aula R2 também apaga o arquivo no bucket (se o R2 falhar, a aula some igual e o erro fica só no log do servidor).
 
 ```bash
 curl -s "${H[@]}" "$ROOST/api/v1/manage/groups/<groupId>/recordings?module_id=<moduleId>"
