@@ -58,3 +58,12 @@ export async function getR2PlaybackUrl(recordingId: string): Promise<string> {
     const { url } = await response.json() as { url: string };
     return url;
 }
+
+// R2 lessons are deleted through the backend so the file leaves the bucket too.
+export async function deleteR2Recording(recordingId: string): Promise<void> {
+    const response = await fetch(`${API_URL}/api/r2-video/recordings/${encodeURIComponent(recordingId)}`, {
+        method: 'DELETE',
+        headers: await authHeader(),
+    });
+    if (!response.ok) throw await readError(response, t('components.groups.RecordingCard.failedDeleteRecording'));
+}

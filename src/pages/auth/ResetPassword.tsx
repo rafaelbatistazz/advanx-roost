@@ -190,6 +190,7 @@ export default function ResetPassword() {
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
+                            aria-label={showPassword ? t('pages.auth.hidePassword') : t('pages.auth.showPassword')}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
                         >
                             {showPassword ? (

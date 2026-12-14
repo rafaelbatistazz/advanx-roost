@@ -39,7 +39,7 @@ export default function Explore() {
                 <div className="card p-6 shadow-none">
                     <h2 className="font-semibold text-surface-900 dark:text-surface-100 mb-4">{t('pages.Explore.about')}</h2>
                     <p className="text-surface-600 dark:text-surface-400 text-sm mb-4">
-                        {t('pages.Explore.welcome')} {APP_CONFIG.name}! {APP_CONFIG.description}
+                        {t('pages.Explore.welcome', { name: APP_CONFIG.name })} {APP_CONFIG.description}
                     </p>
                     <div className="flex items-center gap-6 text-sm">
                         <div className="flex items-center gap-2">

@@ -1,5 +1,5 @@
 import { Router, type Request } from 'express';
-import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import crypto from 'crypto';
 import { z } from 'zod';
@@ -102,4 +102,60 @@ r2VideoRouter.get('/play/:recordingId', async (req, res) => {
     console.error('[R2] Play URL failed:', error);
     return res.status(500).json({ error: 'Failed to load video' });
   }
+});
+
+// True when another lesson still points at this file, or when that cannot be checked.
+async function keyStillUsed(key: string): Promise<boolean> {
+  const { count, error } = await supabaseAdmin
+    .from('recordings')
+    .select('id', { count: 'exact', head: true })
+    .eq('video_platform', 'r2')
+    .eq('video_id', key);
+  if (error) console.error('[R2] Could not check other lessons for the video:', error.message);
+  return Boolean(error) || (count ?? 0) > 0;
+}
+
+// Removes a lesson video after its recording row is gone. The key must live under the
+// lesson's own group (video_id is not locked by RLS, so a moderator of group A could point
+// a lesson at a group B file) and no other lesson may still use it. Never throws: a failure
+// only leaves an orphan file in the bucket, so the lesson deletion still succeeds.
+export async function deleteR2LessonVideo(
+  key: string,
+  groupId: string,
+  client: Pick<S3Client, 'send'> | null = r2Client,
+  stillUsed: (key: string) => Promise<boolean> = keyStillUsed,
+): Promise<boolean> {
+  if (!client || !groupId || !key.startsWith(`lessons/${groupId}/`) || key.includes('..')) {
+    console.error('[R2] Lesson video not deleted (R2 not configured or key outside the lesson group):', key);
+    return false;
+  }
+  if (await stillUsed(key)) return false;
+  try {
+    await client.send(new DeleteObjectCommand({ Bucket: bucket, Key: key }));
+    return true;
+  } catch (error) {
+    console.error('[R2] Delete failed, orphan file left in bucket:', key, error);
+    return false;
+  }
+}
+
+// Panel deletion of an R2 lesson: RLS decides (same rule as the direct delete), then the file goes.
+r2VideoRouter.delete('/recordings/:recordingId', async (req, res) => {
+  const auth = await authenticateUser(req);
+  if (!auth) return res.status(401).json({ error: 'Authentication required' });
+  if (!z.string().uuid().safeParse(req.params.recordingId).success) return res.status(400).json({ error: 'Invalid lesson' });
+
+  const { data: deleted, error } = await createUserScopedClient(auth.token)
+    .from('recordings')
+    .delete()
+    .eq('id', req.params.recordingId)
+    .select('group_id, video_platform, video_id')
+    .maybeSingle();
+  if (error) {
+    console.error('[R2] Lesson delete failed:', error);
+    return res.status(500).json({ error: 'Failed to delete lesson' });
+  }
+  if (!deleted) return res.status(404).json({ error: 'Lesson not found' });
+  if (deleted.video_platform === 'r2') await deleteR2LessonVideo(deleted.video_id as string, deleted.group_id as string);
+  return res.json({ deleted: req.params.recordingId });
 });

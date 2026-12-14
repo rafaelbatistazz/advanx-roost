@@ -102,7 +102,7 @@ export default function ForgotPassword() {
                             type="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            placeholder="you@example.com"
+                            placeholder={t('pages.auth.emailPlaceholder')}
                             required
                             className="input pl-10"
                             disabled={isLoading}

@@ -383,7 +383,7 @@ export default function Signup() {
                         value={formData.email}
                         onChange={handleChange}
                         className="input w-full"
-                        placeholder="you@example.com"
+                        placeholder={t('pages.auth.emailPlaceholder')}
                         required
                         disabled={isLoading}
                     />
@@ -409,6 +409,7 @@ export default function Signup() {
                         <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
+                            aria-label={showPassword ? t('pages.auth.hidePassword') : t('pages.auth.showPassword')}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300 transition-colors"
                         >
                             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -443,6 +444,7 @@ export default function Signup() {
                         <button
                             type="button"
                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                            aria-label={showConfirmPassword ? t('pages.auth.hidePassword') : t('pages.auth.showPassword')}
                             className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300 transition-colors"
                         >
                             {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

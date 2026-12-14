@@ -62,12 +62,35 @@ Pendente (etapa 1 já em main): `PATCH /recordings` recusa (409) trocar `video_u
 - Configuração: `src/i18n/index.ts`. Exporta `t`, `locale()` (para `toLocale*`/`Intl`), `dateLocale()` (para `date-fns`) e `setLocale()`.
 - Textos: `src/i18n/locales/en.json` e `src/i18n/locales/pt-BR.json`, com as mesmas chaves.
   - Chave = caminho do arquivo em `src/` com pontos + nome curto do texto. Ex.: `pages.Login.signIn`.
-  - Plural usa sufixos `_one` / `_other` com `{ count }`.
+  - Plural usa sufixos `_zero` / `_one` / `_other` com `{ count }`. O `_zero` é obrigatório (o teste cobra): a regra pt-BR põe 0 no singular ("0 gravação").
   - `src/i18n/locales.test.ts` falha se um idioma tiver chave ou variável `{{...}}` que o outro não tem.
 - Idioma: `localStorage.locale` > `VITE_DEFAULT_LOCALE` > `pt-BR`. Fallback: `en`. Trocar idioma recarrega a página.
 - Componentes: só troca de texto fixo por `t('...')` (em 4 arquivos, `tr`, porque `t` já era nome local). Datas e números passam a usar o idioma ativo.
 - Testes: `vitest.config.ts` força `VITE_DEFAULT_LOCALE=en`, porque os testes do original conferem texto em inglês.
 - Para adicionar texto novo: criar a chave nos dois JSON e usar `t('chave')`.
+
+### Correções pt-BR do QA (ramo `t197-ptbr-fix`)
+
+Listas fixas do original passam a ler o texto com `t()` no carregamento do módulo (o i18n inicia síncrono e trocar idioma recarrega a página):
+| Arquivo | Mudança | Chaves |
+|---|---|---|
+| `src/components/navigation/items.ts` | import `t` + `name: t(...)` nos 12 itens do menu | `components.navigation.items.*` |
+| `src/components/groups/groupTabsConfig.ts` | import `t` + abas Feed/Assets/Recordings | `components.groups.groupTabsConfig.*` |
+| `src/types/showcase.ts` | import `t` + categorias e status da Vitrine | `types.showcase.category.*`, `types.showcase.status.*` |
+| `src/types/feature-request.ts` | import `t` + status e tipo do Roadmap | `types.featureRequest.*` |
+| `src/components/groups/AddRecordingModal.tsx` | placeholder do link de vídeo | `...AddRecordingModal.videoUrlPlaceholder` |
+| `src/pages/Home.tsx`, `src/pages/Explore.tsx` | boas-vindas com `{{name}}` (pt-BR "{{name}}: boas-vindas!", sem artigo para não errar gênero/crase); "there" traduzido | `pages.Home.welcome`, `pages.Explore.welcome`, `pages.Home.there` |
+| `src/pages/auth/{Login,Signup,ForgotPassword}.tsx` | placeholder de e-mail | `pages.auth.emailPlaceholder` |
+| `src/pages/auth/{Login,Signup,ResetPassword}.tsx` | `aria-label` no botão de mostrar/ocultar senha | `pages.auth.showPassword`, `pages.auth.hidePassword` |
+
+Também: texto do estado vazio das gravações cita Cloudflare R2; todos os plurais ganharam `_zero` nos dois idiomas ("0 gravações").
+
+## T197 — apagar aula R2 apaga o arquivo no bucket
+
+- `server/src/routes/r2-video.ts`: `deleteR2LessonVideo(key)` (só chaves `lessons/`, nunca lança; falha só vai ao log) e rota `DELETE /api/r2-video/recordings/:id` (apaga a aula com o JWT do usuário, então o RLS decide, e depois o arquivo). Teste: `cd server && npx tsx --test src/routes/r2-video.test.ts`.
+- `src/services/r2-video.ts`: `deleteR2Recording(id)` (+ testes em `r2-video.test.ts`).
+- Ganchos: `src/components/groups/RecordingCard.tsx` (aula `'r2'` apaga pelo backend; as outras seguem pelo Supabase direto) e `server/src/routes/manage/index.ts` (`DELETE /recordings/:id` chama `deleteR2LessonVideo` depois de apagar).
+- Não coberto: apagar um curso inteiro (cascata no banco) não apaga os arquivos R2 das aulas dele.
 
 ## Marca
 

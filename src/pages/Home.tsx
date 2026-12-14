@@ -46,7 +46,7 @@ export default function Home() {
                 <div className="card p-6 shadow-none">
                     <h2 className="font-semibold text-surface-900 dark:text-surface-100 mb-4">{t('pages.Home.about')}</h2>
                     <p className="text-surface-600 dark:text-surface-400 text-sm mb-4">
-                        {t('pages.Home.welcome')} {APP_CONFIG.name}! {APP_CONFIG.description}
+                        {t('pages.Home.welcome', { name: APP_CONFIG.name })} {APP_CONFIG.description}
                     </p>
                     <div className="flex items-center gap-6 text-sm">
                         <div className="flex items-center gap-2">
@@ -105,7 +105,7 @@ export default function Home() {
                     {/* Welcome message */}
                     <div className="card p-6 shadow-none">
                         <h1 className="text-md md:text-lg font-semibold text-surface-900 dark:text-surface-100">
-                            {t('pages.Home.welcomeBack')} {profile?.display_name || 'there'}! 👋
+                            {t('pages.Home.welcomeBack')} {profile?.display_name || t('pages.Home.there')}! 👋
                         </h1>
                         <p className="text-surface-500 dark:text-surface-400 mt-1 text-xs   md:text-base">
                             {APP_CONFIG.demo.enabled ? t('pages.Home.exploreFeedMeetMembersFind') : t('pages.Home.whatWouldLikeShareCommunity')}

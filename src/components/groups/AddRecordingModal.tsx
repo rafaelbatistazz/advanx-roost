@@ -186,7 +186,7 @@ export default function AddRecordingModal({
                             id="videoUrl"
                             value={videoUrl}
                             onChange={(e) => setVideoUrl(e.target.value)}
-                            placeholder="https://youtube.com/watch?v=... or https://vimeo.com/..."
+                            placeholder={t('components.groups.AddRecordingModal.videoUrlPlaceholder')}
                             className="input"
                             required
                         />

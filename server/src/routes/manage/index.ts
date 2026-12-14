@@ -3,6 +3,7 @@ import { rateLimit } from 'express-rate-limit';
 import type { z } from 'zod';
 import { supabaseAdmin } from '../../lib/supabase.js';
 import { invalidateUserProfile } from '../../services/cache.js';
+import { deleteR2LessonVideo } from '../r2-video.js';
 import { requireManageKey } from './auth.js';
 import {
   groupCreateSchema, groupUpdateSchema, issues, memberCreateSchema, memberSuspendSchema,
@@ -153,11 +154,12 @@ manageRouter.patch('/recordings/:recordingId', async (req, res) => {
 });
 
 // Deletes this one recording. The database also removes its own comments and
-// lesson completions (ON DELETE CASCADE in schema.sql); documented in API-GESTAO.md.
+// lesson completions (ON DELETE CASCADE in schema.sql); an R2 lesson also loses its video file.
 manageRouter.delete('/recordings/:recordingId', async (req, res) => {
   const id = param(req, res, 'recordingId'); if (!id) return;
-  const { data, error } = await supabaseAdmin.from('recordings').delete().eq('id', id).select('id').maybeSingle();
+  const { data, error } = await supabaseAdmin.from('recordings').delete().eq('id', id).select('id, group_id, video_platform, video_id').maybeSingle();
   if (error) return dbError(res, error);
+  if (data?.video_platform === 'r2') await deleteR2LessonVideo(data.video_id as string, data.group_id as string);
   return data ? res.json({ deleted: data.id }) : res.status(404).json({ error: 'Recording not found' });
 });
 
