@@ -525,7 +525,7 @@ export default function Settings() {
                                                 type="text"
                                                 value={formData.username}
                                                 onChange={handleChange}
-                                                placeholder="username"
+                                                placeholder={t('pages.Settings.usernamePlaceholder')}
                                                 required
                                                 pattern="^[a-zA-Z0-9_\-]+$"
                                                 maxLength={30}
@@ -611,7 +611,7 @@ export default function Settings() {
                                                 type="url"
                                                 value={formData.website}
                                                 onChange={handleChange}
-                                                placeholder="https://yourwebsite.com"
+                                                placeholder={t('pages.Settings.websitePlaceholder')}
                                                 className="input pl-10"
                                             />
                                         </div>
