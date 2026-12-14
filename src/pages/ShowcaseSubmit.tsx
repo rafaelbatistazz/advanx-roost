@@ -22,6 +22,7 @@ import {
 import { uploadImage } from '@/services';
 import type { ShowcaseTag, ShowcaseCategory } from '@/types/database';
 import { SHOWCASE_CATEGORY_INFO } from '@/types/showcase';
+import { t as tr } from '@/i18n';
 
 const CATEGORY_OPTIONS = Object.entries(SHOWCASE_CATEGORY_INFO).map(([value, info]) => ({
     value: value as ShowcaseCategory,
@@ -179,12 +180,12 @@ export default function ShowcaseSubmit() {
 
         const file = files[0];
         if (!file.type.startsWith('image/')) {
-            setError('Please upload an image file');
+            setError(tr('pages.ShowcaseSubmit.pleaseUploadImageFile'));
             return;
         }
 
         if (file.size > 5 * 1024 * 1024) {
-            setError('Thumbnail must be less than 5MB');
+            setError(tr('pages.ShowcaseSubmit.thumbnailMustLessThan5mb'));
             return;
         }
 
@@ -196,7 +197,7 @@ export default function ShowcaseSubmit() {
             setThumbnailUrl(result.url);
         } catch (err) {
             console.error('Upload failed:', err);
-            setError('Failed to upload thumbnail');
+            setError(tr('pages.ShowcaseSubmit.failedUploadThumbnail'));
         } finally {
             setIsUploadingThumbnail(false);
         }
@@ -219,7 +220,7 @@ export default function ShowcaseSubmit() {
             }
         } catch (err) {
             console.error('Upload failed:', err);
-            setError('Failed to upload images');
+            setError(tr('pages.ShowcaseSubmit.failedUploadImages'));
         } finally {
             setIsUploadingImages(false);
         }
@@ -321,7 +322,7 @@ export default function ShowcaseSubmit() {
             });
         } catch (err) {
             console.error('Error submitting showcase:', err);
-            setError('Failed to submit showcase. Please try again.');
+            setError(tr('pages.ShowcaseSubmit.failedSubmitShowcasePleaseTry'));
         } finally {
             setIsSubmitting(false);
         }
@@ -333,7 +334,7 @@ export default function ShowcaseSubmit() {
             {showDraftNotice && (
                 <div className="mb-6 p-4 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg flex items-center justify-between">
                     <p className="text-sm text-green-700 dark:text-green-400">
-                        Your previous draft has been restored.
+                        {tr('pages.ShowcaseSubmit.previousDraftHasBeenRestored')}
                     </p>
                     <button
                         onClick={() => setShowDraftNotice(false)}
@@ -354,20 +355,20 @@ export default function ShowcaseSubmit() {
                 </button>
                 <div className="flex-1">
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-50">
-                        Submit Your Project
+                        {tr('pages.ShowcaseSubmit.submitProject')}
                     </h1>
                     <p className="text-surface-500 dark:text-surface-400 mt-1">
-                        Share what you've built with the community
+                        {tr('pages.ShowcaseSubmit.shareWhatVeBuiltCommunity')}
                     </p>
                 </div>
                 {hasDraft && (
                     <button
                         onClick={clearDraft}
                         className="flex items-center gap-2 px-3 py-2 text-sm text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
-                        title="Clear saved draft and start fresh"
+                        title={tr('pages.ShowcaseSubmit.clearSavedDraftStartFresh')}
                     >
                         <RotateCcw className="w-4 h-4" />
-                        <span className="hidden sm:inline">Clear Draft</span>
+                        <span className="hidden sm:inline">{tr('pages.ShowcaseSubmit.clearDraft')}</span>
                     </button>
                 )}
             </div>
@@ -388,7 +389,7 @@ export default function ShowcaseSubmit() {
                             {s}
                         </div>
                         <span className={`text-sm hidden sm:block ${step >= s ? 'text-surface-900 dark:text-surface-100' : 'text-surface-500'}`}>
-                            {s === 1 ? 'Basic Info' : s === 2 ? 'Description' : 'Media & Tags'}
+                            {s === 1 ? tr('pages.ShowcaseSubmit.basicInfo') : s === 2 ? tr('pages.ShowcaseSubmit.description') : tr('pages.ShowcaseSubmit.mediaTags')}
                         </span>
                         {s < 3 && <div className={`flex-1 h-0.5 ${step > s ? 'bg-primary-600' : 'bg-surface-200 dark:bg-surface-700'}`} />}
                     </div>
@@ -407,37 +408,37 @@ export default function ShowcaseSubmit() {
                 <div className="space-y-6">
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Project Title *
+                            {tr('pages.ShowcaseSubmit.projectTitle')}
                         </label>
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="My Awesome Project"
+                            placeholder={tr('pages.ShowcaseSubmit.myAwesomeProject')}
                             maxLength={255}
                             className="w-full px-4 py-3 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                         />
-                        <p className="text-xs text-surface-500 mt-1">{title.length}/255 characters</p>
+                        <p className="text-xs text-surface-500 mt-1">{title.length}{tr('pages.ShowcaseSubmit.n255Characters')}</p>
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Tagline * <span className="font-normal text-surface-500">(Short description)</span>
+                            {tr('pages.ShowcaseSubmit.tagline')} <span className="font-normal text-surface-500">{tr('pages.ShowcaseSubmit.shortDescription')}</span>
                         </label>
                         <input
                             type="text"
                             value={tagline}
                             onChange={(e) => setTagline(e.target.value)}
-                            placeholder="The best tool for doing amazing things"
+                            placeholder={tr('pages.ShowcaseSubmit.bestToolDoingAmazingThings')}
                             maxLength={150}
                             className="w-full px-4 py-3 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                         />
-                        <p className="text-xs text-surface-500 mt-1">{tagline.length}/150 characters (min 10)</p>
+                        <p className="text-xs text-surface-500 mt-1">{tagline.length}{tr('pages.ShowcaseSubmit.n150CharactersMin10')}</p>
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Project URL *
+                            {tr('pages.ShowcaseSubmit.projectUrl')}
                         </label>
                         <div className="relative">
                             <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-surface-400" />
@@ -450,13 +451,13 @@ export default function ShowcaseSubmit() {
                             />
                         </div>
                         {url && !isValidUrl(url) && (
-                            <p className="text-xs text-red-500 mt-1">Please enter a valid URL</p>
+                            <p className="text-xs text-red-500 mt-1">{tr('pages.ShowcaseSubmit.pleaseEnterValidUrl')}</p>
                         )}
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Category *
+                            {tr('pages.ShowcaseSubmit.category')}
                         </label>
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                             {CATEGORY_OPTIONS.map((cat) => (
@@ -484,7 +485,7 @@ export default function ShowcaseSubmit() {
                             disabled={!canProceedStep1}
                             className="px-6 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
-                            Continue
+                            {tr('pages.ShowcaseSubmit.continue')}
                         </button>
                     </div>
                 </div>
@@ -495,24 +496,24 @@ export default function ShowcaseSubmit() {
                 <div className="space-y-6">
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Full Description *
+                            {tr('pages.ShowcaseSubmit.fullDescription')}
                         </label>
                         <p className="text-xs text-surface-500 mb-3">
-                            Tell us about your project. What does it do? What problems does it solve?
+                            {tr('pages.ShowcaseSubmit.tellUsAboutProjectWhat')}
                         </p>
                         <RichTextEditor
                             value={description}
                             onChange={setDescription}
-                            placeholder="Describe your project in detail..."
+                            placeholder={tr('pages.ShowcaseSubmit.describeProjectDetail')}
                         />
                         <p className="text-xs text-surface-500 mt-1">
-                            {description.replace(/<[^>]*>/g, '').length} characters (min 50)
+                            {description.replace(/<[^>]*>/g, '').length} {tr('pages.ShowcaseSubmit.charactersMin50')}
                         </p>
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Tech Stack
+                            {tr('pages.ShowcaseSubmit.techStack')}
                         </label>
                         <div className="flex gap-2 mb-3">
                             <input
@@ -520,7 +521,7 @@ export default function ShowcaseSubmit() {
                                 value={techInput}
                                 onChange={(e) => setTechInput(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addTech())}
-                                placeholder="React, Node.js, PostgreSQL..."
+                                placeholder={tr('pages.ShowcaseSubmit.reactNodeJsPostgresql')}
                                 className="flex-1 px-4 py-2 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
                             />
                             <button
@@ -553,14 +554,14 @@ export default function ShowcaseSubmit() {
                             onClick={() => setStep(1)}
                             className="px-6 py-2.5 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg font-medium transition-colors"
                         >
-                            Back
+                            {tr('pages.ShowcaseSubmit.back')}
                         </button>
                         <button
                             onClick={() => setStep(3)}
                             disabled={!canProceedStep2}
                             className="px-6 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                         >
-                            Continue
+                            {tr('pages.ShowcaseSubmit.continue')}
                         </button>
                     </div>
                 </div>
@@ -572,10 +573,10 @@ export default function ShowcaseSubmit() {
                     {/* Thumbnail */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Thumbnail
+                            {tr('pages.ShowcaseSubmit.thumbnail')}
                         </label>
                         <p className="text-xs text-surface-500 mb-3">
-                            Featured image for your project (recommended: 1200x630)
+                            {tr('pages.ShowcaseSubmit.featuredImageProjectRecommended1200x630')}
                         </p>
                         <div
                             {...thumbnailDropzone.getRootProps()}
@@ -594,7 +595,7 @@ export default function ShowcaseSubmit() {
                                 <div className="relative inline-block">
                                     <img
                                         src={thumbnailUrl}
-                                        alt="Thumbnail"
+                                        alt={tr('pages.ShowcaseSubmit.thumbnail')}
                                         className="max-h-48 rounded-lg mx-auto"
                                     />
                                     <button
@@ -611,7 +612,7 @@ export default function ShowcaseSubmit() {
                                 <>
                                     <Upload className="w-8 h-8 mx-auto text-surface-400 mb-2" />
                                     <p className="text-surface-600 dark:text-surface-400">
-                                        Drop image here or click to upload
+                                        {tr('pages.ShowcaseSubmit.dropImageHereClickUpload')}
                                     </p>
                                 </>
                             )}
@@ -621,10 +622,10 @@ export default function ShowcaseSubmit() {
                     {/* Screenshots */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Screenshots
+                            {tr('pages.ShowcaseSubmit.screenshots')}
                         </label>
                         <p className="text-xs text-surface-500 mb-3">
-                            Add up to 5 screenshots to showcase your project
+                            {tr('pages.ShowcaseSubmit.addUp5ScreenshotsShowcase')}
                         </p>
                         <div
                             {...imagesDropzone.getRootProps()}
@@ -641,7 +642,7 @@ export default function ShowcaseSubmit() {
                                 <Loader2 className="w-6 h-6 mx-auto animate-spin text-primary-600" />
                             ) : (
                                 <p className="text-sm text-surface-600 dark:text-surface-400">
-                                    Drop images here or click to upload
+                                    {tr('pages.ShowcaseSubmit.dropImagesHereClickUpload')}
                                 </p>
                             )}
                         </div>
@@ -649,7 +650,7 @@ export default function ShowcaseSubmit() {
                             <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
                                 {imageUrls.map((img, index) => (
                                     <div key={index} className="relative aspect-video rounded-lg overflow-hidden group">
-                                        <img src={img} alt={`Screenshot ${index + 1}`} className="w-full h-full object-cover" />
+                                        <img src={img} alt={tr('pages.ShowcaseSubmit.screenshotValue', { value: index + 1 })} className="w-full h-full object-cover" />
                                         <button
                                             onClick={() => removeImage(index)}
                                             className="absolute top-1 right-1 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
@@ -665,7 +666,7 @@ export default function ShowcaseSubmit() {
                     {/* Tags */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Tags
+                            {tr('pages.ShowcaseSubmit.tags')}
                         </label>
                         <div className="flex flex-wrap gap-2">
                             {availableTags.map((tag) => {
@@ -695,10 +696,9 @@ export default function ShowcaseSubmit() {
                     <div className="flex items-start gap-3 p-4 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
                         <Info className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
                         <div className="text-sm text-blue-800 dark:text-blue-300">
-                            <p className="font-medium">Review Process</p>
+                            <p className="font-medium">{tr('pages.ShowcaseSubmit.reviewProcess')}</p>
                             <p className="mt-1 text-blue-700 dark:text-blue-400">
-                                Your submission will be reviewed by our team before it appears on the showcase.
-                                This usually takes 24-48 hours.
+                                {tr('pages.ShowcaseSubmit.submissionWillReviewedOurTeam')}
                             </p>
                         </div>
                     </div>
@@ -708,7 +708,7 @@ export default function ShowcaseSubmit() {
                             onClick={() => setStep(2)}
                             className="px-6 py-2.5 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg font-medium transition-colors"
                         >
-                            Back
+                            {tr('pages.ShowcaseSubmit.back')}
                         </button>
                         <button
                             onClick={handleSubmit}
@@ -716,7 +716,7 @@ export default function ShowcaseSubmit() {
                             className="px-6 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 disabled:opacity-50 transition-colors flex items-center gap-2"
                         >
                             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                            Submit for Review
+                            {tr('pages.ShowcaseSubmit.submitReview')}
                         </button>
                     </div>
                 </div>

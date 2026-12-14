@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Loader2, AlertCircle, ShieldOff } from 'lucide-react';
 import { supabase } from '@/services/supabase';
+import { t } from '@/i18n';
 
 interface TwoFactorDisableModalProps {
     isOpen: boolean;
@@ -23,7 +24,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
 
     const handleDisable = async () => {
         if (verificationCode.length !== 6) {
-            setError('Please enter a 6-digit code');
+            setError(t('components.settings.TwoFactorDisableModal.pleaseEnter6DigitCode'));
             return;
         }
 
@@ -34,7 +35,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
             const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
             if (factorsError) throw factorsError;
             const factor = factors.totp.find((item) => item.status === 'verified');
-            if (!factor) throw new Error('No verified authenticator was found.');
+            if (!factor) throw new Error(t('components.settings.TwoFactorDisableModal.noVerifiedAuthenticatorWasFound'));
 
             const { error: verifyError } = await supabase.auth.mfa.challengeAndVerify({
                 factorId: factor.id,
@@ -51,13 +52,13 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                 const response = await fetch(`${apiUrl}/api/auth/mfa/status`, {
                     headers: { Authorization: `Bearer ${session.access_token}` },
                 });
-                if (!response.ok) throw new Error('2FA was disabled but the account status could not be synchronized.');
+                if (!response.ok) throw new Error(t('components.settings.TwoFactorDisableModal.n2faWasDisabledButAccount'));
             }
 
             onSuccess();
             onClose();
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to disable 2FA');
+            setError(err instanceof Error ? err.message : t('components.settings.TwoFactorDisableModal.failedDisable2fa'));
         } finally {
             setIsLoading(false);
         }
@@ -87,13 +88,13 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                             <ShieldOff className="w-5 h-5 text-red-600 dark:text-red-400" />
                         </div>
                         <h2 id="two-factor-disable-title" className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                            Disable Two-Factor Authentication
+                            {t('components.settings.TwoFactorDisableModal.disableTwoFactorAuthentication')}
                         </h2>
                     </div>
                     <button
                         onClick={handleClose}
                         disabled={isLoading}
-                        aria-label="Close two-factor authentication dialog"
+                        aria-label={t('components.settings.TwoFactorDisableModal.closeTwoFactorAuthenticationDialog')}
                         className="p-2 text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                     >
                         <X className="w-5 h-5" />
@@ -105,8 +106,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                     {/* Warning */}
                     <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
                         <p className="text-sm text-yellow-700 dark:text-yellow-400">
-                            <strong>Warning:</strong> Disabling 2FA will make your account less secure.
-                            You will only need your password to sign in.
+                            <strong>{t('components.settings.TwoFactorDisableModal.warning')}</strong> {t('components.settings.TwoFactorDisableModal.disabling2faWillMakeAccount')}
                         </p>
                     </div>
 
@@ -121,7 +121,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                     {/* Verification code */}
                     <div>
                         <label htmlFor="disable-two-factor-code" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Enter your 2FA code to confirm
+                            {t('components.settings.TwoFactorDisableModal.enter2faCodeConfirm')}
                         </label>
                         <input
                             id="disable-two-factor-code"
@@ -148,7 +148,7 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                             disabled={isLoading}
                             className="flex-1 px-4 py-2.5 border border-surface-300 dark:border-surface-600 text-surface-700 dark:text-surface-300 rounded-lg font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors disabled:opacity-50"
                         >
-                            Cancel
+                            {t('components.settings.TwoFactorDisableModal.cancel')}
                         </button>
                         <button
                             onClick={handleDisable}
@@ -158,10 +158,10 @@ export default function TwoFactorDisableModal({ isOpen, onClose, onSuccess }: Tw
                             {isLoading ? (
                                 <>
                                     <Loader2 className="w-4 h-4 animate-spin" />
-                                    <span>Disabling...</span>
+                                    <span>{t('components.settings.TwoFactorDisableModal.disabling')}</span>
                                 </>
                             ) : (
-                                <span>Disable 2FA</span>
+                                <span>{t('components.settings.TwoFactorDisableModal.disable2fa')}</span>
                             )}
                         </button>
                     </div>

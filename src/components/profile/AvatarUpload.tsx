@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Camera, Loader2, X } from 'lucide-react';
 import { uploadAvatar } from '@/services/s3';
+import { t } from '@/i18n';
 
 interface AvatarUploadProps {
     currentUrl?: string | null;
@@ -39,13 +40,13 @@ export default function AvatarUpload({
 
         // Validate file type
         if (!file.type.startsWith('image/')) {
-            setError('Please select an image file');
+            setError(t('components.profile.AvatarUpload.pleaseSelectImageFile'));
             return;
         }
 
         // Validate file size (5MB)
         if (file.size > 5 * 1024 * 1024) {
-            setError('Image must be less than 5MB');
+            setError(t('components.profile.AvatarUpload.imageMustLessThan5mb'));
             return;
         }
 
@@ -60,7 +61,7 @@ export default function AvatarUpload({
             const result = await uploadAvatar(file, userId);
             onUpload(result.url);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Upload failed');
+            setError(err instanceof Error ? err.message : t('components.profile.AvatarUpload.uploadFailed'));
             setPreviewUrl(null);
         } finally {
             setIsUploading(false);
@@ -99,7 +100,7 @@ export default function AvatarUpload({
                     {displayUrl ? (
                         <img
                             src={displayUrl}
-                            alt={displayName || 'Avatar'}
+                            alt={displayName || t('components.profile.AvatarUpload.avatar')}
                             className="w-full h-full object-cover"
                         />
                     ) : (
@@ -136,7 +137,7 @@ export default function AvatarUpload({
 
             {/* Helper text */}
             <p className="text-xs text-surface-400 dark:text-surface-500">
-                Click to upload • Max 5MB
+                {t('components.profile.AvatarUpload.clickUploadMax5mb')}
             </p>
         </div>
     );

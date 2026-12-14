@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../contexts/AuthContext';
+import { t } from '@/i18n';
 
 type NavItem = {
     path: string;
@@ -26,17 +27,17 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-    { path: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-    { path: '/admin/users', label: 'Users', icon: Users },
-    { path: '/admin/content', label: 'Content', icon: FileText, moderatorAccess: true },
-    { path: '/admin/categories', label: 'Categories', icon: Tag },
-    { path: '/admin/announcements', label: 'Announcements', icon: Megaphone },
-    { path: '/admin/subscriptions', label: 'Subscriptions', icon: CreditCard },
-    { path: '/admin/activations', label: 'Activations', icon: Key, moderatorAccess: true },
-    { path: '/admin/showcases', label: 'Showcases', icon: Rocket, moderatorAccess: true },
-    { path: '/admin/live-room', label: 'Live Room', icon: Radio },
-    { path: '/admin/backups', label: 'Backups', icon: Database },
-    { path: '/admin/site-settings', label: 'Site Settings', icon: Settings },
+    { path: '/admin', label: t('layouts.AdminLayout.dashboard'), icon: LayoutDashboard, end: true },
+    { path: '/admin/users', label: t('layouts.AdminLayout.users'), icon: Users },
+    { path: '/admin/content', label: t('layouts.AdminLayout.content'), icon: FileText, moderatorAccess: true },
+    { path: '/admin/categories', label: t('layouts.AdminLayout.categories'), icon: Tag },
+    { path: '/admin/announcements', label: t('layouts.AdminLayout.announcements'), icon: Megaphone },
+    { path: '/admin/subscriptions', label: t('layouts.AdminLayout.subscriptions'), icon: CreditCard },
+    { path: '/admin/activations', label: t('layouts.AdminLayout.activations'), icon: Key, moderatorAccess: true },
+    { path: '/admin/showcases', label: t('layouts.AdminLayout.showcases'), icon: Rocket, moderatorAccess: true },
+    { path: '/admin/live-room', label: t('layouts.AdminLayout.liveRoom'), icon: Radio },
+    { path: '/admin/backups', label: t('layouts.AdminLayout.backups'), icon: Database },
+    { path: '/admin/site-settings', label: t('layouts.AdminLayout.siteSettings'), icon: Settings },
 ];
 
 export default function AdminLayout() {
@@ -66,13 +67,13 @@ export default function AdminLayout() {
                     {!collapsed && (
                         <div className="flex items-center gap-2">
                             <Shield className="w-6 h-6 text-primary-400" />
-                            <span className="font-semibold">{isPlatformAdmin ? 'Admin Panel' : 'Mod Panel'}</span>
+                            <span className="font-semibold">{isPlatformAdmin ? t('layouts.AdminLayout.adminPanel') : t('layouts.AdminLayout.modPanel')}</span>
                         </div>
                     )}
                     <button
                         onClick={() => setCollapsed(!collapsed)}
                         className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
-                        title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+                        title={collapsed ? t('layouts.AdminLayout.expandSidebar') : t('layouts.AdminLayout.collapseSidebar')}
                     >
                         <ChevronLeft
                             className={`w-5 h-5 transition-transform ${collapsed ? 'rotate-180' : ''}`}
@@ -109,10 +110,10 @@ export default function AdminLayout() {
                     <NavLink
                         to="/"
                         className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-700 hover:text-white transition-colors"
-                        title={collapsed ? 'Back to Site' : undefined}
+                        title={collapsed ? t('layouts.AdminLayout.backSite') : undefined}
                     >
                         <ChevronLeft className="w-5 h-5" />
-                        {!collapsed && <span>Back to Site</span>}
+                        {!collapsed && <span>{t('layouts.AdminLayout.backSite')}</span>}
                     </NavLink>
                 </div>
             </aside>

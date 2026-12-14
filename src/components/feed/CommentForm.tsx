@@ -5,6 +5,7 @@ import type { EmojiClickData } from 'emoji-picker-react';
 import EmojiPopover from '@/components/common/EmojiPopover';
 import MentionDropdown from './MentionDropdown';
 import type { SearchResultUser } from '@/services/search';
+import { t } from '@/i18n';
 
 interface CommentFormProps {
     onSubmit: (content: string) => Promise<void>;
@@ -18,10 +19,10 @@ interface CommentFormProps {
 
 export default function CommentForm({
     onSubmit,
-    placeholder = 'Write a comment...',
+    placeholder = t('components.feed.CommentForm.writeComment'),
     autoFocus = false,
     initialValue = '',
-    submitLabel = 'Post',
+    submitLabel = t('components.feed.CommentForm.post'),
     onCancel,
     isReply = false,
 }: CommentFormProps) {
@@ -130,7 +131,7 @@ export default function CommentForm({
         }
     };
 
-    if (APP_CONFIG.demo.enabled) return <p className="py-3 text-sm text-surface-500 dark:text-surface-400">Comments are read-only in this demo.</p>;
+    if (APP_CONFIG.demo.enabled) return <p className="py-3 text-sm text-surface-500 dark:text-surface-400">{t('components.feed.CommentForm.commentsReadOnlyDemo')}</p>;
 
     return (
         <form onSubmit={handleSubmit} className={`${isReply ? 'pl-12' : ''}`}>
@@ -156,7 +157,7 @@ export default function CommentForm({
                             type="button"
                             onClick={() => setShowEmojiPicker(!showEmojiPicker)}
                             className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-surface-100 dark:hover:bg-surface-700 transition-colors"
-                            title="Add emoji"
+                            title={t('components.feed.CommentForm.addEmoji')}
                         >
                             <Smile className="w-5 h-5 text-surface-500 dark:text-surface-400" />
                         </button>
@@ -176,7 +177,7 @@ export default function CommentForm({
                     </div>
                     <div className="flex items-center justify-between mt-2">
                         <span className="text-xs text-surface-400 dark:text-surface-500">
-                            Press Ctrl+Enter to submit | Type @ to mention
+                            {t('components.feed.CommentForm.pressCtrlEnterSubmitType')}
                         </span>
                         <div className="flex gap-2">
                             {onCancel && (
@@ -186,7 +187,7 @@ export default function CommentForm({
                                     className="px-4 py-2 text-sm font-medium text-surface-600 dark:text-surface-400
                                                hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                                 >
-                                    Cancel
+                                    {t('components.feed.CommentForm.cancel')}
                                 </button>
                             )}
                             <button

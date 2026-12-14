@@ -1,6 +1,7 @@
 import { createPrimaryPalette } from '@/lib/branding';
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
 import { supabase } from '@/services/supabase';
+import { t } from '@/i18n';
 
 // Feature module access levels: disabled, all users, or premium only
 export type FeatureAccess = 'disabled' | 'all' | 'premium_only';
@@ -23,9 +24,9 @@ export interface SiteSettings {
 }
 
 const DEFAULT_SETTINGS: SiteSettings = {
-  site_name: import.meta.env.VITE_APP_NAME || 'Roost',
-  site_tagline: import.meta.env.VITE_APP_TAGLINE || 'Learn, Build, Grow Together',
-  site_description: import.meta.env.VITE_APP_DESCRIPTION || 'A community platform for learning, building, and growing together.',
+  site_name: import.meta.env.VITE_APP_NAME || t('app.defaultName'),
+  site_tagline: import.meta.env.VITE_APP_TAGLINE || t('app.defaultTagline'),
+  site_description: import.meta.env.VITE_APP_DESCRIPTION || t('app.defaultDescription'),
   primary_color: '#0ea5e9',
   logo_url: '',
   logo_dark_url: '',
@@ -103,7 +104,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
         applyFavicon(merged.favicon_url);
 
         // Update document title
-        document.title = `${merged.site_name} - Community Platform`;
+        document.title = t('contexts.SiteSettingsContext.siteNameCommunityPlatform', { site_name: merged.site_name });
       }
     } catch (error) {
       console.error('Error loading site settings:', error);
@@ -119,7 +120,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
   const updateSettings = useCallback(async (updates: Partial<SiteSettings>) => {
     const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) throw new Error('Not authenticated');
+    if (!session) throw new Error(t('contexts.SiteSettingsContext.notAuthenticated'));
 
     const response = await fetch(`${API_URL}/api/site-settings`, {
       method: 'PUT',
@@ -132,7 +133,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
 
     if (!response.ok) {
       const data = await response.json();
-      throw new Error(data.error || 'Failed to update settings');
+      throw new Error(data.error || t('contexts.SiteSettingsContext.failedUpdateSettings'));
     }
 
     // Apply changes immediately
@@ -140,13 +141,13 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
     setSettings(newSettings);
     applyPrimaryColor(newSettings.primary_color);
     applyFavicon(newSettings.favicon_url);
-    document.title = `${newSettings.site_name} - Community Platform`;
+    document.title = t('contexts.SiteSettingsContext.siteNameCommunityPlatform', { site_name: newSettings.site_name });
   }, [settings]);
 
   const uploadBrandingAsset = useCallback(async (file: File, type: 'logo' | 'logo_dark' | 'favicon'): Promise<string> => {
     const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) throw new Error('Not authenticated');
+    if (!session) throw new Error(t('contexts.SiteSettingsContext.notAuthenticated'));
 
     const formData = new FormData();
     formData.append('file', file);
@@ -162,7 +163,7 @@ export function SiteSettingsProvider({ children }: { children: ReactNode }) {
 
     if (!response.ok) {
       const data = await response.json();
-      throw new Error(data.error || 'Failed to upload file');
+      throw new Error(data.error || t('contexts.SiteSettingsContext.failedUploadFile'));
     }
 
     const data = await response.json();

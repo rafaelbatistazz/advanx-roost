@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ChevronUp } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { toggleVote } from '@/services/showcase';
+import { t } from '@/i18n';
 
 interface ShowcaseVoteButtonProps {
     showcaseId: string;
@@ -69,10 +70,10 @@ export default function ShowcaseVoteButton({
                     ${!user ? 'opacity-50 cursor-not-allowed' : ''}
                     ${className}
                 `}
-                title={!user ? 'Sign in to vote' : localHasVoted ? 'Remove vote' : 'Upvote'}
+                title={!user ? t('components.showcase.ShowcaseVoteButton.signVote') : localHasVoted ? t('components.showcase.ShowcaseVoteButton.removeVote') : t('components.showcase.ShowcaseVoteButton.upvote')}
             >
                 <ChevronUp className="w-5 h-5 flex-shrink-0" />
-                <span className="font-semibold">{localHasVoted ? 'Upvoted' : 'Upvote'}</span>
+                <span className="font-semibold">{localHasVoted ? t('components.showcase.ShowcaseVoteButton.upvoted') : t('components.showcase.ShowcaseVoteButton.upvote')}</span>
                 <span className="font-semibold">·</span>
                 <span className="font-semibold">{localVoteCount}</span>
             </button>
@@ -105,7 +106,7 @@ export default function ShowcaseVoteButton({
                 ${!user ? 'opacity-50 cursor-not-allowed' : ''}
                 ${className}
             `}
-            title={!user ? 'Sign in to vote' : localHasVoted ? 'Remove vote' : 'Upvote'}
+            title={!user ? t('components.showcase.ShowcaseVoteButton.signVote') : localHasVoted ? t('components.showcase.ShowcaseVoteButton.removeVote') : t('components.showcase.ShowcaseVoteButton.upvote')}
         >
             <ChevronUp className={`${iconSizes[size]} ${localHasVoted ? 'text-primary-600 dark:text-primary-400' : ''}`} />
             <span className="font-semibold">{localVoteCount}</span>

@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Lock, Loader2, Eye, EyeOff, Check, AlertCircle } from 'lucide-react';
+import { t } from '@/i18n';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -20,9 +21,9 @@ export default function ResetPassword() {
 
     // Password requirements
     const passwordRequirements = [
-        { label: 'At least 8 characters', test: (p: string) => p.length >= 8 },
-        { label: 'Contains a number', test: (p: string) => /\d/.test(p) },
-        { label: 'Contains a letter', test: (p: string) => /[a-zA-Z]/.test(p) },
+        { label: t('pages.auth.ResetPassword.least8Characters'), test: (p: string) => p.length >= 8 },
+        { label: t('pages.auth.ResetPassword.containsNumber'), test: (p: string) => /\d/.test(p) },
+        { label: t('pages.auth.ResetPassword.containsLetter'), test: (p: string) => /[a-zA-Z]/.test(p) },
     ];
 
     // Validate token on mount
@@ -62,7 +63,7 @@ export default function ResetPassword() {
 
         // Validate passwords match
         if (password !== confirmPassword) {
-            setError('Passwords do not match');
+            setError(t('pages.auth.ResetPassword.passwordsDoNotMatch'));
             return;
         }
 
@@ -71,7 +72,7 @@ export default function ResetPassword() {
             req.test(password)
         );
         if (!allRequirementsMet) {
-            setError('Password does not meet all requirements');
+            setError(t('pages.auth.ResetPassword.passwordDoesNotMeetAll'));
             return;
         }
 
@@ -89,7 +90,7 @@ export default function ResetPassword() {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.error || 'Failed to reset password');
+                throw new Error(data.error || t('pages.auth.ResetPassword.failedResetPassword'));
             }
 
             setSuccess(true);
@@ -99,7 +100,7 @@ export default function ResetPassword() {
                 navigate('/login');
             }, 3000);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to reset password');
+            setError(err instanceof Error ? err.message : t('pages.auth.ResetPassword.failedResetPassword'));
         } finally {
             setIsLoading(false);
         }
@@ -110,7 +111,7 @@ export default function ResetPassword() {
         return (
             <div className="card p-8 animate-fade-in text-center max-w-md w-full mx-auto">
                 <Loader2 className="w-8 h-8 animate-spin text-primary-600 mx-auto mb-4" />
-                <p className="text-surface-500 dark:text-surface-400">Verifying reset link...</p>
+                <p className="text-surface-500 dark:text-surface-400">{t('pages.auth.ResetPassword.verifyingResetLink')}</p>
             </div>
         );
     }
@@ -122,12 +123,12 @@ export default function ResetPassword() {
                 <div className="w-16 h-16 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                     <AlertCircle className="w-8 h-8 text-red-600 dark:text-red-400" />
                 </div>
-                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 mb-2">Invalid or Expired Link</h1>
+                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 mb-2">{t('pages.auth.ResetPassword.invalidExpiredLink')}</h1>
                 <p className="text-surface-500 dark:text-surface-400 mb-6">
-                    This password reset link is invalid or has expired. Please request a new one.
+                    {t('pages.auth.ResetPassword.passwordResetLinkInvalidHas')}
                 </p>
                 <Link to="/forgot-password" className="btn-primary w-full py-2.5">
-                    Request New Link
+                    {t('pages.auth.ResetPassword.requestNewLink')}
                 </Link>
             </div>
         );
@@ -140,12 +141,12 @@ export default function ResetPassword() {
                 <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Check className="w-8 h-8 text-green-600 dark:text-green-400" />
                 </div>
-                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 mb-2">Password Reset!</h1>
+                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 mb-2">{t('pages.auth.ResetPassword.passwordReset')}</h1>
                 <p className="text-surface-500 dark:text-surface-400 mb-6">
-                    Your password has been successfully reset. Redirecting you to the login page...
+                    {t('pages.auth.ResetPassword.passwordHasBeenSuccessfullyReset')}
                 </p>
                 <Link to="/login" className="btn-primary w-full py-2.5">
-                    Go to Login
+                    {t('pages.auth.ResetPassword.goLogin')}
                 </Link>
             </div>
         );
@@ -155,8 +156,8 @@ export default function ResetPassword() {
         <div className="card p-8 animate-fade-in max-w-md w-full mx-auto">
             {/* Header */}
             <div className="text-center mb-8">
-                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Reset Password</h1>
-                <p className="text-surface-500 dark:text-surface-400 mt-2">Enter your new password below</p>
+                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{t('pages.auth.ResetPassword.resetPassword')}</h1>
+                <p className="text-surface-500 dark:text-surface-400 mt-2">{t('pages.auth.ResetPassword.enterNewPasswordBelow')}</p>
             </div>
 
             {/* Error message */}
@@ -172,7 +173,7 @@ export default function ResetPassword() {
                 {/* New Password field */}
                 <div>
                     <label htmlFor="password" className="label">
-                        New Password
+                        {t('pages.auth.ResetPassword.newPassword')}
                     </label>
                     <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -181,7 +182,7 @@ export default function ResetPassword() {
                             type={showPassword ? 'text' : 'password'}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            placeholder="Enter new password"
+                            placeholder={t('pages.auth.ResetPassword.enterNewPassword')}
                             required
                             className="input pl-10 pr-10"
                             disabled={isLoading}
@@ -225,7 +226,7 @@ export default function ResetPassword() {
                 {/* Confirm Password field */}
                 <div>
                     <label htmlFor="confirmPassword" className="label">
-                        Confirm New Password
+                        {t('pages.auth.ResetPassword.confirmNewPassword')}
                     </label>
                     <div className="relative">
                         <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -234,7 +235,7 @@ export default function ResetPassword() {
                             type={showPassword ? 'text' : 'password'}
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
-                            placeholder="Confirm new password"
+                            placeholder={t('pages.auth.ResetPassword.confirmNewPassword2')}
                             required
                             className="input pl-10"
                             disabled={isLoading}
@@ -251,10 +252,10 @@ export default function ResetPassword() {
                     {isLoading ? (
                         <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Resetting...</span>
+                            <span>{t('pages.auth.ResetPassword.resetting')}</span>
                         </>
                     ) : (
-                        <span>Reset Password</span>
+                        <span>{t('pages.auth.ResetPassword.resetPassword')}</span>
                     )}
                 </button>
             </form>

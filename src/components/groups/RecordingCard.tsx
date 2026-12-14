@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Play, Trash2, Edit2, Loader2 } from 'lucide-react';
 import { deleteRecording } from '@/services/group';
 import VideoPlayerModal from './VideoPlayerModal';
+import { t, locale } from '@/i18n';
 
 interface RecordingCardProps {
     recording: any;
@@ -25,7 +26,7 @@ export default function RecordingCard({ recording, canEdit, onDeleted, onEdit }:
     };
 
     const handleDelete = async () => {
-        if (!confirm('Are you sure you want to delete this recording?')) return;
+        if (!confirm(t('components.groups.RecordingCard.sureWantDeleteRecording'))) return;
 
         try {
             setIsDeleting(true);
@@ -33,14 +34,14 @@ export default function RecordingCard({ recording, canEdit, onDeleted, onEdit }:
             onDeleted(recording.id);
         } catch (error) {
             console.error('Error deleting recording:', error);
-            alert('Failed to delete recording');
+            alert(t('components.groups.RecordingCard.failedDeleteRecording'));
         } finally {
             setIsDeleting(false);
         }
     };
 
     const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleDateString('en-US', {
+        return new Date(dateString).toLocaleDateString(locale(), {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -100,7 +101,7 @@ export default function RecordingCard({ recording, canEdit, onDeleted, onEdit }:
                         <button
                             onClick={() => onEdit?.(recording)}
                             className="p-1.5 text-surface-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded transition-colors"
-                            title="Edit recording"
+                            title={t('components.groups.RecordingCard.editRecording')}
                         >
                             <Edit2 className="w-4 h-4" />
                         </button>
@@ -108,7 +109,7 @@ export default function RecordingCard({ recording, canEdit, onDeleted, onEdit }:
                             onClick={handleDelete}
                             disabled={isDeleting}
                             className="p-1.5 text-surface-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded transition-colors disabled:opacity-50"
-                            title="Delete recording"
+                            title={t('components.groups.RecordingCard.deleteRecording')}
                         >
                             {isDeleting ? (
                                 <Loader2 className="w-4 h-4 animate-spin" />

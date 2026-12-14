@@ -34,14 +34,15 @@ import {
     ImageIcon,
     Trash2,
 } from 'lucide-react';
+import { t } from '@/i18n';
 
 type SettingsTab = 'profile' | 'account' | 'subscription' | 'notifications';
 
 const TABS: { id: SettingsTab; label: string; icon: typeof User }[] = [
-    { id: 'profile', label: 'Profile', icon: User },
-    { id: 'account', label: 'Account', icon: Shield },
-    { id: 'subscription', label: 'Subscription', icon: CreditCard },
-    { id: 'notifications', label: 'Notifications', icon: Bell },
+    { id: 'profile', label: t('pages.Settings.profile'), icon: User },
+    { id: 'account', label: t('pages.Settings.account'), icon: Shield },
+    { id: 'subscription', label: t('pages.Settings.subscription'), icon: CreditCard },
+    { id: 'notifications', label: t('pages.Settings.notifications'), icon: Bell },
 ];
 
 export default function Settings() {
@@ -107,14 +108,14 @@ export default function Settings() {
     }, [user]);
 
     const handleDeleteAccount = async () => {
-        const confirmation = window.prompt('This permanently deletes your account and content. Type DELETE to continue.');
+        const confirmation = window.prompt(t('pages.Settings.permanentlyDeletesAccountContentType'));
         if (confirmation !== 'DELETE') return;
 
         setIsDeletingAccount(true);
         setError(null);
         try {
             const { data: { session } } = await supabase.auth.getSession();
-            if (!session) throw new Error('You must be signed in to delete your account.');
+            if (!session) throw new Error(t('pages.Settings.mustSignedDeleteAccount'));
             const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
             const response = await fetch(`${apiUrl}/api/auth/account`, {
                 method: 'DELETE',
@@ -126,12 +127,12 @@ export default function Settings() {
             });
             if (!response.ok) {
                 const body = await response.json().catch(() => ({}));
-                throw new Error(body.error || 'Account deletion failed.');
+                throw new Error(body.error || t('pages.Settings.accountDeletionFailed'));
             }
             await signOut();
             window.location.assign('/login');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Account deletion failed.');
+            setError(err instanceof Error ? err.message : t('pages.Settings.accountDeletionFailed'));
         } finally {
             setIsDeletingAccount(false);
         }
@@ -167,7 +168,7 @@ export default function Settings() {
                 setNotificationPrefs(prefs);
             } catch (err) {
                 console.error('Failed to load notification preferences:', err);
-                setPrefsError('Failed to load notification preferences');
+                setPrefsError(t('pages.Settings.failedLoadNotificationPreferences'));
             } finally {
                 setIsPrefsLoading(false);
             }
@@ -196,7 +197,7 @@ export default function Settings() {
             setTimeout(() => setPrefsSaved(false), 3000);
         } catch (err) {
             console.error('Failed to save notification preferences:', err);
-            setPrefsError('Failed to save preferences. Please try again.');
+            setPrefsError(t('pages.Settings.failedSavePreferencesPleaseTry'));
         } finally {
             setIsPrefsSaving(false);
         }
@@ -269,7 +270,7 @@ export default function Settings() {
             await refreshProfile();
         } catch (err) {
             console.error('Failed to upload cover photo:', err);
-            setError(err instanceof Error ? err.message : 'Failed to upload cover photo');
+            setError(err instanceof Error ? err.message : t('pages.Settings.failedUploadCoverPhoto'));
         } finally {
             setIsCoverUploading(false);
         }
@@ -297,27 +298,27 @@ export default function Settings() {
 
         // Validate
         if (!formData.display_name.trim()) {
-            setError('Display name is required');
+            setError(t('pages.Settings.displayNameRequired'));
             return;
         }
 
         if (!isValidUsername(formData.username)) {
-            setError('Username must be 3-30 characters, letters, numbers, underscores, or hyphens only');
+            setError(t('pages.Settings.usernameMust330Characters'));
             return;
         }
 
         if (usernameStatus === 'taken') {
-            setError('Username is already taken');
+            setError(t('pages.Settings.usernameAlreadyTaken'));
             return;
         }
 
         if (formData.website && !isValidWebsite(formData.website)) {
-            setError('Please enter a valid website URL');
+            setError(t('pages.Settings.pleaseEnterValidWebsiteUrl'));
             return;
         }
 
         if (formData.bio.length > 500) {
-            setError('Bio must be 500 characters or less');
+            setError(t('pages.Settings.bioMust500CharactersLess'));
             return;
         }
 
@@ -338,7 +339,7 @@ export default function Settings() {
             // Clear saved indicator after 3 seconds
             setTimeout(() => setIsSaved(false), 3000);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to update profile');
+            setError(err instanceof Error ? err.message : t('pages.Settings.failedUpdateProfile'));
         } finally {
             setIsLoading(false);
         }
@@ -358,14 +359,14 @@ export default function Settings() {
             <div className="mb-8">
                 <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 flex items-center gap-3">
                     <SettingsIcon className="w-7 h-7 text-primary-600" />
-                    Settings
+                    {t('pages.Settings.settings')}
                 </h1>
                 <p className="text-surface-500 dark:text-surface-400 mt-1">
-                    Manage your account settings and preferences
+                    {t('pages.Settings.manageAccountSettingsPreferences')}
                 </p>
             </div>
 
-            {APP_CONFIG.demo.enabled && <p className="mb-6 text-sm text-surface-600 dark:text-surface-300">Settings are read-only in this shared demo. Explore the tabs to preview profile, security, and notification options.</p>}
+            {APP_CONFIG.demo.enabled && <p className="mb-6 text-sm text-surface-600 dark:text-surface-300">{t('pages.Settings.settingsReadOnlySharedDemo')}</p>}
 
             {/* Main Layout */}
             <div className="flex flex-col lg:flex-row gap-8">
@@ -401,19 +402,19 @@ export default function Settings() {
                     {activeTab === 'profile' && (
                         <div className="card shadow-none p-6 sm:p-8">
                             <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-6">
-                                Profile Information
+                                {t('pages.Settings.profileInformation')}
                             </h2>
 
                             {/* Cover Photo */}
                             <div className="mb-8 pb-8 border-b border-surface-200 dark:border-surface-700">
                                 <h3 className="font-medium text-surface-900 dark:text-surface-100 mb-3">
-                                    Cover Photo
+                                    {t('pages.Settings.coverPhoto')}
                                 </h3>
                                 <div className="relative w-full h-48 rounded-xl overflow-hidden bg-gradient-to-br from-primary-400 to-primary-600">
                                     {coverUrl && (
                                         <img
                                             src={coverUrl}
-                                            alt="Cover"
+                                            alt={t('pages.Settings.cover')}
                                             className="w-full h-full object-cover"
                                         />
                                     )}
@@ -425,7 +426,7 @@ export default function Settings() {
                                     <div className="absolute bottom-3 right-3 flex gap-2">
                                         <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-1.5 bg-white/90 dark:bg-surface-800/90 text-surface-700 dark:text-surface-200 text-sm font-medium rounded-lg hover:bg-white dark:hover:bg-surface-800 transition-colors">
                                             <ImageIcon className="w-4 h-4" />
-                                            <span>{coverUrl ? 'Change' : 'Upload'}</span>
+                                            <span>{coverUrl ? t('pages.Settings.change') : t('pages.Settings.upload')}</span>
                                             <input
                                                 type="file"
                                                 accept="image/jpeg,image/png,image/gif,image/webp"
@@ -441,13 +442,13 @@ export default function Settings() {
                                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-500/90 text-white text-sm font-medium rounded-lg hover:bg-red-600 transition-colors"
                                             >
                                                 <Trash2 className="w-4 h-4" />
-                                                <span>Remove</span>
+                                                <span>{t('pages.Settings.remove')}</span>
                                             </button>
                                         )}
                                     </div>
                                 </div>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mt-2">
-                                    Recommended size: 1200x400px. JPG, PNG, GIF or WebP.
+                                    {t('pages.Settings.recommendedSize1200x400pxJpgPng')}
                                 </p>
                             </div>
 
@@ -462,10 +463,10 @@ export default function Settings() {
                                 />
                                 <div>
                                     <h3 className="font-medium text-surface-900 dark:text-surface-100">
-                                        Profile Photo
+                                        {t('pages.Settings.profilePhoto')}
                                     </h3>
                                     <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                        Click to upload a new photo. JPG, PNG or GIF, max 5MB.
+                                        {t('pages.Settings.clickUploadNewPhotoJpg')}
                                     </p>
                                 </div>
                             </div>
@@ -484,7 +485,7 @@ export default function Settings() {
                                 {isSaved && (
                                     <div className="p-3 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-lg text-sm flex items-center gap-2">
                                         <Check className="w-4 h-4" />
-                                        <span>Profile saved successfully!</span>
+                                        <span>{t('pages.Settings.profileSavedSuccessfully')}</span>
                                     </div>
                                 )}
 
@@ -493,7 +494,7 @@ export default function Settings() {
                                     {/* Display Name */}
                                     <div>
                                         <label htmlFor="display_name" className="label">
-                                            Display Name
+                                            {t('pages.Settings.displayName')}
                                         </label>
                                         <div className="relative">
                                             <User className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -503,7 +504,7 @@ export default function Settings() {
                                                 type="text"
                                                 value={formData.display_name}
                                                 onChange={handleChange}
-                                                placeholder="Your name"
+                                                placeholder={t('pages.Settings.name')}
                                                 required
                                                 maxLength={100}
                                                 className="input pl-10"
@@ -514,7 +515,7 @@ export default function Settings() {
                                     {/* Username */}
                                     <div>
                                         <label htmlFor="username" className="label">
-                                            Username
+                                            {t('pages.Settings.username')}
                                         </label>
                                         <div className="relative">
                                             <AtSign className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -547,7 +548,7 @@ export default function Settings() {
                                             </div>
                                         </div>
                                         <p className="text-xs text-surface-400 dark:text-surface-500 mt-1">
-                                            3-30 characters. Letters, numbers, underscores, and hyphens only.
+                                            {t('pages.Settings.n330CharactersLettersNumbers')}
                                         </p>
                                     </div>
                                 </div>
@@ -555,7 +556,7 @@ export default function Settings() {
                                 {/* Bio */}
                                 <div>
                                     <label htmlFor="bio" className="label">
-                                        Bio
+                                        {t('pages.Settings.bio')}
                                     </label>
                                     <div className="relative">
                                         <FileText className="absolute left-3 top-3 w-4 h-4 text-surface-400" />
@@ -564,7 +565,7 @@ export default function Settings() {
                                             name="bio"
                                             value={formData.bio}
                                             onChange={handleChange}
-                                            placeholder="Tell us about yourself..."
+                                            placeholder={t('pages.Settings.tellUsAboutYourself')}
                                             rows={4}
                                             maxLength={500}
                                             className="input pl-10 resize-none"
@@ -580,7 +581,7 @@ export default function Settings() {
                                     {/* Location */}
                                     <div>
                                         <label htmlFor="location" className="label">
-                                            Location
+                                            {t('pages.Settings.location')}
                                         </label>
                                         <div className="relative">
                                             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -590,7 +591,7 @@ export default function Settings() {
                                                 type="text"
                                                 value={formData.location}
                                                 onChange={handleChange}
-                                                placeholder="City, Country"
+                                                placeholder={t('pages.Settings.cityCountry')}
                                                 maxLength={100}
                                                 className="input pl-10"
                                             />
@@ -600,7 +601,7 @@ export default function Settings() {
                                     {/* Website */}
                                     <div>
                                         <label htmlFor="website" className="label">
-                                            Website
+                                            {t('pages.Settings.website')}
                                         </label>
                                         <div className="relative">
                                             <LinkIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -627,10 +628,10 @@ export default function Settings() {
                                         {isLoading ? (
                                             <>
                                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                                <span>Saving...</span>
+                                                <span>{t('pages.Settings.saving')}</span>
                                             </>
                                         ) : (
-                                            <span>Save Changes</span>
+                                            <span>{t('pages.Settings.saveChanges')}</span>
                                         )}
                                     </button>
                                 </div>
@@ -644,10 +645,10 @@ export default function Settings() {
                             {/* Email Section */}
                             <div className="card shadow-none p-6 sm:p-8">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-6">
-                                    Email Address
+                                    {t('pages.Settings.emailAddress')}
                                 </h2>
                                 <div>
-                                    <label className="label">Email</label>
+                                    <label className="label">{t('pages.Settings.email')}</label>
                                     <input
                                         type="email"
                                         value={user.email || ''}
@@ -655,7 +656,7 @@ export default function Settings() {
                                         className="input bg-surface-50 dark:bg-surface-800 text-surface-500 dark:text-surface-400 cursor-not-allowed"
                                     />
                                     <p className="text-sm text-surface-500 dark:text-surface-400 mt-2">
-                                        Contact support to change your email address.
+                                        {t('pages.Settings.contactSupportChangeEmailAddress')}
                                     </p>
                                 </div>
                             </div>
@@ -663,23 +664,23 @@ export default function Settings() {
                             {/* Security Section */}
                             <div className="card shadow-none p-6 sm:p-8">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-6">
-                                    Security
+                                    {t('pages.Settings.security')}
                                 </h2>
                                 <div className="space-y-4">
                                     <div className="flex items-center justify-between p-4 bg-surface-50 dark:bg-surface-800 rounded-lg">
                                         <div>
                                             <h3 className="font-medium text-surface-900 dark:text-surface-100">
-                                                Password
+                                                {t('pages.Settings.password')}
                                             </h3>
                                             <p className="text-sm text-surface-500 dark:text-surface-400">
-                                                Keep your account secure with a strong password
+                                                {t('pages.Settings.keepAccountSecureStrongPassword')}
                                             </p>
                                         </div>
                                         <button
                                             onClick={() => setIsChangePasswordModalOpen(true)}
                                             className="btn-secondary px-4 py-2 text-sm"
                                         >
-                                            Change Password
+                                            {t('pages.Settings.changePassword')}
                                         </button>
                                     </div>
                                     <div className="flex items-center justify-between p-4 bg-surface-50 dark:bg-surface-800 rounded-lg">
@@ -695,12 +696,12 @@ export default function Settings() {
                                             )}
                                             <div>
                                                 <h3 className="font-medium text-surface-900 dark:text-surface-100">
-                                                    Two-Factor Authentication
+                                                    {t('pages.Settings.twoFactorAuthentication')}
                                                 </h3>
                                                 <p className="text-sm text-surface-500 dark:text-surface-400">
                                                     {is2FAEnabled
-                                                        ? 'Your account is protected with 2FA'
-                                                        : 'Add an extra layer of security to your account'
+                                                        ? t('pages.Settings.accountProtected2fa')
+                                                        : t('pages.Settings.addExtraLayerSecurityAccount')
                                                     }
                                                 </p>
                                             </div>
@@ -712,14 +713,14 @@ export default function Settings() {
                                                 onClick={() => setIs2FADisableModalOpen(true)}
                                                 className="px-4 py-2 text-sm font-medium text-red-600 dark:text-red-400 border border-red-300 dark:border-red-800 rounded-lg hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors"
                                             >
-                                                Disable 2FA
+                                                {t('pages.Settings.disable2fa')}
                                             </button>
                                         ) : (
                                             <button
                                                 onClick={() => setIs2FASetupModalOpen(true)}
                                                 className="px-4 py-2 text-sm font-medium text-green-600 dark:text-green-400 border border-green-300 dark:border-green-800 rounded-lg hover:bg-green-50 dark:hover:bg-green-900/20 transition-colors"
                                             >
-                                                Enable 2FA
+                                                {t('pages.Settings.enable2fa')}
                                             </button>
                                         )}
                                     </div>
@@ -729,17 +730,17 @@ export default function Settings() {
                             {/* Danger Zone */}
                             <div className="card shadow-none p-6 sm:p-8 border-red-200 dark:border-red-900">
                                 <h2 className="text-lg font-semibold text-red-600 dark:text-red-400 mb-4">
-                                    Danger Zone
+                                    {t('pages.Settings.dangerZone')}
                                 </h2>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mb-4">
-                                    Once you delete your account, there is no going back. Please be certain.
+                                    {t('pages.Settings.onceDeleteAccountThereNo')}
                                 </p>
                                 <button
                                     onClick={handleDeleteAccount}
                                     disabled={isDeletingAccount}
                                     className="px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700 transition-colors disabled:opacity-50"
                                 >
-                                    {isDeletingAccount ? 'Deleting…' : 'Delete Account'}
+                                    {isDeletingAccount ? t('pages.Settings.deleting') : t('pages.Settings.deleteAccount')}
                                 </button>
                             </div>
                         </div>
@@ -749,7 +750,7 @@ export default function Settings() {
                     {activeTab === 'subscription' && (
                         <div className="card shadow-none p-6 sm:p-8">
                             <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-6">
-                                Subscription Status
+                                {t('pages.Settings.subscriptionStatus')}
                             </h2>
 
                             <div className="mb-6">
@@ -758,15 +759,15 @@ export default function Settings() {
 
                             <div className="bg-surface-50 dark:bg-surface-800 rounded-xl p-6 space-y-4">
                                 <h3 className="font-medium text-surface-900 dark:text-surface-100">
-                                    Membership Benefits
+                                    {t('pages.Settings.membershipBenefits')}
                                 </h3>
                                 <ul className="space-y-3">
                                     {[
-                                        'Access to all community features',
-                                        'Participate in exclusive groups',
-                                        'Submit projects to showcase',
-                                        'Direct messaging with members',
-                                        'Priority support',
+                                        t('pages.Settings.benefitAllFeatures'),
+                                        t('pages.Settings.benefitExclusiveGroups'),
+                                        t('pages.Settings.benefitShowcase'),
+                                        t('pages.Settings.benefitMessaging'),
+                                        t('pages.Settings.benefitSupport'),
                                     ].map((benefit, index) => (
                                         <li key={index} className="flex items-center gap-3 text-sm text-surface-600 dark:text-surface-400">
                                             <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
@@ -788,12 +789,12 @@ export default function Settings() {
                                 }}
                                 className="mt-6 inline-flex items-center gap-2 px-4 py-2 text-sm bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors"
                             >
-                                Manage Subscription
+                                {t('pages.Settings.manageSubscription')}
                             </button>
                             <p className="text-sm text-surface-500 dark:text-surface-400 mt-3">
-                                Manage your subscription via Stripe. Changes may take a few minutes to reflect here.
+                                {t('pages.Settings.manageSubscriptionViaStripeChanges')}
                             </p>
-                            </> : <p className="mt-6 text-sm text-surface-500 dark:text-surface-400">Paid billing is not enabled for this community.</p>}
+                            </> : <p className="mt-6 text-sm text-surface-500 dark:text-surface-400">{t('pages.Settings.paidBillingNotEnabledCommunity')}</p>}
                         </div>
                     )}
 
@@ -803,10 +804,10 @@ export default function Settings() {
                             {/* Email Notifications */}
                             <div className="card shadow-none p-6 sm:p-8">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-2">
-                                    Email Notifications
+                                    {t('pages.Settings.emailNotifications')}
                                 </h2>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mb-6">
-                                    Choose which notifications you want to receive via email.
+                                    {t('pages.Settings.chooseWhichNotificationsWantReceive')}
                                 </p>
 
                                 {isPrefsLoading ? (
@@ -827,17 +828,17 @@ export default function Settings() {
                                         {prefsSaved && (
                                             <div className="mb-4 p-3 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-lg text-sm flex items-center gap-2">
                                                 <Check className="w-4 h-4" />
-                                                <span>Notification preferences saved successfully!</span>
+                                                <span>{t('pages.Settings.notificationPreferencesSavedSuccessfully')}</span>
                                             </div>
                                         )}
 
                                         <div className="space-y-1">
                                             {[
-                                                { id: 'email_comments' as const, label: 'Comments on your posts', description: 'Get an email when someone comments on your posts' },
-                                                { id: 'email_replies' as const, label: 'Replies to your comments', description: 'Get an email when someone replies to your comments' },
-                                                { id: 'email_mentions' as const, label: 'Mentions', description: 'Get an email when someone @mentions you in a comment' },
-                                                { id: 'email_messages' as const, label: 'Direct messages', description: 'Get an email when you receive a new direct message' },
-                                                { id: 'email_announcements' as const, label: 'Community announcements', description: 'Receive important updates about the community' },
+                                                { id: 'email_comments' as const, label: t('pages.Settings.commentsPosts'), description: t('pages.Settings.getEmailWhenSomeoneComments') },
+                                                { id: 'email_replies' as const, label: t('pages.Settings.repliesComments'), description: t('pages.Settings.getEmailWhenSomeoneReplies') },
+                                                { id: 'email_mentions' as const, label: t('pages.Settings.mentions'), description: t('pages.Settings.getEmailWhenSomeoneMentions') },
+                                                { id: 'email_messages' as const, label: t('pages.Settings.directMessages'), description: t('pages.Settings.getEmailWhenReceiveNew') },
+                                                { id: 'email_announcements' as const, label: t('pages.Settings.communityAnnouncements'), description: t('pages.Settings.receiveImportantUpdatesAboutCommunity') },
                                             ].map((item) => (
                                                 <div key={item.id} className="flex items-center justify-between py-4 border-b border-surface-100 dark:border-surface-800 last:border-0">
                                                     <div>
@@ -867,10 +868,10 @@ export default function Settings() {
                             {/* In-App Notifications */}
                             <div className="card shadow-none p-6 sm:p-8">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-2">
-                                    In-App Notifications
+                                    {t('pages.Settings.appNotifications')}
                                 </h2>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mb-6">
-                                    Choose which notifications appear in your notification center.
+                                    {t('pages.Settings.chooseWhichNotificationsAppearNotification')}
                                 </p>
 
                                 {isPrefsLoading ? (
@@ -880,11 +881,11 @@ export default function Settings() {
                                 ) : (
                                     <div className="space-y-1">
                                         {[
-                                            { id: 'notify_comments' as const, label: 'Comments', description: 'When someone comments on your posts' },
-                                            { id: 'notify_replies' as const, label: 'Replies', description: 'When someone replies to your comments' },
-                                            { id: 'notify_mentions' as const, label: 'Mentions', description: 'When someone @mentions you' },
-                                            { id: 'notify_messages' as const, label: 'Messages', description: 'When you receive a direct message' },
-                                            { id: 'notify_reactions' as const, label: 'Reactions', description: 'When someone reacts to your content' },
+                                            { id: 'notify_comments' as const, label: t('pages.Settings.comments'), description: t('pages.Settings.whenSomeoneCommentsPosts') },
+                                            { id: 'notify_replies' as const, label: t('pages.Settings.replies'), description: t('pages.Settings.whenSomeoneRepliesComments') },
+                                            { id: 'notify_mentions' as const, label: t('pages.Settings.mentions'), description: t('pages.Settings.whenSomeoneMentions') },
+                                            { id: 'notify_messages' as const, label: t('pages.Settings.messages'), description: t('pages.Settings.whenReceiveDirectMessage') },
+                                            { id: 'notify_reactions' as const, label: t('pages.Settings.reactions'), description: t('pages.Settings.whenSomeoneReactsContent') },
                                         ].map((item) => (
                                             <div key={item.id} className="flex items-center justify-between py-4 border-b border-surface-100 dark:border-surface-800 last:border-0">
                                                 <div>
@@ -921,10 +922,10 @@ export default function Settings() {
                                         {isPrefsSaving ? (
                                             <>
                                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                                <span>Saving...</span>
+                                                <span>{t('pages.Settings.saving')}</span>
                                             </>
                                         ) : (
-                                            <span>Save Preferences</span>
+                                            <span>{t('pages.Settings.savePreferences')}</span>
                                         )}
                                     </button>
                                 </div>

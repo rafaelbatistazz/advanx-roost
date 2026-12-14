@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { createModule, updateModule } from '@/services/module';
 import { uploadImage } from '@/services/s3';
 import type { Module } from '@/types';
+import { t } from '@/i18n';
 
 interface ManageModuleModalProps {
     isOpen: boolean;
@@ -68,7 +69,7 @@ export default function ManageModuleModal({
             const result = await uploadImage(file);
             setThumbnailUrl(result.url);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to upload image');
+            setError(err instanceof Error ? err.message : t('components.groups.learn.ManageModuleModal.failedUploadImage'));
         } finally {
             setIsUploading(false);
         }
@@ -102,7 +103,7 @@ export default function ManageModuleModal({
             onSuccess();
         } catch (err) {
             console.error('Error saving module:', err);
-            setError(err instanceof Error ? err.message : 'Failed to save module');
+            setError(err instanceof Error ? err.message : t('components.groups.learn.ManageModuleModal.failedSaveModule'));
         } finally {
             setIsSubmitting(false);
         }
@@ -118,18 +119,18 @@ export default function ManageModuleModal({
             <div
                 role="dialog"
                 aria-modal="true"
-                aria-label={isEditing ? 'Edit Module' : 'Create Module'}
+                aria-label={isEditing ? t('components.groups.learn.ManageModuleModal.editModule') : t('components.groups.learn.ManageModuleModal.createModule')}
                 className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-lg max-h-[90vh] overflow-y-auto"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-surface-200 dark:border-surface-700">
                     <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">
-                        {isEditing ? 'Edit Module' : 'Create Module'}
+                        {isEditing ? t('components.groups.learn.ManageModuleModal.editModule') : t('components.groups.learn.ManageModuleModal.createModule')}
                     </h2>
                     <button
                         onClick={onClose}
-                        aria-label="Close module dialog"
+                        aria-label={t('components.groups.learn.ManageModuleModal.closeModuleDialog')}
                         className="p-1.5 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                     >
                         <X className="w-5 h-5" />
@@ -141,13 +142,13 @@ export default function ManageModuleModal({
                     {/* Thumbnail */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Thumbnail
+                            {t('components.groups.learn.ManageModuleModal.thumbnail')}
                         </label>
                         {thumbnailUrl ? (
                             <div className="relative w-full h-40 rounded-lg overflow-hidden border border-surface-200 dark:border-surface-700">
                                 <img
                                     src={thumbnailUrl}
-                                    alt="Module thumbnail"
+                                    alt={t('components.groups.learn.ManageModuleModal.moduleThumbnail')}
                                     className="w-full h-full object-cover"
                                 />
                                 <button
@@ -171,7 +172,7 @@ export default function ManageModuleModal({
                                     <>
                                         <ImageIcon className="w-8 h-8 text-surface-400" />
                                         <span className="text-sm text-surface-500 dark:text-surface-400">
-                                            Click to upload thumbnail
+                                            {t('components.groups.learn.ManageModuleModal.clickUploadThumbnail')}
                                         </span>
                                     </>
                                 )}
@@ -189,13 +190,13 @@ export default function ManageModuleModal({
                     {/* Title */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Title <span className="text-red-500">*</span>
+                            {t('components.groups.learn.ManageModuleModal.title')} <span className="text-red-500">*</span>
                         </label>
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="e.g. Getting Started"
+                            placeholder={t('components.groups.learn.ManageModuleModal.eGGettingStarted')}
                             className="w-full px-3 py-2.5 border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                             required
                         />
@@ -204,12 +205,12 @@ export default function ManageModuleModal({
                     {/* Description */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Description
+                            {t('components.groups.learn.ManageModuleModal.description')}
                         </label>
                         <textarea
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            placeholder="What will students learn in this module?"
+                            placeholder={t('components.groups.learn.ManageModuleModal.whatWillStudentsLearnModule')}
                             rows={3}
                             className="w-full px-3 py-2.5 border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
                         />
@@ -227,7 +228,7 @@ export default function ManageModuleModal({
                             onClick={onClose}
                             className="px-4 py-2 text-sm font-medium text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                         >
-                            Cancel
+                            {t('components.groups.learn.ManageModuleModal.cancel')}
                         </button>
                         <button
                             type="submit"
@@ -235,7 +236,7 @@ export default function ManageModuleModal({
                             className="px-4 py-2 text-sm font-medium bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center gap-2"
                         >
                             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                            {isEditing ? 'Save Changes' : 'Create Module'}
+                            {isEditing ? t('components.groups.learn.ManageModuleModal.saveChanges') : t('components.groups.learn.ManageModuleModal.createModule')}
                         </button>
                     </div>
                 </form>

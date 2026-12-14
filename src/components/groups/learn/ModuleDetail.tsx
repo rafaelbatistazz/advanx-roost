@@ -5,6 +5,7 @@ import { getModuleRecordings, getModuleAssets } from '@/services/module';
 import { useAuth } from '@/contexts/AuthContext';
 import ProgressBar from './ProgressBar';
 import { getSignedDownloadUrl } from '@/services/s3';
+import { t, locale } from '@/i18n';
 
 interface ModuleDetailProps {
     module: ModuleWithProgress;
@@ -67,7 +68,7 @@ export default function ModuleDetail({
     };
 
     const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleDateString('en-US', {
+        return new Date(dateString).toLocaleDateString(locale(), {
             year: 'numeric',
             month: 'short',
             day: 'numeric',
@@ -84,8 +85,8 @@ export default function ModuleDetail({
     const formatFileSize = (bytes: number | null) => {
         if (!bytes) return '';
         if (bytes < 1024) return `${bytes} B`;
-        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-        return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+        if (bytes < 1024 * 1024) return t('components.groups.learn.ModuleDetail.valueKb', { value: (bytes / 1024).toFixed(1) });
+        return t('components.groups.learn.ModuleDetail.valueMb', { value: (bytes / (1024 * 1024)).toFixed(1) });
     };
 
     return (
@@ -116,14 +117,14 @@ export default function ModuleDetail({
                         <button
                             onClick={onEditModule}
                             className="p-2 text-surface-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-lg transition-colors"
-                            title="Edit module"
+                            title={t('components.groups.learn.ModuleDetail.editModule')}
                         >
                             <Edit2 className="w-4 h-4" />
                         </button>
                         <button
                             onClick={onDeleteModule}
                             className="p-2 text-surface-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
-                            title="Delete module"
+                            title={t('components.groups.learn.ModuleDetail.deleteModule')}
                         >
                             <Trash2 className="w-4 h-4" />
                         </button>
@@ -142,7 +143,7 @@ export default function ModuleDetail({
                     }`}
                 >
                     <Video className="w-4 h-4" />
-                    Recordings ({recordings.length})
+                    {t('components.groups.learn.ModuleDetail.recordings')}{recordings.length})
                 </button>
                 <button
                     onClick={() => setActiveTab('assets')}
@@ -153,7 +154,7 @@ export default function ModuleDetail({
                     }`}
                 >
                     <FileText className="w-4 h-4" />
-                    Assets ({assets.length})
+                    {t('components.groups.learn.ModuleDetail.assets')}{assets.length})
                 </button>
 
                 {/* Add buttons */}
@@ -165,7 +166,7 @@ export default function ModuleDetail({
                                 className="flex items-center gap-1.5 px-3 py-1.5 text-sm bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
                             >
                                 <Plus className="w-3.5 h-3.5" />
-                                Add Recording
+                                {t('components.groups.learn.ModuleDetail.addRecording')}
                             </button>
                         )}
                         {activeTab === 'assets' && (
@@ -174,7 +175,7 @@ export default function ModuleDetail({
                                 className="flex items-center gap-1.5 px-3 py-1.5 text-sm bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors"
                             >
                                 <Plus className="w-3.5 h-3.5" />
-                                Upload Asset
+                                {t('components.groups.learn.ModuleDetail.uploadAsset')}
                             </button>
                         )}
                     </div>
@@ -191,7 +192,7 @@ export default function ModuleDetail({
                     <div className="text-center py-12 bg-surface-50 dark:bg-surface-900 rounded-lg border-2 border-dashed border-surface-200 dark:border-surface-700">
                         <Video className="w-10 h-10 mx-auto text-surface-400 dark:text-surface-500 mb-3" />
                         <p className="text-sm text-surface-500 dark:text-surface-400">
-                            No recordings in this module yet
+                            {t('components.groups.learn.ModuleDetail.noRecordingsModuleYet')}
                         </p>
                     </div>
                 ) : (
@@ -253,7 +254,7 @@ export default function ModuleDetail({
                     <div className="text-center py-12 bg-surface-50 dark:bg-surface-900 rounded-lg border-2 border-dashed border-surface-200 dark:border-surface-700">
                         <FileText className="w-10 h-10 mx-auto text-surface-400 dark:text-surface-500 mb-3" />
                         <p className="text-sm text-surface-500 dark:text-surface-400">
-                            No assets in this module yet
+                            {t('components.groups.learn.ModuleDetail.noAssetsModuleYet')}
                         </p>
                     </div>
                 ) : (
@@ -270,7 +271,7 @@ export default function ModuleDetail({
                                         <button
                                             onClick={async () => {
                                                 try { window.open(await getSignedDownloadUrl(asset.file_url), '_blank', 'noopener,noreferrer'); }
-                                                catch { window.alert('This file is unavailable or you no longer have access.'); }
+                                                catch { window.alert(t('components.groups.learn.ModuleDetail.fileUnavailable')); }
                                             }}
                                             className="text-sm font-medium text-surface-900 dark:text-surface-50 hover:text-primary-600 dark:hover:text-primary-400 truncate block"
                                         >

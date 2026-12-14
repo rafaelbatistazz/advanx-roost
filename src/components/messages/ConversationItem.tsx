@@ -1,3 +1,4 @@
+import { dateLocale } from '@/i18n';
 import { formatDistanceToNow } from 'date-fns';
 import type { Conversation } from '../../services/message';
 import OnlineIndicator from '../common/OnlineIndicator';
@@ -56,7 +57,7 @@ export default function ConversationItem({ conversation, isSelected, onClick }: 
             {otherUser.membership_type === 'premium' && <ProBadge size="xs" />}
           </div>
           <span className="text-xs text-surface-500 dark:text-surface-400 flex-shrink-0 ml-2">
-            {formatDistanceToNow(new Date(lastMessageAt), { addSuffix: true })}
+            {formatDistanceToNow(new Date(lastMessageAt), { addSuffix: true, locale: dateLocale() })}
           </span>
         </div>
         <div className="flex items-center justify-between">

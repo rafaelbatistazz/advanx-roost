@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { t } from '@/i18n';
 
 // Backend server URL - should be configured via environment variable
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
@@ -69,7 +70,7 @@ export const subscriptionService = {
       });
 
       if (!response.ok) {
-        throw new Error('Failed to fetch subscription status');
+        throw new Error(t('services.subscription.failedFetchSubscriptionStatus'));
       }
 
       return response.json();
@@ -113,7 +114,7 @@ export const subscriptionService = {
   // Create a Stripe Checkout session and return the URL
   async createCheckoutSession(priceId?: string): Promise<string> {
     const token = await getAuthToken();
-    if (!token) throw new Error('Not authenticated');
+    if (!token) throw new Error(t('services.subscription.notAuthenticated'));
 
     const response = await fetch(`${API_URL}/api/stripe/create-checkout-session`, {
       method: 'POST',
@@ -126,7 +127,7 @@ export const subscriptionService = {
 
     if (!response.ok) {
       const data = await response.json();
-      throw new Error(data.error || 'Failed to create checkout session');
+      throw new Error(data.error || t('services.subscription.failedCreateCheckoutSession'));
     }
 
     const data = await response.json();
@@ -136,7 +137,7 @@ export const subscriptionService = {
   // Create a Stripe Customer Portal session and return the URL
   async createPortalSession(): Promise<string> {
     const token = await getAuthToken();
-    if (!token) throw new Error('Not authenticated');
+    if (!token) throw new Error(t('services.subscription.notAuthenticated'));
 
     const response = await fetch(`${API_URL}/api/stripe/create-portal-session`, {
       method: 'POST',
@@ -148,7 +149,7 @@ export const subscriptionService = {
 
     if (!response.ok) {
       const data = await response.json();
-      throw new Error(data.error || 'Failed to create portal session');
+      throw new Error(data.error || t('services.subscription.failedCreatePortalSession'));
     }
 
     const data = await response.json();
@@ -161,7 +162,7 @@ export const stripeAdminService = {
   // Get stats
   async getStats(): Promise<StripeStats> {
     const token = await getAuthToken();
-    if (!token) throw new Error('Not authenticated');
+    if (!token) throw new Error(t('services.subscription.notAuthenticated'));
 
     const response = await fetch(`${API_URL}/api/stripe/stats`, {
       headers: {
@@ -170,7 +171,7 @@ export const stripeAdminService = {
     });
 
     if (!response.ok) {
-      throw new Error('Failed to fetch stats');
+      throw new Error(t('services.subscription.failedFetchStats'));
     }
 
     return response.json();
@@ -179,7 +180,7 @@ export const stripeAdminService = {
   // Run cleanup for expired subscriptions
   async runCleanup(): Promise<{ message: string }> {
     const token = await getAuthToken();
-    if (!token) throw new Error('Not authenticated');
+    if (!token) throw new Error(t('services.subscription.notAuthenticated'));
 
     const response = await fetch(`${API_URL}/api/stripe/cleanup`, {
       method: 'POST',
@@ -189,7 +190,7 @@ export const stripeAdminService = {
     });
 
     if (!response.ok) {
-      throw new Error('Failed to run cleanup');
+      throw new Error(t('services.subscription.failedRunCleanup'));
     }
 
     return response.json();

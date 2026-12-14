@@ -1,5 +1,6 @@
 import { Crown, Shield, ShieldCheck } from 'lucide-react';
 import type { UserRole } from '@/types';
+import { t } from '@/i18n';
 
 interface ProBadgeProps {
     size?: 'xs' | 'sm' | 'md';
@@ -36,7 +37,7 @@ export function ProBadge({ size = 'sm', className = '', absolute = false }: ProB
             `}
         >
             <Crown className={iconSizes[size]} />
-            <span>PRO</span>
+            <span>{t('components.common.ProBadge.pro')}</span>
         </span>
     );
 }
@@ -50,9 +51,9 @@ interface RoleBadgeProps {
 }
 
 const roleConfig = {
-    superadmin: { label: 'Admin', icon: ShieldCheck, gradient: 'from-red-500 to-rose-600', text: 'text-white' },
-    admin: { label: 'Admin', icon: ShieldCheck, gradient: 'from-red-500 to-rose-600', text: 'text-white' },
-    moderator: { label: 'Mod', icon: Shield, gradient: 'from-blue-500 to-indigo-600', text: 'text-white' },
+    superadmin: { label: t('components.common.ProBadge.admin'), icon: ShieldCheck, gradient: 'from-red-500 to-rose-600', text: 'text-white' },
+    admin: { label: t('components.common.ProBadge.admin'), icon: ShieldCheck, gradient: 'from-red-500 to-rose-600', text: 'text-white' },
+    moderator: { label: t('components.common.ProBadge.mod'), icon: Shield, gradient: 'from-blue-500 to-indigo-600', text: 'text-white' },
 } as const;
 
 export function RoleBadge({ role, size = 'sm', className = '' }: RoleBadgeProps) {

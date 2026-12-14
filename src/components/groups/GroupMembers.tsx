@@ -5,6 +5,7 @@ import { getGroupMembers, updateMemberRole, removeMember } from '@/services/grou
 import type { GroupMemberWithProfile } from '@/services/group';
 import type { GroupRole } from '@/types';
 import { useAuth } from '@/contexts/AuthContext';
+import { t } from '@/i18n';
 
 interface GroupMembersProps {
     groupId: string;
@@ -114,12 +115,12 @@ export default function GroupMembers({
             onMemberChange?.();
         } catch (error) {
             console.error('Error updating role:', error);
-            alert(error instanceof Error ? error.message : 'Failed to update role');
+            alert(error instanceof Error ? error.message : t('components.groups.GroupMembers.failedUpdateRole'));
         }
     };
 
     const handleRemoveMember = async (memberId: string) => {
-        if (!confirm('Are you sure you want to remove this member?')) return;
+        if (!confirm(t('components.groups.GroupMembers.sureWantRemoveMember'))) return;
 
         try {
             await removeMember(groupId, memberId);
@@ -129,7 +130,7 @@ export default function GroupMembers({
             onMemberChange?.();
         } catch (error) {
             console.error('Error removing member:', error);
-            alert(error instanceof Error ? error.message : 'Failed to remove member');
+            alert(error instanceof Error ? error.message : t('components.groups.GroupMembers.failedRemoveMember'));
         }
     };
 
@@ -149,7 +150,7 @@ export default function GroupMembers({
             <div className="card p-6">
                 <h3 className="font-semibold text-surface-900 dark:text-surface-50 mb-4 flex items-center gap-2">
                     <Users className="w-5 h-5" />
-                    Members
+                    {t('components.groups.GroupMembers.members')}
                 </h3>
                 <div className="space-y-3">
                     {[...Array(3)].map((_, i) => (
@@ -170,7 +171,7 @@ export default function GroupMembers({
             <div className="card p-6">
                 <h3 className="font-semibold text-surface-900 dark:text-surface-50 mb-4 flex items-center gap-2">
                     <Users className="w-5 h-5" />
-                    Members
+                    {t('components.groups.GroupMembers.members')}
                 </h3>
                 <div className="space-y-3">
                     {members.map((member) => (
@@ -206,7 +207,7 @@ export default function GroupMembers({
                         to="/members"
                         className="flex items-center justify-center gap-1 mt-4 pt-4 border-t border-surface-100 dark:border-surface-700 text-sm text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium"
                     >
-                        View all members
+                        {t('components.groups.GroupMembers.viewAllMembers')}
                         <ChevronRight className="w-4 h-4" />
                     </Link>
                 )}
@@ -220,7 +221,7 @@ export default function GroupMembers({
             <div className="p-6 border-b border-surface-100 dark:border-surface-700">
                 <h3 className="font-semibold text-surface-900 dark:text-surface-50 flex items-center gap-2">
                     <Users className="w-5 h-5" />
-                    Members ({members.length}{hasMore ? '+' : ''})
+                    {t('components.groups.GroupMembers.members2')}{members.length}{hasMore ? '+' : ''})
                 </h3>
             </div>
             <div className="divide-y divide-surface-100 dark:divide-surface-700">
@@ -285,7 +286,7 @@ export default function GroupMembers({
                                                 className="w-full flex items-center gap-2 px-4 py-2 text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
                                             >
                                                 <ShieldPlus className="w-4 h-4" />
-                                                Make Moderator
+                                                {t('components.groups.GroupMembers.makeModerator')}
                                             </button>
                                         )}
                                         {canPromote && member.role === 'moderator' && (
@@ -295,14 +296,14 @@ export default function GroupMembers({
                                                     className="w-full flex items-center gap-2 px-4 py-2 text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
                                                 >
                                                     <Crown className="w-4 h-4" />
-                                                    Make Admin
+                                                    {t('components.groups.GroupMembers.makeAdmin')}
                                                 </button>
                                                 <button
                                                     onClick={() => handleRoleChange(member.user_id, 'member')}
                                                     className="w-full flex items-center gap-2 px-4 py-2 text-sm text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700"
                                                 >
                                                     <ShieldMinus className="w-4 h-4" />
-                                                    Remove Moderator
+                                                    {t('components.groups.GroupMembers.removeModerator')}
                                                 </button>
                                             </>
                                         )}
@@ -311,7 +312,7 @@ export default function GroupMembers({
                                             className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20"
                                         >
                                             <UserMinus className="w-4 h-4" />
-                                            Remove from Classroom
+                                            {t('components.groups.GroupMembers.removeFromClassroom')}
                                         </button>
                                     </div>
                                 )}
@@ -326,11 +327,11 @@ export default function GroupMembers({
                         {loadingMore ? (
                             <div className="flex items-center justify-center gap-2 text-surface-500 dark:text-surface-400">
                                 <Loader2 className="w-5 h-5 animate-spin" />
-                                <span className="text-sm">Loading more members...</span>
+                                <span className="text-sm">{t('components.groups.GroupMembers.loadingMoreMembers')}</span>
                             </div>
                         ) : (
                             <span className="text-sm text-surface-400 dark:text-surface-500">
-                                Scroll for more
+                                {t('components.groups.GroupMembers.scrollMore')}
                             </span>
                         )}
                     </div>

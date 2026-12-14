@@ -6,6 +6,7 @@ import { getGroupBySlug, updateGroup, deleteGroup, hasPermission } from '@/servi
 import type { GroupWithDetails } from '@/services/group';
 import { GroupMembers, CreateGroupModal } from '@/components/groups';
 import type { Group } from '@/types';
+import { t } from '@/i18n';
 
 export default function GroupSettings() {
     const { slug } = useParams<{ slug: string }>();
@@ -29,15 +30,15 @@ export default function GroupSettings() {
             setError(null);
             const data = await getGroupBySlug(slug, user?.id);
             if (!data) {
-                setError('Classroom not found');
+                setError(t('pages.GroupSettings.classroomNotFound'));
             } else if (!hasPermission(data.user_role, 'edit_settings')) {
-                setError('You do not have permission to edit this classroom');
+                setError(t('pages.GroupSettings.doNotHavePermissionEdit'));
             } else {
                 setGroup(data);
             }
         } catch (err) {
             console.error('Error fetching group:', err);
-            setError('Failed to load classroom');
+            setError(t('pages.GroupSettings.failedLoadClassroom'));
         } finally {
             setIsLoading(false);
         }
@@ -64,7 +65,7 @@ export default function GroupSettings() {
             fetchGroup();
         } catch (err) {
             console.error('Error updating layout:', err);
-            alert('Failed to update layout');
+            alert(t('pages.GroupSettings.failedUpdateLayout'));
         } finally {
             setIsUpdatingLayout(false);
         }
@@ -79,7 +80,7 @@ export default function GroupSettings() {
             fetchGroup();
         } catch (err) {
             console.error('Error updating access type:', err);
-            alert('Failed to update access type');
+            alert(t('pages.GroupSettings.failedUpdateAccessType'));
         } finally {
             setIsUpdatingAccess(false);
         }
@@ -94,7 +95,7 @@ export default function GroupSettings() {
             navigate('/classrooms', { replace: true });
         } catch (err) {
             console.error('Error deleting group:', err);
-            alert('Failed to delete classroom');
+            alert(t('pages.GroupSettings.failedDeleteClassroom'));
         } finally {
             setIsDeleting(false);
         }
@@ -113,13 +114,13 @@ export default function GroupSettings() {
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="text-center py-12">
                     <h2 className="text-xl font-semibold text-surface-900 dark:text-surface-100 mb-2">
-                        {error || 'Classroom not found'}
+                        {error || t('pages.GroupSettings.classroomNotFound')}
                     </h2>
                     <button
                         onClick={() => navigate('/classrooms')}
                         className="mt-4 px-4 py-2 text-primary-600 font-medium hover:bg-primary-50 rounded-lg transition-colors"
                     >
-                        Browse Classrooms
+                        {t('pages.GroupSettings.browseClassrooms')}
                     </button>
                 </div>
             </div>
@@ -139,7 +140,7 @@ export default function GroupSettings() {
                     <ArrowLeft className="w-5 h-5 text-surface-600 dark:text-surface-400" />
                 </button>
                 <div>
-                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Classroom Settings</h1>
+                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{t('pages.GroupSettings.classroomSettings')}</h1>
                     <p className="text-surface-500 dark:text-surface-400">{group.name}</p>
                 </div>
             </div>
@@ -148,9 +149,9 @@ export default function GroupSettings() {
                 {/* General Settings */}
                 <section className="card">
                     <div className="p-6 border-b border-surface-100 dark:border-surface-700">
-                        <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">General</h2>
+                        <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">{t('pages.GroupSettings.general')}</h2>
                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                            Manage your classroom's basic information
+                            {t('pages.GroupSettings.manageClassroomSBasicInformation')}
                         </p>
                     </div>
                     <div className="p-6">
@@ -170,17 +171,17 @@ export default function GroupSettings() {
                             <div className="flex-1">
                                 <h3 className="font-medium text-surface-900 dark:text-surface-100">{group.name}</h3>
                                 <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                    {group.description || 'No description'}
+                                    {group.description || t('pages.GroupSettings.noDescription')}
                                 </p>
                                 <p className="text-sm text-surface-400 dark:text-surface-500 mt-2">
-                                    /classrooms/{group.slug}
+                                    {t('pages.GroupSettings.classrooms')}{group.slug}
                                 </p>
                             </div>
                             <button
                                 onClick={() => setShowEditModal(true)}
                                 className="px-4 py-2 bg-surface-100 dark:bg-surface-700 text-surface-700 dark:text-surface-200 rounded-lg font-medium hover:bg-surface-200 dark:hover:bg-surface-600 transition-colors"
                             >
-                                Edit
+                                {t('pages.GroupSettings.edit')}
                             </button>
                         </div>
                     </div>
@@ -189,9 +190,9 @@ export default function GroupSettings() {
                 {/* Layout Settings */}
                 <section className="card">
                     <div className="p-6 border-b border-surface-100 dark:border-surface-700">
-                        <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">Layout</h2>
+                        <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">{t('pages.GroupSettings.layout')}</h2>
                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                            Choose the classroom detail page layout
+                            {t('pages.GroupSettings.chooseClassroomDetailPageLayout')}
                         </p>
                     </div>
                     <div className="p-6">
@@ -213,10 +214,10 @@ export default function GroupSettings() {
                                     <LayoutGrid className={`w-5 h-5 mt-0.5 ${group.layout_mode === 'default' ? 'text-primary-600 dark:text-primary-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                     <div>
                                         <h3 className={`font-medium ${group.layout_mode === 'default' ? 'text-primary-900 dark:text-primary-100' : 'text-surface-900 dark:text-surface-100'}`}>
-                                            Default Layout
+                                            {t('pages.GroupSettings.defaultLayout')}
                                         </h3>
                                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                            Header at top, tabs below, content in grid
+                                            {t('pages.GroupSettings.headerTopTabsBelowContent')}
                                         </p>
                                     </div>
                                 </div>
@@ -246,10 +247,10 @@ export default function GroupSettings() {
                                     <SidebarIcon className={`w-5 h-5 mt-0.5 ${group.layout_mode === 'sidebar' ? 'text-primary-600 dark:text-primary-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                     <div>
                                         <h3 className={`font-medium ${group.layout_mode === 'sidebar' ? 'text-primary-900 dark:text-primary-100' : 'text-surface-900 dark:text-surface-100'}`}>
-                                            Sidebar Layout
+                                            {t('pages.GroupSettings.sidebarLayout')}
                                         </h3>
                                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                            Header in right sidebar, tabs inline with content
+                                            {t('pages.GroupSettings.headerRightSidebarTabsInline')}
                                         </p>
                                     </div>
                                 </div>
@@ -279,10 +280,10 @@ export default function GroupSettings() {
                                     <GraduationCap className={`w-5 h-5 mt-0.5 ${group.layout_mode === 'learn' ? 'text-primary-600 dark:text-primary-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                     <div>
                                         <h3 className={`font-medium ${group.layout_mode === 'learn' ? 'text-primary-900 dark:text-primary-100' : 'text-surface-900 dark:text-surface-100'}`}>
-                                            Learn Mode
+                                            {t('pages.GroupSettings.learnMode')}
                                         </h3>
                                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                            Course-like layout with modules, lessons, and progress tracking
+                                            {t('pages.GroupSettings.courseLikeLayoutModulesLessons')}
                                         </p>
                                     </div>
                                 </div>
@@ -301,9 +302,9 @@ export default function GroupSettings() {
                 {/* Access Type Settings */}
                 <section className="card">
                     <div className="p-6 border-b border-surface-100 dark:border-surface-700">
-                        <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">Access Type</h2>
+                        <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">{t('pages.GroupSettings.accessType')}</h2>
                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                            Control who can access this classroom
+                            {t('pages.GroupSettings.controlWhoCanAccessClassroom')}
                         </p>
                     </div>
                     <div className="p-6">
@@ -325,10 +326,10 @@ export default function GroupSettings() {
                                     <Users className={`w-5 h-5 mt-0.5 ${!group.is_premium ? 'text-primary-600 dark:text-primary-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                     <div>
                                         <h3 className={`font-medium ${!group.is_premium ? 'text-primary-900 dark:text-primary-100' : 'text-surface-900 dark:text-surface-100'}`}>
-                                            Free Access
+                                            {t('pages.GroupSettings.freeAccess')}
                                         </h3>
                                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                            All members can join this classroom
+                                            {t('pages.GroupSettings.allMembersCanJoinClassroom')}
                                         </p>
                                     </div>
                                 </div>
@@ -358,10 +359,10 @@ export default function GroupSettings() {
                                     <Crown className={`w-5 h-5 mt-0.5 ${group.is_premium ? 'text-amber-600 dark:text-amber-400' : 'text-surface-400 dark:text-surface-500'}`} />
                                     <div>
                                         <h3 className={`font-medium ${group.is_premium ? 'text-amber-900 dark:text-amber-100' : 'text-surface-900 dark:text-surface-100'}`}>
-                                            Premium Only
+                                            {t('pages.GroupSettings.premiumOnly')}
                                         </h3>
                                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                            Only premium members can access
+                                            {t('pages.GroupSettings.onlyPremiumMembersCanAccess')}
                                         </p>
                                     </div>
                                 </div>
@@ -380,9 +381,9 @@ export default function GroupSettings() {
                 {/* Members Management */}
                 <section>
                     <div className="mb-4">
-                        <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">Members</h2>
+                        <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-50">{t('pages.GroupSettings.members')}</h2>
                         <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                            Manage classroom members and their roles
+                            {t('pages.GroupSettings.manageClassroomMembersTheirRoles')}
                         </p>
                     </div>
                     <GroupMembers
@@ -400,15 +401,15 @@ export default function GroupSettings() {
                         <div className="p-6 border-b border-red-100 dark:border-red-900 bg-red-50/50 dark:bg-red-900/20">
                             <h2 className="text-lg font-semibold text-red-900 dark:text-red-400 flex items-center gap-2">
                                 <AlertTriangle className="w-5 h-5" />
-                                Danger Zone
+                                {t('pages.GroupSettings.dangerZone')}
                             </h2>
                         </div>
                         <div className="p-6">
                             <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
                                 <div>
-                                    <h3 className="font-medium text-surface-900 dark:text-surface-100">Delete this classroom</h3>
+                                    <h3 className="font-medium text-surface-900 dark:text-surface-100">{t('pages.GroupSettings.deleteClassroom')}</h3>
                                     <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                                        Once you delete a classroom, there is no going back. All posts, comments, and member data will be permanently deleted.
+                                        {t('pages.GroupSettings.onceDeleteClassroomThereNo')}
                                     </p>
                                 </div>
                                 <button
@@ -416,7 +417,7 @@ export default function GroupSettings() {
                                     className="px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors flex items-center gap-2 flex-shrink-0"
                                 >
                                     <Trash2 className="w-4 h-4" />
-                                    Delete Classroom
+                                    {t('pages.GroupSettings.deleteClassroom2')}
                                 </button>
                             </div>
                         </div>
@@ -435,21 +436,21 @@ export default function GroupSettings() {
             {/* Delete Confirmation Modal */}
             {showDeleteConfirm && (
                 <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50 p-4">
-                    <div role="dialog" aria-modal="true" aria-label="Delete Classroom" className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-md max-h-[90dvh] overflow-y-auto p-6">
+                    <div role="dialog" aria-modal="true" aria-label={t('pages.GroupSettings.deleteClassroom2')} className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-md max-h-[90dvh] overflow-y-auto p-6">
                         <div className="flex items-center gap-3 text-red-600 dark:text-red-400 mb-4">
                             <AlertTriangle className="w-6 h-6" />
-                            <h2 className="text-xl font-semibold">Delete Classroom</h2>
+                            <h2 className="text-xl font-semibold">{t('pages.GroupSettings.deleteClassroom2')}</h2>
                         </div>
                         <p className="text-surface-600 dark:text-surface-300 mb-4">
-                            This action cannot be undone. This will permanently delete the
+                            {t('pages.GroupSettings.actionCannotUndoneWillPermanently')}
                             <strong> {group.name} </strong>
-                            classroom and all of its content.
+                            {t('pages.GroupSettings.classroomAllItsContent')}
                         </p>
                         <p className="text-surface-600 dark:text-surface-300 mb-4">
-                            Please type <strong>{group.name}</strong> to confirm.
+                            {t('pages.GroupSettings.pleaseType')} <strong>{group.name}</strong> {t('pages.GroupSettings.confirm')}
                         </p>
                         <input
-                            aria-label="Classroom name to confirm deletion"
+                            aria-label={t('pages.GroupSettings.classroomNameConfirmDeletion')}
                             type="text"
                             value={deleteConfirmText}
                             onChange={(e) => setDeleteConfirmText(e.target.value)}
@@ -464,7 +465,7 @@ export default function GroupSettings() {
                                 }}
                                 className="flex-1 px-4 py-2.5 border border-surface-200 dark:border-surface-700 rounded-lg text-surface-700 dark:text-surface-300 font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors"
                             >
-                                Cancel
+                                {t('pages.GroupSettings.cancel')}
                             </button>
                             <button
                                 onClick={handleDelete}
@@ -472,7 +473,7 @@ export default function GroupSettings() {
                                 className="flex-1 px-4 py-2.5 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                             >
                                 {isDeleting && <Loader2 className="w-4 h-4 animate-spin" />}
-                                Delete Classroom
+                                {t('pages.GroupSettings.deleteClassroom2')}
                             </button>
                         </div>
                     </div>

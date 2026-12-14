@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Loader2, ArrowLeft, Check } from 'lucide-react';
+import { t } from '@/i18n';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -27,12 +28,12 @@ export default function ForgotPassword() {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.error || 'Failed to send reset email');
+                throw new Error(data.error || t('pages.auth.ForgotPassword.failedSendResetEmail'));
             }
 
             setSuccess(true);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to send reset email');
+            setError(err instanceof Error ? err.message : t('pages.auth.ForgotPassword.failedSendResetEmail'));
         } finally {
             setIsLoading(false);
         }
@@ -46,16 +47,15 @@ export default function ForgotPassword() {
                 <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                     <Check className="w-8 h-8 text-green-600 dark:text-green-400" />
                 </div>
-                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 mb-2">Check your email</h1>
+                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 mb-2">{t('pages.auth.ForgotPassword.checkEmail')}</h1>
                 <p className="text-surface-500 dark:text-surface-400 mb-6">
-                    If an account exists with <strong>{email}</strong>, we've sent a password reset link.
-                    The link will expire in 1 hour.
+                    {t('pages.auth.ForgotPassword.ifAccountExists')} <strong>{email}</strong>{t('pages.auth.ForgotPassword.weVeSentPasswordReset')}
                 </p>
                 <p className="text-surface-400 dark:text-surface-500 text-sm mb-6">
-                    Don't see the email? Check your spam folder.
+                    {t('pages.auth.ForgotPassword.donTSeeEmailCheck')}
                 </p>
                 <Link to="/login" className="btn-primary w-full py-2.5">
-                    Back to login
+                    {t('pages.auth.ForgotPassword.backLogin')}
                 </Link>
             </div>
             </div>
@@ -70,14 +70,14 @@ export default function ForgotPassword() {
                 className="inline-flex items-center gap-1 text-sm text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300 mb-6"
             >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Back to login</span>
+                <span>{t('pages.auth.ForgotPassword.backLogin')}</span>
             </Link>
 
             {/* Header */}
             <div className="text-center mb-8">
-                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Forgot password?</h1>
+                <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{t('pages.auth.ForgotPassword.forgotPassword')}</h1>
                 <p className="text-surface-500 dark:text-surface-400 mt-2">
-                    No worries, we'll send you reset instructions
+                    {t('pages.auth.ForgotPassword.noWorriesWeLlSend')}
                 </p>
             </div>
 
@@ -93,7 +93,7 @@ export default function ForgotPassword() {
                 {/* Email field */}
                 <div>
                     <label htmlFor="email" className="label">
-                        Email address
+                        {t('pages.auth.ForgotPassword.emailAddress')}
                     </label>
                     <div className="relative">
                         <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
@@ -119,10 +119,10 @@ export default function ForgotPassword() {
                     {isLoading ? (
                         <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Sending...</span>
+                            <span>{t('pages.auth.ForgotPassword.sending')}</span>
                         </>
                     ) : (
-                        <span>Reset password</span>
+                        <span>{t('pages.auth.ForgotPassword.resetPassword')}</span>
                     )}
                 </button>
             </form>

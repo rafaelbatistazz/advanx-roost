@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X, Eye, EyeOff, Loader2, Check, AlertCircle, Lock } from 'lucide-react';
 import { supabase } from '@/services/supabase';
+import { t } from '@/i18n';
 
 interface ChangePasswordModalProps {
     isOpen: boolean;
@@ -31,16 +32,16 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
 
     const validatePassword = (password: string): string | null => {
         if (password.length < 8) {
-            return 'Password must be at least 8 characters';
+            return t('components.settings.ChangePasswordModal.passwordMustLeast8Characters');
         }
         if (!/[A-Z]/.test(password)) {
-            return 'Password must contain at least one uppercase letter';
+            return t('components.settings.ChangePasswordModal.passwordMustContainLeastOne');
         }
         if (!/[a-z]/.test(password)) {
-            return 'Password must contain at least one lowercase letter';
+            return t('components.settings.ChangePasswordModal.passwordMustContainLeastOne2');
         }
         if (!/[0-9]/.test(password)) {
-            return 'Password must contain at least one number';
+            return t('components.settings.ChangePasswordModal.passwordMustContainLeastOne3');
         }
         return null;
     };
@@ -51,7 +52,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
 
         // Validation
         if (!currentPassword) {
-            setError('Current password is required');
+            setError(t('components.settings.ChangePasswordModal.currentPasswordRequired'));
             return;
         }
 
@@ -62,12 +63,12 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
         }
 
         if (newPassword !== confirmPassword) {
-            setError('New passwords do not match');
+            setError(t('components.settings.ChangePasswordModal.newPasswordsDoNotMatch'));
             return;
         }
 
         if (currentPassword === newPassword) {
-            setError('New password must be different from current password');
+            setError(t('components.settings.ChangePasswordModal.newPasswordMustDifferentFrom'));
             return;
         }
 
@@ -77,7 +78,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
             // Get current session token
             const { data: { session } } = await supabase.auth.getSession();
             if (!session) {
-                throw new Error('You must be logged in to change your password');
+                throw new Error(t('components.settings.ChangePasswordModal.mustLoggedChangePassword'));
             }
 
             // Call backend to verify current password and change it
@@ -94,7 +95,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.error || 'Failed to change password');
+                throw new Error(data.error || t('components.settings.ChangePasswordModal.failedChangePassword'));
             }
 
             setSuccess(true);
@@ -104,7 +105,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                 handleClose();
             }, 2000);
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to change password');
+            setError(err instanceof Error ? err.message : t('components.settings.ChangePasswordModal.failedChangePassword'));
         } finally {
             setIsLoading(false);
         }
@@ -121,7 +122,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
             />
 
             {/* Modal */}
-            <div role="dialog" aria-modal="true" aria-label="Change Password" className="relative w-full max-w-md mx-4 bg-white dark:bg-surface-900 rounded-xl shadow-xl max-h-[90dvh] overflow-y-auto">
+            <div role="dialog" aria-modal="true" aria-label={t('components.settings.ChangePasswordModal.changePassword')} className="relative w-full max-w-md mx-4 bg-white dark:bg-surface-900 rounded-xl shadow-xl max-h-[90dvh] overflow-y-auto">
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b border-surface-200 dark:border-surface-700">
                     <div className="flex items-center gap-3">
@@ -129,12 +130,12 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                             <Lock className="w-5 h-5 text-primary-600 dark:text-primary-400" />
                         </div>
                         <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                            Change Password
+                            {t('components.settings.ChangePasswordModal.changePassword')}
                         </h2>
                     </div>
                     <button
                         onClick={handleClose}
-                        aria-label="Close change password dialog"
+                        aria-label={t('components.settings.ChangePasswordModal.closeChangePasswordDialog')}
                         disabled={isLoading}
                         className="p-2 text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                     >
@@ -148,7 +149,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                     {success && (
                         <div className="p-4 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-800 text-green-700 dark:text-green-400 rounded-lg flex items-center gap-3">
                             <Check className="w-5 h-5 flex-shrink-0" />
-                            <span>Password changed successfully!</span>
+                            <span>{t('components.settings.ChangePasswordModal.passwordChangedSuccessfully')}</span>
                         </div>
                     )}
 
@@ -165,7 +166,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                             {/* Current Password */}
                             <div>
                                 <label htmlFor="currentPassword" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                                    Current Password
+                                    {t('components.settings.ChangePasswordModal.currentPassword')}
                                 </label>
                                 <div className="relative">
                                     <input
@@ -173,7 +174,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                         type={showCurrentPassword ? 'text' : 'password'}
                                         value={currentPassword}
                                         onChange={(e) => setCurrentPassword(e.target.value)}
-                                        placeholder="Enter your current password"
+                                        placeholder={t('components.settings.ChangePasswordModal.enterCurrentPassword')}
                                         className="input pr-10"
                                         disabled={isLoading}
                                         autoComplete="current-password"
@@ -181,7 +182,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     <button
                                         type="button"
                                         onClick={() => setShowCurrentPassword(!showCurrentPassword)}
-                                        aria-label={showCurrentPassword ? "Hide current password" : "Show current password"}
+                                        aria-label={showCurrentPassword ? t('components.settings.ChangePasswordModal.hideCurrentPassword') : t('components.settings.ChangePasswordModal.showCurrentPassword')}
                                         aria-pressed={showCurrentPassword}
                                         className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
                                     >
@@ -197,7 +198,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                             {/* New Password */}
                             <div>
                                 <label htmlFor="newPassword" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                                    New Password
+                                    {t('components.settings.ChangePasswordModal.newPassword')}
                                 </label>
                                 <div className="relative">
                                     <input
@@ -205,7 +206,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                         type={showNewPassword ? 'text' : 'password'}
                                         value={newPassword}
                                         onChange={(e) => setNewPassword(e.target.value)}
-                                        placeholder="Enter your new password"
+                                        placeholder={t('components.settings.ChangePasswordModal.enterNewPassword')}
                                         className="input pr-10"
                                         disabled={isLoading}
                                         autoComplete="new-password"
@@ -213,7 +214,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     <button
                                         type="button"
                                         onClick={() => setShowNewPassword(!showNewPassword)}
-                                        aria-label={showNewPassword ? "Hide new password" : "Show new password"}
+                                        aria-label={showNewPassword ? t('components.settings.ChangePasswordModal.hideNewPassword') : t('components.settings.ChangePasswordModal.showNewPassword')}
                                         aria-pressed={showNewPassword}
                                         className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
                                     >
@@ -225,14 +226,14 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     </button>
                                 </div>
                                 <p className="text-xs text-surface-500 dark:text-surface-400 mt-1.5">
-                                    At least 8 characters with uppercase, lowercase, and a number
+                                    {t('components.settings.ChangePasswordModal.least8CharactersUppercaseLowercase')}
                                 </p>
                             </div>
 
                             {/* Confirm Password */}
                             <div>
                                 <label htmlFor="confirmPassword" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                                    Confirm New Password
+                                    {t('components.settings.ChangePasswordModal.confirmNewPassword')}
                                 </label>
                                 <div className="relative">
                                     <input
@@ -240,7 +241,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                         type={showConfirmPassword ? 'text' : 'password'}
                                         value={confirmPassword}
                                         onChange={(e) => setConfirmPassword(e.target.value)}
-                                        placeholder="Confirm your new password"
+                                        placeholder={t('components.settings.ChangePasswordModal.confirmNewPassword2')}
                                         className="input pr-10"
                                         disabled={isLoading}
                                         autoComplete="new-password"
@@ -248,7 +249,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     <button
                                         type="button"
                                         onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                                        aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                                        aria-label={showConfirmPassword ? t('components.settings.ChangePasswordModal.hideConfirmPassword') : t('components.settings.ChangePasswordModal.showConfirmPassword')}
                                         aria-pressed={showConfirmPassword}
                                         className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
                                     >
@@ -269,7 +270,7 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     disabled={isLoading}
                                     className="flex-1 px-4 py-2.5 border border-surface-300 dark:border-surface-600 text-surface-700 dark:text-surface-300 rounded-lg font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors disabled:opacity-50"
                                 >
-                                    Cancel
+                                    {t('components.settings.ChangePasswordModal.cancel')}
                                 </button>
                                 <button
                                     type="submit"
@@ -279,10 +280,10 @@ export default function ChangePasswordModal({ isOpen, onClose }: ChangePasswordM
                                     {isLoading ? (
                                         <>
                                             <Loader2 className="w-4 h-4 animate-spin" />
-                                            <span>Changing...</span>
+                                            <span>{t('components.settings.ChangePasswordModal.changing')}</span>
                                         </>
                                     ) : (
-                                        <span>Change Password</span>
+                                        <span>{t('components.settings.ChangePasswordModal.changePassword')}</span>
                                     )}
                                 </button>
                             </div>

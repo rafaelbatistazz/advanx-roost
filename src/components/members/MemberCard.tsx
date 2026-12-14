@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import type { Profile } from '@/types/database';
 import { ProBadge } from '@/components/common/ProBadge';
+import { t } from '@/i18n';
 
 interface MemberCardProps {
     member: Profile;
@@ -30,7 +31,7 @@ export function MemberCard({ member }: MemberCardProps) {
                         )}
                     </div>
                     {isOnline && (
-                        <div className="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white dark:border-surface-900 rounded-full" title="Online" />
+                        <div className="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white dark:border-surface-900 rounded-full" title={t('components.members.MemberCard.online')} />
                     )}
                 </div>
 
@@ -56,7 +57,7 @@ export function MemberCard({ member }: MemberCardProps) {
                     </p>
                 ) : (
                     <p className="text-sm text-surface-400 dark:text-surface-500 italic">
-                        No bio available
+                        {t('components.members.MemberCard.noBioAvailable')}
                     </p>
                 )}
             </div>
@@ -67,14 +68,14 @@ export function MemberCard({ member }: MemberCardProps) {
                     to={`/profile/${member.username}`}
                     className="flex items-center justify-center px-3 py-2 rounded-lg bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors text-xs font-medium"
                 >
-                    Profile
+                    {t('components.members.MemberCard.profile')}
                 </Link>
                 <Link
                     to={`/messages/${member.id}`}
                     className="flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-primary-600 text-white hover:bg-primary-700 transition-colors text-xs font-medium dark:bg-black dark:hover:bg-black"
                 >
                     <MessageCircle className="w-3.5 h-3.5" />
-                    Message
+                    {t('components.members.MemberCard.message')}
                 </Link>
             </div>
         </div>

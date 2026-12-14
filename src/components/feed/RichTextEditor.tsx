@@ -4,6 +4,7 @@ import type { EmojiClickData } from 'emoji-picker-react';
 import { Bold, Italic, Link, List, ListOrdered, Smile, Underline } from 'lucide-react';
 
 import EmojiPopover from '@/components/common/EmojiPopover';
+import { t } from '@/i18n';
 
 interface RichTextEditorProps {
     value: string;
@@ -45,14 +46,14 @@ export default function RichTextEditor({ value, onChange, placeholder, className
     };
 
     const addLink = () => {
-        const url = window.prompt('Enter an HTTPS URL');
+        const url = window.prompt(t('components.feed.RichTextEditor.enterHttpsUrl'));
         if (!url) return;
         try {
             const parsed = new URL(url);
             if (!['https:', 'http:'].includes(parsed.protocol)) throw new Error();
             runCommand('createLink', parsed.toString());
         } catch {
-            window.alert('Please enter a valid HTTP or HTTPS URL.');
+            window.alert(t('components.feed.RichTextEditor.pleaseEnterValidHttpHttps'));
         }
     };
 
@@ -64,12 +65,12 @@ export default function RichTextEditor({ value, onChange, placeholder, className
     };
 
     const tools = [
-        { label: 'Bold', icon: Bold, action: () => runCommand('bold') },
-        { label: 'Italic', icon: Italic, action: () => runCommand('italic') },
-        { label: 'Underline', icon: Underline, action: () => runCommand('underline') },
-        { label: 'Bulleted list', icon: List, action: () => runCommand('insertUnorderedList') },
-        { label: 'Numbered list', icon: ListOrdered, action: () => runCommand('insertOrderedList') },
-        { label: 'Link', icon: Link, action: addLink },
+        { label: t('components.feed.RichTextEditor.bold'), icon: Bold, action: () => runCommand('bold') },
+        { label: t('components.feed.RichTextEditor.italic'), icon: Italic, action: () => runCommand('italic') },
+        { label: t('components.feed.RichTextEditor.underline'), icon: Underline, action: () => runCommand('underline') },
+        { label: t('components.feed.RichTextEditor.bulletedList'), icon: List, action: () => runCommand('insertUnorderedList') },
+        { label: t('components.feed.RichTextEditor.numberedList'), icon: ListOrdered, action: () => runCommand('insertOrderedList') },
+        { label: t('components.feed.RichTextEditor.link'), icon: Link, action: addLink },
     ];
 
     return (
@@ -81,13 +82,13 @@ export default function RichTextEditor({ value, onChange, placeholder, className
                     </button>
                 ))}
             </div>
-            <button ref={emojiButtonRef} type="button" onClick={() => setShowEmojiPicker(!showEmojiPicker)} className="absolute top-2 right-2 z-10 p-2 rounded hover:bg-surface-200 dark:hover:bg-surface-700" title="Add emoji" aria-label="Add emoji">
+            <button ref={emojiButtonRef} type="button" onClick={() => setShowEmojiPicker(!showEmojiPicker)} className="absolute top-2 right-2 z-10 p-2 rounded hover:bg-surface-200 dark:hover:bg-surface-700" title={t('components.feed.RichTextEditor.addEmoji')} aria-label={t('components.feed.RichTextEditor.addEmoji')}>
                 <Smile className="w-5 h-5 text-surface-500 dark:text-surface-400" />
             </button>
             {showEmojiPicker && (
                 <EmojiPopover anchorRef={emojiButtonRef} onClose={() => setShowEmojiPicker(false)} onEmojiClick={handleEmojiClick} />
             )}
-            <div ref={editorRef} contentEditable role="textbox" aria-multiline="true" aria-label={placeholder || 'Post content'} data-placeholder={placeholder}
+            <div ref={editorRef} contentEditable role="textbox" aria-multiline="true" aria-label={placeholder || t('components.feed.RichTextEditor.postContent')} data-placeholder={placeholder}
                 onInput={emitChange} onBlur={emitChange}
                 className="min-h-[200px] p-4 bg-white dark:bg-surface-900 text-surface-900 dark:text-surface-100 outline-none empty:before:content-[attr(data-placeholder)] empty:before:text-surface-400"
                 suppressContentEditableWarning />

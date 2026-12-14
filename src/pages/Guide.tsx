@@ -16,6 +16,7 @@ import {
     ZoomIn,
     X,
 } from 'lucide-react';
+import { t } from '@/i18n';
 
 // Step type with optional screenshot
 interface GuideStep {
@@ -40,152 +41,152 @@ interface GuideSection {
 const guideSections: GuideSection[] = [
     {
         id: 'getting-started',
-        title: 'Getting Started',
+        title: t('pages.Guide.gettingStarted'),
         icon: Sparkles,
-        description: 'Learn the basics of navigating and using the platform',
+        description: t('pages.Guide.learnBasicsNavigatingUsingPlatform'),
         steps: [
             {
-                title: 'Set Up Your Profile',
-                description: 'After signing in, click on your avatar in the top-right corner and select "Settings" to customize your profile. Add a profile picture, display name, bio, and location to help other members get to know you.',
-                tips: ['Use a recognizable photo', 'Write a brief bio about your interests', 'Add your location to connect with nearby members'],
-                screenshot: { src: '/guide-screenshots/settings.png', alt: 'Profile Settings Page' },
+                title: t('pages.Guide.setUpProfile'),
+                description: t('pages.Guide.afterSigningClickAvatarTop'),
+                tips: [t('pages.Guide.tipPhoto'), t('pages.Guide.tipBio'), t('pages.Guide.tipLocation')],
+                screenshot: { src: '/guide-screenshots/settings.png', alt: t('pages.Guide.altProfileSettings') },
             },
             {
-                title: 'Explore the Home Feed',
-                description: 'The home feed shows all community posts. You can filter posts by category, see what\'s trending, and discover new content from fellow members.',
-                tips: ['Use category filters to find relevant content', 'Check the sidebar for top contributors', 'Click on member avatars to view their profiles'],
-                screenshot: { src: '/guide-screenshots/home-feed.png', alt: 'Home Feed' },
+                title: t('pages.Guide.exploreHomeFeed'),
+                description: t('pages.Guide.homeFeedShowsAllCommunity'),
+                tips: [t('pages.Guide.tipCategoryFilters'), t('pages.Guide.tipSidebarContributors'), t('pages.Guide.tipAvatars')],
+                screenshot: { src: '/guide-screenshots/home-feed.png', alt: t('pages.Guide.altHomeFeed') },
             },
             {
-                title: 'Join Classrooms',
-                description: 'Classrooms are specialized groups focused on specific topics. Browse available classrooms and join the ones that interest you to access exclusive content and discussions.',
-                tips: ['Each classroom has its own feed and events', 'Some classrooms may require approval to join', 'You can leave a classroom anytime from its settings'],
-                screenshot: { src: '/guide-screenshots/classrooms.png', alt: 'Classrooms Page' },
+                title: t('pages.Guide.joinClassrooms'),
+                description: t('pages.Guide.classroomsSpecializedGroupsFocusedSpecific'),
+                tips: [t('pages.Guide.tipClassroomFeed'), t('pages.Guide.tipClassroomApproval'), t('pages.Guide.tipLeaveClassroom')],
+                screenshot: { src: '/guide-screenshots/classrooms.png', alt: t('pages.Guide.altClassrooms') },
             },
         ],
     },
     {
         id: 'creating-posts',
-        title: 'Creating Posts',
+        title: t('pages.Guide.creatingPosts'),
         icon: PenSquare,
-        description: 'Share your thoughts, questions, and achievements with the community',
+        description: t('pages.Guide.shareThoughtsQuestionsAchievementsCommunity'),
         steps: [
             {
-                title: 'Start a New Post',
-                description: 'Click the "Create Post" button or the post composer at the top of your feed. Give your post a descriptive title and select an appropriate category.',
-                tips: ['Choose the right category for better visibility', 'Descriptive titles attract more engagement', 'You can post to the main feed or a specific classroom'],
-                screenshot: { src: '/guide-screenshots/home-feed.png', alt: 'Post Composer on Home Feed' },
+                title: t('pages.Guide.startNewPost'),
+                description: t('pages.Guide.clickCreatePostButtonPost'),
+                tips: [t('pages.Guide.tipCategory'), t('pages.Guide.tipTitles'), t('pages.Guide.tipWhereToPost')],
+                screenshot: { src: '/guide-screenshots/home-feed.png', alt: t('pages.Guide.altPostComposer') },
             },
             {
-                title: 'Add Rich Content',
-                description: 'Use the rich text editor to format your post with headings, lists, code blocks, and more. You can also embed images and videos to make your posts more engaging.',
-                tips: ['Drag and drop images directly into the editor', 'YouTube and Vimeo links are automatically embedded', 'Use code blocks for sharing code snippets'],
+                title: t('pages.Guide.addRichContent'),
+                description: t('pages.Guide.useRichTextEditorFormat'),
+                tips: [t('pages.Guide.tipDragImages'), t('pages.Guide.tipEmbeds'), t('pages.Guide.tipCodeBlocks')],
             },
             {
-                title: 'Engage with Comments',
-                description: 'After posting, stay engaged by responding to comments. This builds relationships and encourages more discussion on your posts.',
-                tips: ['Reply to comments to keep the conversation going', 'Use @mentions to notify specific members', 'Pin important comments as the post author'],
+                title: t('pages.Guide.engageComments'),
+                description: t('pages.Guide.afterPostingStayEngagedResponding'),
+                tips: [t('pages.Guide.tipReply'), t('pages.Guide.tipMentions'), t('pages.Guide.tipPin')],
             },
         ],
     },
     {
         id: 'messaging',
-        title: 'Direct Messaging',
+        title: t('pages.Guide.directMessaging'),
         icon: MessageSquare,
-        description: 'Connect privately with other community members',
+        description: t('pages.Guide.connectPrivatelyOtherCommunityMembers'),
         steps: [
             {
-                title: 'Start a Conversation',
-                description: 'Click the Messages icon in the navigation bar to access your inbox. Click "New Message" or click on a member\'s profile and select "Message" to start a conversation.',
-                tips: ['Your recent conversations appear in the sidebar', 'Unread messages show a notification badge', 'You can send text, images, and files'],
-                screenshot: { src: '/guide-screenshots/messages.png', alt: 'Messages Page' },
+                title: t('pages.Guide.startConversation'),
+                description: t('pages.Guide.clickMessagesIconNavigationBar'),
+                tips: [t('pages.Guide.tipRecentConversations'), t('pages.Guide.tipUnreadBadge'), t('pages.Guide.tipSendFiles')],
+                screenshot: { src: '/guide-screenshots/messages.png', alt: t('pages.Guide.altMessages') },
             },
             {
-                title: 'Message Features',
-                description: 'Messages support real-time delivery with read receipts. You can see when your message was delivered and when it was read by the recipient.',
-                tips: ['Blue checkmarks indicate read messages', 'Press Enter to send, Shift+Enter for new line', 'Attach files using the paperclip icon'],
+                title: t('pages.Guide.messageFeatures'),
+                description: t('pages.Guide.messagesSupportRealTimeDelivery'),
+                tips: [t('pages.Guide.tipReadReceipts'), t('pages.Guide.tipEnter'), t('pages.Guide.tipAttach')],
             },
         ],
     },
     {
         id: 'events-calendar',
-        title: 'Events & Calendar',
+        title: t('pages.Guide.eventsCalendar'),
         icon: Calendar,
-        description: 'Discover and participate in community events',
+        description: t('pages.Guide.discoverParticipateCommunityEvents'),
         steps: [
             {
-                title: 'Browse Events',
-                description: 'Access the Calendar from the navigation bar to see all upcoming community events. Events can be community-wide or specific to a classroom you\'ve joined.',
-                tips: ['Click on a date to see events for that day', 'Filter by classroom to see specific events', 'Upcoming events also appear in the sidebar'],
-                screenshot: { src: '/guide-screenshots/calendar.png', alt: 'Calendar View' },
+                title: t('pages.Guide.browseEvents'),
+                description: t('pages.Guide.accessCalendarFromNavigationBar'),
+                tips: [t('pages.Guide.tipClickDate'), t('pages.Guide.tipFilterClassroom'), t('pages.Guide.tipUpcomingSidebar')],
+                screenshot: { src: '/guide-screenshots/calendar.png', alt: t('pages.Guide.altCalendar') },
             },
             {
-                title: 'RSVP to Events',
-                description: 'Click on an event to see its details including time, location, description, and attendees. Click "RSVP" to confirm your attendance.',
-                tips: ['You\'ll receive reminders for events you\'ve RSVP\'d to', 'See who else is attending', 'Add events to your personal calendar'],
+                title: t('pages.Guide.rsvpEvents'),
+                description: t('pages.Guide.clickEventSeeItsDetails'),
+                tips: [t('pages.Guide.tipReminders'), t('pages.Guide.tipAttendees'), t('pages.Guide.tipPersonalCalendar')],
             },
             {
-                title: 'Create Events (Moderators)',
-                description: 'If you\'re a classroom moderator or admin, you can create events for your community. Click on a calendar date or use the "Create Event" button.',
-                tips: ['Set clear titles and descriptions', 'Include all relevant details like links or location', 'Events can be recurring or one-time'],
+                title: t('pages.Guide.createEventsModerators'),
+                description: t('pages.Guide.ifReClassroomModeratorAdmin'),
+                tips: [t('pages.Guide.tipEventTitles'), t('pages.Guide.tipEventDetails'), t('pages.Guide.tipRecurring')],
             },
         ],
     },
     {
         id: 'leaderboard',
-        title: 'Leaderboard & Points',
+        title: t('pages.Guide.leaderboardPoints'),
         icon: Trophy,
-        description: 'Track your contributions and compete with other members',
+        description: t('pages.Guide.trackContributionsCompeteOtherMembers'),
         steps: [
             {
-                title: 'Earning Points',
-                description: 'You earn points for various activities in the community. Points reflect your engagement and contribution to the community.',
-                tips: ['Creating posts: 10 points', 'Comments: 5 points', 'Receiving reactions: 1-2 points', 'Hosting events: 15 points'],
+                title: t('pages.Guide.earningPoints'),
+                description: t('pages.Guide.earnPointsVariousActivitiesCommunity'),
+                tips: [t('pages.Guide.tipPointsPosts'), t('pages.Guide.tipPointsComments'), t('pages.Guide.tipPointsReactions'), t('pages.Guide.tipPointsEvents')],
             },
             {
-                title: 'Climbing the Leaderboard',
-                description: 'The leaderboard shows top contributors for the past 30 days. Consistent engagement helps you climb the ranks and gain recognition.',
-                tips: ['Check your current rank on your profile', 'View the full leaderboard from the sidebar', 'Each classroom has its own leaderboard'],
-                screenshot: { src: '/guide-screenshots/leaderboard.png', alt: 'Leaderboard Page' },
+                title: t('pages.Guide.climbingLeaderboard'),
+                description: t('pages.Guide.leaderboardShowsTopContributorsPast'),
+                tips: [t('pages.Guide.tipRankProfile'), t('pages.Guide.tipFullLeaderboard'), t('pages.Guide.tipClassroomLeaderboard')],
+                screenshot: { src: '/guide-screenshots/leaderboard.png', alt: t('pages.Guide.altLeaderboard') },
             },
         ],
     },
     {
         id: 'notifications',
-        title: 'Notifications',
+        title: t('pages.Guide.notifications'),
         icon: Bell,
-        description: 'Stay updated on activity that matters to you',
+        description: t('pages.Guide.stayUpdatedActivityMatters'),
         steps: [
             {
-                title: 'Notification Types',
-                description: 'You\'ll receive notifications for various activities including replies to your posts, mentions, new messages, event reminders, and more.',
-                tips: ['Click the bell icon to see all notifications', 'Unread notifications show a red badge', 'Click a notification to go directly to the content'],
+                title: t('pages.Guide.notificationTypes'),
+                description: t('pages.Guide.llReceiveNotificationsVariousActivities'),
+                tips: [t('pages.Guide.tipBell'), t('pages.Guide.tipRedBadge'), t('pages.Guide.tipGoToContent')],
             },
             {
-                title: 'Managing Notifications',
-                description: 'Mark notifications as read individually or mark all as read. You can customize which notifications you receive in your settings.',
-                tips: ['Swipe or click to mark as read', 'Use "Mark all read" to clear the badge', 'Adjust preferences in Settings > Notifications'],
-                screenshot: { src: '/guide-screenshots/settings.png', alt: 'Settings Page for Notification Preferences' },
+                title: t('pages.Guide.managingNotifications'),
+                description: t('pages.Guide.markNotificationsAsReadIndividually'),
+                tips: [t('pages.Guide.tipMarkRead'), t('pages.Guide.tipMarkAllRead'), t('pages.Guide.tipPreferences')],
+                screenshot: { src: '/guide-screenshots/settings.png', alt: t('pages.Guide.altNotificationSettings') },
             },
         ],
     },
     {
         id: 'members',
-        title: 'Member Directory',
+        title: t('pages.Guide.memberDirectory'),
         icon: Users,
-        description: 'Discover and connect with community members',
+        description: t('pages.Guide.discoverConnectCommunityMembers'),
         steps: [
             {
-                title: 'Browse Members',
-                description: 'Access the Members directory from the navigation bar. Browse through all community members with their profiles, and see who\'s currently online.',
-                tips: ['Green dot indicates online members', 'Use search to find specific members', 'Filter by online status'],
-                screenshot: { src: '/guide-screenshots/members.png', alt: 'Members Directory' },
+                title: t('pages.Guide.browseMembers'),
+                description: t('pages.Guide.accessMembersDirectoryFromNavigation'),
+                tips: [t('pages.Guide.tipGreenDot'), t('pages.Guide.tipSearchMembers'), t('pages.Guide.tipFilterOnline')],
+                screenshot: { src: '/guide-screenshots/members.png', alt: t('pages.Guide.altMembers') },
             },
             {
-                title: 'Member Profiles',
-                description: 'Click on any member to view their full profile including their bio, posts, and activity. From there, you can send them a message or follow their content.',
-                tips: ['See their recent posts and comments', 'View their points and rank', 'Quick actions for messaging'],
-                screenshot: { src: '/guide-screenshots/profile.png', alt: 'Member Profile Page' },
+                title: t('pages.Guide.memberProfiles'),
+                description: t('pages.Guide.clickAnyMemberViewTheir'),
+                tips: [t('pages.Guide.tipRecentPosts'), t('pages.Guide.tipPointsRank'), t('pages.Guide.tipQuickMessage')],
+                screenshot: { src: '/guide-screenshots/profile.png', alt: t('pages.Guide.altMemberProfile') },
             },
         ],
     },
@@ -304,14 +305,14 @@ function Lightbox({
         >
             <button
                 onClick={onClose}
-                aria-label="Close screenshot preview"
+                aria-label={t('pages.Guide.closeScreenshotPreview')}
                 className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
             >
                 <X className="w-6 h-6 text-white" />
             </button>
             <img
                 src={selectedImage}
-                alt="Screenshot preview"
+                alt={t('pages.Guide.screenshotPreview')}
                 className="max-w-full max-h-[90vh] rounded-lg shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
             />
@@ -375,11 +376,10 @@ export default function Guide() {
                     <BookOpen className="w-8 h-8 text-primary-600 dark:text-primary-400" />
                 </div>
                 <h1 className="text-3xl font-bold text-surface-900 dark:text-surface-100 mb-3">
-                    Platform Guide
+                    {t('pages.Guide.platformGuide')}
                 </h1>
                 <p className="text-lg text-surface-600 dark:text-surface-400 max-w-2xl mx-auto">
-                    Everything you need to know to get the most out of {APP_CONFIG.name}.
-                    Learn how to connect, share, and grow with our community.
+                    {t('pages.Guide.everythingNeedKnowGetMost', { name: APP_CONFIG.name })}
                 </p>
             </div>
 
@@ -387,23 +387,23 @@ export default function Guide() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
                 <FeatureCard
                     icon={Home}
-                    title="Community Feed"
-                    description="Share and discover posts from members"
+                    title={t('pages.Guide.communityFeed')}
+                    description={t('pages.Guide.shareDiscoverPostsFromMembers')}
                 />
                 <FeatureCard
                     icon={Users}
-                    title="Classrooms"
-                    description="Join topic-focused groups"
+                    title={t('pages.Guide.classrooms')}
+                    description={t('pages.Guide.joinTopicFocusedGroups')}
                 />
                 <FeatureCard
                     icon={MessageSquare}
-                    title="Direct Messages"
-                    description="Private conversations with members"
+                    title={t('pages.Guide.directMessages')}
+                    description={t('pages.Guide.privateConversationsMembers')}
                 />
                 <FeatureCard
                     icon={Calendar}
-                    title="Events"
-                    description="Discover and join community events"
+                    title={t('pages.Guide.events')}
+                    description={t('pages.Guide.discoverJoinCommunityEvents')}
                 />
             </div>
 
@@ -413,7 +413,7 @@ export default function Guide() {
                 <div className="lg:col-span-1">
                     <div className="sticky top-24">
                         <h2 className="text-sm font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wider mb-4 px-4">
-                            Guide Sections
+                            {t('pages.Guide.guideSections')}
                         </h2>
                         <GuideSidebar
                             sections={guideSections}
@@ -464,7 +464,7 @@ export default function Guide() {
                                     className="flex items-center gap-2 text-surface-600 dark:text-surface-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
                                 >
                                     <ChevronRight className="w-4 h-4 rotate-180" />
-                                    Previous Section
+                                    {t('pages.Guide.previousSection')}
                                 </button>
                             ) : (
                                 <div />
@@ -479,7 +479,7 @@ export default function Guide() {
                                     }}
                                     className="flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors font-medium"
                                 >
-                                    Next Section
+                                    {t('pages.Guide.nextSection')}
                                     <ChevronRight className="w-4 h-4" />
                                 </button>
                             ) : (
@@ -491,7 +491,7 @@ export default function Guide() {
                     {/* Quick Actions */}
                     <div className="mt-8 bg-gradient-to-r from-surface-100 to-surface-50 dark:from-surface-800 dark:to-surface-900 rounded-2xl p-8 border border-surface-200 dark:border-surface-700">
                         <h3 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-4">
-                            Quick Actions
+                            {t('pages.Guide.quickActions')}
                         </h3>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <a
@@ -499,21 +499,21 @@ export default function Guide() {
                                 className="flex items-center gap-3 p-4 bg-white dark:bg-surface-800 rounded-xl border border-surface-200 dark:border-surface-700 hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
                             >
                                 <Home className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                                <span className="font-medium text-surface-900 dark:text-surface-100">Go to Feed</span>
+                                <span className="font-medium text-surface-900 dark:text-surface-100">{t('pages.Guide.goFeed')}</span>
                             </a>
                             <a
                                 href="/classrooms"
                                 className="flex items-center gap-3 p-4 bg-white dark:bg-surface-800 rounded-xl border border-surface-200 dark:border-surface-700 hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
                             >
                                 <Users className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                                <span className="font-medium text-surface-900 dark:text-surface-100">Browse Classrooms</span>
+                                <span className="font-medium text-surface-900 dark:text-surface-100">{t('pages.Guide.browseClassrooms')}</span>
                             </a>
                             <a
                                 href="/settings"
                                 className="flex items-center gap-3 p-4 bg-white dark:bg-surface-800 rounded-xl border border-surface-200 dark:border-surface-700 hover:border-primary-300 dark:hover:border-primary-700 transition-colors"
                             >
                                 <Settings className="w-5 h-5 text-primary-600 dark:text-primary-400" />
-                                <span className="font-medium text-surface-900 dark:text-surface-100">Edit Settings</span>
+                                <span className="font-medium text-surface-900 dark:text-surface-100">{t('pages.Guide.editSettings')}</span>
                             </a>
                         </div>
                     </div>
@@ -521,11 +521,11 @@ export default function Guide() {
                     {/* Need Help */}
                     <div className="mt-6 text-center">
                         <p className="text-surface-500 dark:text-surface-400">
-                            Still have questions?{' '}
+                            {t('pages.Guide.stillHaveQuestions')}{' '}
                             <a href="/messages" className="text-primary-600 dark:text-primary-400 hover:underline">
-                                Send us a message
+                                {t('pages.Guide.sendUsMessage')}
                             </a>{' '}
-                            and we'll be happy to help!
+                            {t('pages.Guide.weLlHappyHelp')}
                         </p>
                     </div>
                 </div>

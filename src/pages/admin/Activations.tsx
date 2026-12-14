@@ -35,14 +35,15 @@ import {
     type AdminActivationProduct,
 } from '@/services/activation';
 import type { ActivationRequestStatus } from '@/types/database';
+import { t as tr, locale } from '@/i18n';
 
 // Status badge helper
 function StatusBadge({ status }: { status: ActivationRequestStatus }) {
     const config = {
-        pending: { label: 'Pending', color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400', icon: Clock },
-        in_progress: { label: 'In Progress', color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400', icon: Loader2 },
-        completed: { label: 'Completed', color: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400', icon: CheckCircle },
-        rejected: { label: 'Rejected', color: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400', icon: XCircle },
+        pending: { label: tr('pages.admin.Activations.pending'), color: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400', icon: Clock },
+        in_progress: { label: tr('pages.admin.Activations.progress'), color: 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400', icon: Loader2 },
+        completed: { label: tr('pages.admin.Activations.completed'), color: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400', icon: CheckCircle },
+        rejected: { label: tr('pages.admin.Activations.rejected'), color: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400', icon: XCircle },
     };
     const { label, color, icon: Icon } = config[status] || config.pending;
 
@@ -178,7 +179,7 @@ export default function AdminActivations() {
             await fetchStats();
         } catch (err) {
             console.error('Failed to create product:', err);
-            alert('Failed to create product');
+            alert(tr('pages.admin.Activations.failedCreateProduct'));
         } finally {
             setSaving(false);
         }
@@ -212,14 +213,14 @@ export default function AdminActivations() {
             await fetchProducts();
         } catch (err) {
             console.error('Failed to update product:', err);
-            alert('Failed to update product');
+            alert(tr('pages.admin.Activations.failedUpdateProduct'));
         } finally {
             setSaving(false);
         }
     };
 
     const handleDeleteProduct = async (productId: string) => {
-        if (!confirm('Are you sure you want to delete this product? Existing requests will not be affected.')) {
+        if (!confirm(tr('pages.admin.Activations.sureWantDeleteProductExisting'))) {
             return;
         }
         try {
@@ -228,7 +229,7 @@ export default function AdminActivations() {
             await fetchStats();
         } catch (err) {
             console.error('Failed to delete product:', err);
-            alert('Failed to delete product');
+            alert(tr('pages.admin.Activations.failedDeleteProduct'));
         }
     };
 
@@ -279,7 +280,7 @@ export default function AdminActivations() {
 
             if (!response.ok) {
                 const error = await response.json();
-                throw new Error(error.error || 'Failed to process request');
+                throw new Error(error.error || tr('pages.admin.Activations.failedProcessRequest'));
             }
 
             setSelectedRequest(null);
@@ -289,7 +290,7 @@ export default function AdminActivations() {
             await fetchStats();
         } catch (err) {
             console.error('Failed to process request:', err);
-            alert(err instanceof Error ? err.message : 'Failed to process request');
+            alert(err instanceof Error ? err.message : tr('pages.admin.Activations.failedProcessRequest'));
         } finally {
             setProcessing(false);
         }
@@ -310,10 +311,10 @@ export default function AdminActivations() {
                 <div>
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 flex items-center gap-3">
                         <Key className="w-7 h-7 text-primary-500" />
-                        Product Activations
+                        {tr('pages.admin.Activations.productActivations')}
                     </h1>
                     <p className="text-surface-500 dark:text-surface-400 mt-1">
-                        Manage activation products and process user requests
+                        {tr('pages.admin.Activations.manageActivationProductsProcessUser')}
                     </p>
                 </div>
                 <button
@@ -325,7 +326,7 @@ export default function AdminActivations() {
                     className="flex items-center gap-2 px-4 py-2 bg-surface-100 dark:bg-surface-800 hover:bg-surface-200 dark:hover:bg-surface-700 rounded-lg text-surface-700 dark:text-surface-300 transition-colors"
                 >
                     <RefreshCw className="w-4 h-4" />
-                    Refresh
+                    {tr('pages.admin.Activations.refresh')}
                 </button>
             </div>
 
@@ -338,7 +339,7 @@ export default function AdminActivations() {
                         </div>
                         <div>
                             <p className="text-xl font-bold text-surface-900 dark:text-surface-100">{stats?.total_products || 0}</p>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">Products</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.products')}</p>
                         </div>
                     </div>
                 </div>
@@ -350,7 +351,7 @@ export default function AdminActivations() {
                         </div>
                         <div>
                             <p className="text-xl font-bold text-surface-900 dark:text-surface-100">{stats?.pending_requests || 0}</p>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">Pending</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.pending')}</p>
                         </div>
                     </div>
                 </div>
@@ -362,7 +363,7 @@ export default function AdminActivations() {
                         </div>
                         <div>
                             <p className="text-xl font-bold text-surface-900 dark:text-surface-100">{stats?.completed_this_month || 0}</p>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">This Month</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.month')}</p>
                         </div>
                     </div>
                 </div>
@@ -374,7 +375,7 @@ export default function AdminActivations() {
                         </div>
                         <div>
                             <p className="text-xl font-bold text-surface-900 dark:text-surface-100">{stats?.total_requests || 0}</p>
-                            <p className="text-xs text-surface-500 dark:text-surface-400">Total Requests</p>
+                            <p className="text-xs text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.totalRequests')}</p>
                         </div>
                     </div>
                 </div>
@@ -391,7 +392,7 @@ export default function AdminActivations() {
                                 : 'border-transparent text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
                         }`}
                     >
-                        Requests
+                        {tr('pages.admin.Activations.requests')}
                         {(stats?.pending_requests || 0) > 0 && (
                             <span className="ml-2 px-2 py-0.5 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 rounded-full text-xs">
                                 {stats?.pending_requests}
@@ -406,7 +407,7 @@ export default function AdminActivations() {
                                 : 'border-transparent text-surface-500 hover:text-surface-700 dark:hover:text-surface-300'
                         }`}
                     >
-                        Products
+                        {tr('pages.admin.Activations.products')}
                     </button>
                 </div>
             </div>
@@ -424,15 +425,15 @@ export default function AdminActivations() {
                             }}
                             className="px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                         >
-                            <option value="all">All Status</option>
-                            <option value="pending">Pending</option>
-                            <option value="in_progress">In Progress</option>
-                            <option value="completed">Completed</option>
-                            <option value="rejected">Rejected</option>
+                            <option value="all">{tr('pages.admin.Activations.allStatus')}</option>
+                            <option value="pending">{tr('pages.admin.Activations.pending')}</option>
+                            <option value="in_progress">{tr('pages.admin.Activations.progress')}</option>
+                            <option value="completed">{tr('pages.admin.Activations.completed')}</option>
+                            <option value="rejected">{tr('pages.admin.Activations.rejected')}</option>
                         </select>
                         <input
                             type="text"
-                            placeholder="Search by website..."
+                            placeholder={tr('pages.admin.Activations.searchWebsite')}
                             value={searchQuery}
                             onChange={(e) => {
                                 setSearchQuery(e.target.value);
@@ -447,19 +448,19 @@ export default function AdminActivations() {
                         {requests.length === 0 ? (
                             <div className="p-8 text-center text-surface-500 dark:text-surface-400">
                                 <Clock className="w-12 h-12 mx-auto text-surface-300 dark:text-surface-600 mb-3" />
-                                <p>No activation requests found</p>
+                                <p>{tr('pages.admin.Activations.noActivationRequestsFound')}</p>
                             </div>
                         ) : (
                             <div className="overflow-x-auto">
                                 <table className="w-full">
                                     <thead>
                                         <tr className="border-b border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800">
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">User</th>
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Product</th>
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Website</th>
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Status</th>
-                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Date</th>
-                                            <th className="text-right py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">Actions</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.user')}</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.product')}</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.website')}</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.status')}</th>
+                                            <th className="text-left py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.date')}</th>
+                                            <th className="text-right py-3 px-4 text-sm font-medium text-surface-500 dark:text-surface-400">{tr('pages.admin.Activations.actions')}</th>
                                         </tr>
                                     </thead>
                                     <tbody>
@@ -498,7 +499,7 @@ export default function AdminActivations() {
                                                     <StatusBadge status={request.status || 'pending'} />
                                                 </td>
                                                 <td className="py-3 px-4 text-sm text-surface-500 dark:text-surface-400">
-                                                    {request.created_at ? new Date(request.created_at).toLocaleDateString() : '-'}
+                                                    {request.created_at ? new Date(request.created_at).toLocaleDateString(locale()) : '-'}
                                                 </td>
                                                 <td className="py-3 px-4 text-right">
                                                     <button
@@ -511,7 +512,7 @@ export default function AdminActivations() {
                                                         }}
                                                         className="px-3 py-1.5 bg-primary-500 hover:bg-primary-600 text-white text-sm rounded-lg transition-colors"
                                                     >
-                                                        {request.status === 'completed' || request.status === 'rejected' ? 'View' : 'Process'}
+                                                        {request.status === 'completed' || request.status === 'rejected' ? tr('pages.admin.Activations.view') : tr('pages.admin.Activations.process')}
                                                     </button>
                                                 </td>
                                             </tr>
@@ -525,7 +526,7 @@ export default function AdminActivations() {
                         {requestsTotal > 20 && (
                             <div className="flex items-center justify-between p-4 border-t border-surface-200 dark:border-surface-700">
                                 <p className="text-sm text-surface-500 dark:text-surface-400">
-                                    Showing {(requestsPage - 1) * 20 + 1} to {Math.min(requestsPage * 20, requestsTotal)} of {requestsTotal}
+                                    {tr('pages.admin.Activations.showing')} {(requestsPage - 1) * 20 + 1} {tr('pages.admin.Activations.min', { min: Math.min(requestsPage * 20, requestsTotal) })} {requestsTotal}
                                 </p>
                                 <div className="flex gap-2">
                                     <button
@@ -533,14 +534,14 @@ export default function AdminActivations() {
                                         disabled={requestsPage === 1}
                                         className="px-3 py-1 border border-surface-200 dark:border-surface-700 rounded-lg disabled:opacity-50"
                                     >
-                                        Previous
+                                        {tr('pages.admin.Activations.previous')}
                                     </button>
                                     <button
                                         onClick={() => setRequestsPage(p => p + 1)}
                                         disabled={requestsPage * 20 >= requestsTotal}
                                         className="px-3 py-1 border border-surface-200 dark:border-surface-700 rounded-lg disabled:opacity-50"
                                     >
-                                        Next
+                                        {tr('pages.admin.Activations.next')}
                                     </button>
                                 </div>
                             </div>
@@ -559,7 +560,7 @@ export default function AdminActivations() {
                             className="flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors"
                         >
                             <Plus className="w-4 h-4" />
-                            Add Product
+                            {tr('pages.admin.Activations.addProduct')}
                         </button>
                     )}
 
@@ -567,21 +568,21 @@ export default function AdminActivations() {
                     {(showProductForm || editingProduct) && (
                         <div className="bg-white dark:bg-surface-900 rounded-xl border border-surface-200 dark:border-surface-700 p-6">
                             <h3 className="text-lg font-semibold text-surface-900 dark:text-surface-100 mb-4">
-                                {editingProduct ? 'Edit Product' : 'New Product'}
+                                {editingProduct ? tr('pages.admin.Activations.editProduct') : tr('pages.admin.Activations.newProduct')}
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Name</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{tr('pages.admin.Activations.name')}</label>
                                     <input
                                         type="text"
                                         value={productForm.name}
                                         onChange={(e) => setProductForm({ ...productForm, name: e.target.value })}
-                                        placeholder="e.g., Elementor Pro"
+                                        placeholder={tr('pages.admin.Activations.eGElementorPro')}
                                         className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Type</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{tr('pages.admin.Activations.type')}</label>
                                     <select
                                         value={productForm.product_type}
                                         onChange={(e) => setProductForm({ ...productForm, product_type: e.target.value })}
@@ -593,7 +594,7 @@ export default function AdminActivations() {
                                     </select>
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Monthly Limit</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{tr('pages.admin.Activations.monthlyLimit')}</label>
                                     <input
                                         type="number"
                                         min="1"
@@ -603,44 +604,44 @@ export default function AdminActivations() {
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Description</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{tr('pages.admin.Activations.description')}</label>
                                     <input
                                         type="text"
                                         value={productForm.description}
                                         onChange={(e) => setProductForm({ ...productForm, description: e.target.value })}
-                                        placeholder="Optional description"
+                                        placeholder={tr('pages.admin.Activations.optionalDescription')}
                                         className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                     />
                                 </div>
                                 <div className="md:col-span-2">
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Instructions (shown to users)</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{tr('pages.admin.Activations.instructionsShownUsers')}</label>
                                     <textarea
                                         value={productForm.instructions}
                                         onChange={(e) => setProductForm({ ...productForm, instructions: e.target.value })}
-                                        placeholder="Instructions for users after activation..."
+                                        placeholder={tr('pages.admin.Activations.instructionsUsersAfterActivation')}
                                         rows={3}
                                         className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                     />
                                 </div>
                                 <div className="md:col-span-2">
-                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">License Key</label>
+                                    <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{tr('pages.admin.Activations.licenseKey')}</label>
                                     <input
                                         type="text"
                                         value={productForm.license_key}
                                         onChange={(e) => setProductForm({ ...productForm, license_key: e.target.value })}
-                                        placeholder="Product license key (shown to admins when processing requests)"
+                                        placeholder={tr('pages.admin.Activations.productLicenseKeyShownAdmins')}
                                         className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 font-mono text-sm"
                                     />
                                 </div>
                                 <div className="md:col-span-2">
                                     <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                                        Plugin/Theme File
+                                        {tr('pages.admin.Activations.pluginThemeFile')}
                                     </label>
                                     {(productForm.file_url || productFile) ? (
                                         <div className="flex items-center gap-3 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
                                             <FileDown className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0" />
                                             <span className="text-sm text-green-800 dark:text-green-300 truncate flex-1">
-                                                {productFile?.name || productForm.file_name || 'Uploaded file'}
+                                                {productFile?.name || productForm.file_name || tr('pages.admin.Activations.uploadedFile')}
                                             </span>
                                             <button
                                                 type="button"
@@ -649,7 +650,7 @@ export default function AdminActivations() {
                                                     setProductForm({ ...productForm, file_url: '', file_name: '' });
                                                 }}
                                                 className="p-1 hover:bg-green-200 dark:hover:bg-green-800 rounded transition-colors text-green-600 dark:text-green-400"
-                                                title="Remove file"
+                                                title={tr('pages.admin.Activations.removeFile')}
                                             >
                                                 <X className="w-4 h-4" />
                                             </button>
@@ -658,7 +659,7 @@ export default function AdminActivations() {
                                         <label className="flex items-center justify-center gap-2 p-4 border-2 border-dashed border-surface-300 dark:border-surface-600 rounded-lg cursor-pointer hover:border-primary-400 dark:hover:border-primary-500 hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors">
                                             <Upload className="w-5 h-5 text-surface-400" />
                                             <span className="text-sm text-surface-500 dark:text-surface-400">
-                                                Click to upload .zip file
+                                                {tr('pages.admin.Activations.clickUploadZipFile')}
                                             </span>
                                             <input
                                                 type="file"
@@ -672,7 +673,7 @@ export default function AdminActivations() {
                                         </label>
                                     )}
                                     <p className="text-xs text-surface-400 dark:text-surface-500 mt-1">
-                                        Upload the plugin/theme zip file. Users can download it after submitting an activation request.
+                                        {tr('pages.admin.Activations.uploadPluginThemeZipFile')}
                                     </p>
                                 </div>
                             </div>
@@ -684,7 +685,7 @@ export default function AdminActivations() {
                                 >
                                     {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                                     {!saving && <Check className="w-4 h-4" />}
-                                    {uploading ? 'Uploading...' : saving ? 'Saving...' : editingProduct ? 'Update' : 'Create'}
+                                    {uploading ? tr('pages.admin.Activations.uploading') : saving ? tr('pages.admin.Activations.saving') : editingProduct ? tr('pages.admin.Activations.update') : tr('pages.admin.Activations.create')}
                                 </button>
                                 <button
                                     onClick={() => {
@@ -695,7 +696,7 @@ export default function AdminActivations() {
                                     className="flex items-center gap-2 px-4 py-2 bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-lg hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors"
                                 >
                                     <X className="w-4 h-4" />
-                                    Cancel
+                                    {tr('pages.admin.Activations.cancel')}
                                 </button>
                             </div>
                         </div>
@@ -706,8 +707,8 @@ export default function AdminActivations() {
                         {products.length === 0 ? (
                             <div className="p-8 text-center text-surface-500 dark:text-surface-400">
                                 <Package className="w-12 h-12 mx-auto text-surface-300 dark:text-surface-600 mb-3" />
-                                <p>No products yet</p>
-                                <p className="text-sm mt-1">Create your first product to start accepting activation requests</p>
+                                <p>{tr('pages.admin.Activations.noProductsYet')}</p>
+                                <p className="text-sm mt-1">{tr('pages.admin.Activations.createFirstProductStartAccepting')}</p>
                             </div>
                         ) : (
                             <ul className="divide-y divide-surface-100 dark:divide-surface-800">
@@ -731,14 +732,14 @@ export default function AdminActivations() {
                                                         {product.name}
                                                         {!product.is_active && (
                                                             <span className="px-2 py-0.5 bg-surface-100 dark:bg-surface-800 text-surface-500 text-xs rounded">
-                                                                Inactive
+                                                                {tr('pages.admin.Activations.inactive')}
                                                             </span>
                                                         )}
                                                     </p>
                                                     <p className="text-sm text-surface-500 dark:text-surface-400">
                                                         {PRODUCT_TYPES.find(t => t.value === product.product_type)?.label || product.product_type}
                                                         {' · '}
-                                                        {product.monthly_limit} activation{product.monthly_limit > 1 ? 's' : ''}/month
+                                                        {tr('pages.admin.Activations.activationsPerMonth', { count: product.monthly_limit })}
                                                     </p>
                                                 </div>
                                             </div>
@@ -751,19 +752,19 @@ export default function AdminActivations() {
                                                             : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400 hover:bg-surface-200'
                                                     }`}
                                                 >
-                                                    {product.is_active ? 'Active' : 'Inactive'}
+                                                    {product.is_active ? tr('pages.admin.Activations.active') : tr('pages.admin.Activations.inactive')}
                                                 </button>
                                                 <button
                                                     onClick={() => startEditProduct(product)}
                                                     className="p-2 hover:bg-surface-100 dark:hover:bg-surface-700 rounded-lg transition-colors"
-                                                    title="Edit"
+                                                    title={tr('pages.admin.Activations.edit')}
                                                 >
                                                     <Edit2 className="w-4 h-4 text-surface-500 dark:text-surface-400" />
                                                 </button>
                                                 <button
                                                     onClick={() => handleDeleteProduct(product.id)}
                                                     className="p-2 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
-                                                    title="Delete"
+                                                    title={tr('pages.admin.Activations.delete')}
                                                 >
                                                     <Trash2 className="w-4 h-4 text-red-500 dark:text-red-400" />
                                                 </button>
@@ -780,14 +781,14 @@ export default function AdminActivations() {
             {/* Process Request Modal */}
             {selectedRequest && (
                 <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50 p-4">
-                    <div role="dialog" aria-modal="true" aria-label="Process Activation Request" className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-lg max-h-[90dvh] overflow-y-auto">
+                    <div role="dialog" aria-modal="true" aria-label={tr('pages.admin.Activations.processActivationRequest')} className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-lg max-h-[90dvh] overflow-y-auto">
                         <div className="p-6 border-b border-surface-200 dark:border-surface-700">
                             <div className="flex items-center justify-between">
                                 <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                                    Process Activation Request
+                                    {tr('pages.admin.Activations.processActivationRequest')}
                                 </h2>
                                 <button
-                                    aria-label="Close activation review"
+                                    aria-label={tr('pages.admin.Activations.closeActivationReview')}
                                     onClick={() => {
                                         setSelectedRequest(null);
                                         setShowPassword(false);
@@ -817,7 +818,7 @@ export default function AdminActivations() {
 
                             {/* Product */}
                             <div>
-                                <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">Product</label>
+                                <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">{tr('pages.admin.Activations.product')}</label>
                                 <p className="text-surface-900 dark:text-surface-100 font-medium">{selectedRequest.product?.name}</p>
                             </div>
 
@@ -827,7 +828,7 @@ export default function AdminActivations() {
                                     <div className="flex items-center justify-between">
                                         <span className="text-sm font-medium text-purple-800 dark:text-purple-400 flex items-center gap-2">
                                             <Key className="w-4 h-4" />
-                                            License Key
+                                            {tr('pages.admin.Activations.licenseKey')}
                                         </span>
                                         <button
                                             onClick={() => {
@@ -836,10 +837,10 @@ export default function AdminActivations() {
                                                 setTimeout(() => setCopiedField(null), 2000);
                                             }}
                                             className="flex items-center gap-1.5 px-3 py-1.5 bg-purple-100 dark:bg-purple-900/30 hover:bg-purple-200 dark:hover:bg-purple-800 text-purple-700 dark:text-purple-300 rounded-lg text-sm font-medium transition-colors"
-                                            title="Copy license key"
+                                            title={tr('pages.admin.Activations.copyLicenseKey')}
                                         >
                                             {copiedField === 'license' ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
-                                            {copiedField === 'license' ? 'Copied!' : 'Copy'}
+                                            {copiedField === 'license' ? tr('pages.admin.Activations.copied') : tr('pages.admin.Activations.copy')}
                                         </button>
                                     </div>
                                 </div>
@@ -847,7 +848,7 @@ export default function AdminActivations() {
 
                             {/* Website URL */}
                             <div>
-                                <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">Website URL</label>
+                                <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">{tr('pages.admin.Activations.websiteUrl')}</label>
                                 <a
                                     href={selectedRequest.website_url}
                                     target="_blank"
@@ -863,11 +864,11 @@ export default function AdminActivations() {
                             <div className="p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
                                 <p className="text-sm font-medium text-yellow-800 dark:text-yellow-400 mb-3 flex items-center gap-2">
                                     <AlertCircle className="w-4 h-4" />
-                                    WordPress Credentials
+                                    {tr('pages.admin.Activations.wordpressCredentials')}
                                 </p>
                                 <div className="space-y-2">
                                     <div className="flex items-center justify-between">
-                                        <span className="text-sm text-yellow-700 dark:text-yellow-500">Username:</span>
+                                        <span className="text-sm text-yellow-700 dark:text-yellow-500">{tr('pages.admin.Activations.username')}</span>
                                         <div className="flex items-center gap-2">
                                             <code className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-900 dark:text-yellow-300 rounded text-sm">
                                                 {selectedRequest.wp_username}
@@ -879,14 +880,14 @@ export default function AdminActivations() {
                                                     setTimeout(() => setCopiedField(null), 2000);
                                                 }}
                                                 className="p-1 hover:bg-yellow-200 dark:hover:bg-yellow-800 rounded transition-colors"
-                                                title="Copy username"
+                                                title={tr('pages.admin.Activations.copyUsername')}
                                             >
                                                 {copiedField === 'username' ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
                                             </button>
                                         </div>
                                     </div>
                                     <div className="flex items-center justify-between">
-                                        <span className="text-sm text-yellow-700 dark:text-yellow-500">Password:</span>
+                                        <span className="text-sm text-yellow-700 dark:text-yellow-500">{tr('pages.admin.Activations.password')}</span>
                                         <div className="flex items-center gap-2">
                                             <code className="px-2 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-900 dark:text-yellow-300 rounded text-sm">
                                                 {showPassword ? selectedRequest.wp_password : '••••••••'}
@@ -898,14 +899,14 @@ export default function AdminActivations() {
                                                     setTimeout(() => setCopiedField(null), 2000);
                                                 }}
                                                 className="p-1 hover:bg-yellow-200 dark:hover:bg-yellow-800 rounded transition-colors"
-                                                title="Copy password"
+                                                title={tr('pages.admin.Activations.copyPassword')}
                                             >
                                                 {copiedField === 'password' ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
                                             </button>
                                             <button
                                                 onClick={() => setShowPassword(!showPassword)}
                                                 className="p-1 hover:bg-yellow-200 dark:hover:bg-yellow-800 rounded transition-colors"
-                                                title={showPassword ? 'Hide password' : 'Show password'}
+                                                title={showPassword ? tr('pages.admin.Activations.hidePassword') : tr('pages.admin.Activations.showPassword')}
                                             >
                                                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                             </button>
@@ -917,7 +918,7 @@ export default function AdminActivations() {
                             {/* User Notes */}
                             {selectedRequest.notes && (
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">User Notes</label>
+                                    <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">{tr('pages.admin.Activations.userNotes')}</label>
                                     <p className="text-surface-700 dark:text-surface-300 text-sm p-3 bg-surface-50 dark:bg-surface-800 rounded-lg">
                                         {selectedRequest.notes}
                                     </p>
@@ -928,26 +929,26 @@ export default function AdminActivations() {
                             {selectedRequest.status !== 'completed' && selectedRequest.status !== 'rejected' && (
                                 <>
                                     <div>
-                                        <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">Update Status</label>
+                                        <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">{tr('pages.admin.Activations.updateStatus')}</label>
                                         <select
                                             value={processForm.status}
                                             onChange={(e) => setProcessForm({ ...processForm, status: e.target.value as ActivationRequestStatus })}
                                             className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                         >
-                                            <option value="in_progress">In Progress</option>
-                                            <option value="completed">Completed</option>
-                                            <option value="rejected">Rejected</option>
+                                            <option value="in_progress">{tr('pages.admin.Activations.progress')}</option>
+                                            <option value="completed">{tr('pages.admin.Activations.completed')}</option>
+                                            <option value="rejected">{tr('pages.admin.Activations.rejected')}</option>
                                         </select>
                                     </div>
 
                                     <div>
                                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                                            Admin Notes (visible to user)
+                                            {tr('pages.admin.Activations.adminNotesVisibleUser')}
                                         </label>
                                         <textarea
                                             value={processForm.admin_notes}
                                             onChange={(e) => setProcessForm({ ...processForm, admin_notes: e.target.value })}
-                                            placeholder="Add notes about the activation..."
+                                            placeholder={tr('pages.admin.Activations.addNotesAboutActivation')}
                                             rows={3}
                                             className="w-full px-3 py-2 border border-surface-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100"
                                         />
@@ -958,7 +959,7 @@ export default function AdminActivations() {
                             {/* Show admin notes if already processed */}
                             {(selectedRequest.status === 'completed' || selectedRequest.status === 'rejected') && selectedRequest.admin_notes && (
                                 <div>
-                                    <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">Admin Notes</label>
+                                    <label className="block text-sm font-medium text-surface-500 dark:text-surface-400 mb-1">{tr('pages.admin.Activations.adminNotes')}</label>
                                     <p className="text-surface-700 dark:text-surface-300 text-sm p-3 bg-surface-50 dark:bg-surface-800 rounded-lg">
                                         {selectedRequest.admin_notes}
                                     </p>
@@ -976,7 +977,7 @@ export default function AdminActivations() {
                                     }}
                                     className="px-4 py-2 text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                                 >
-                                    Cancel
+                                    {tr('pages.admin.Activations.cancel')}
                                 </button>
                                 <button
                                     onClick={handleProcessRequest}
@@ -988,7 +989,7 @@ export default function AdminActivations() {
                                     ) : (
                                         <Check className="w-4 h-4" />
                                     )}
-                                    {processing ? 'Processing...' : 'Update Status'}
+                                    {processing ? tr('pages.admin.Activations.processing') : tr('pages.admin.Activations.updateStatus')}
                                 </button>
                             </div>
                         )}

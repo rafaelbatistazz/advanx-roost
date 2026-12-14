@@ -4,6 +4,7 @@ import { X, Loader2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { createRecording, updateRecording } from '@/services/group';
 import VideoEmbed from '@/components/feed/VideoEmbed';
+import { t } from '@/i18n';
 import R2RecordingModal, { VideoSourceSelect, type VideoSource } from './R2RecordingModal';
 
 interface Recording {
@@ -84,7 +85,7 @@ export default function AddRecordingModal({
         // Validate video URL
         const videoInfo = extractVideoInfo(videoUrl);
         if (!videoInfo) {
-            setError('Invalid video URL. Please enter a valid YouTube or Vimeo URL.');
+            setError(t('components.groups.AddRecordingModal.invalidVideoUrlPleaseEnter'));
             return;
         }
 
@@ -118,7 +119,7 @@ export default function AddRecordingModal({
             resetForm();
         } catch (err) {
             console.error('Error saving recording:', err);
-            setError(err instanceof Error ? err.message : 'Failed to save recording');
+            setError(err instanceof Error ? err.message : t('components.groups.AddRecordingModal.failedSaveRecording'));
         } finally {
             setIsSubmitting(false);
         }
@@ -149,15 +150,15 @@ export default function AddRecordingModal({
 
     return createPortal(
         <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50 p-4">
-            <div role="dialog" aria-modal="true" aria-label={isEditing ? 'Edit Recording' : 'Add Recording'} className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-2xl max-h-[90dvh] overflow-y-auto">
+            <div role="dialog" aria-modal="true" aria-label={isEditing ? t('components.groups.AddRecordingModal.editRecording') : t('components.groups.AddRecordingModal.addRecording')} className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-2xl max-h-[90dvh] overflow-y-auto">
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b border-surface-100 dark:border-surface-700">
                     <h2 className="text-xl font-semibold text-surface-900 dark:text-surface-100">
-                        {isEditing ? 'Edit Recording' : 'Add Recording'}
+                        {isEditing ? t('components.groups.AddRecordingModal.editRecording') : t('components.groups.AddRecordingModal.addRecording')}
                     </h2>
                     <button
                         onClick={handleClose}
-                        aria-label="Close recording dialog"
+                        aria-label={t('components.groups.AddRecordingModal.closeRecordingDialog')}
                         disabled={isSubmitting}
                         className="p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors disabled:opacity-50"
                     >
@@ -178,7 +179,7 @@ export default function AddRecordingModal({
                     {/* Video URL */}
                     <div>
                         <label htmlFor="videoUrl" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Video URL *
+                            {t('components.groups.AddRecordingModal.videoUrl')}
                         </label>
                         <input
                             type="url"
@@ -190,14 +191,14 @@ export default function AddRecordingModal({
                             required
                         />
                         <p className="mt-1 text-xs text-surface-500 dark:text-surface-400">
-                            Supported: YouTube and Vimeo
+                            {t('components.groups.AddRecordingModal.supportedYoutubeVimeo')}
                         </p>
                     </div>
 
                     {/* Video Preview */}
                     {videoUrl && isValidUrl && (
                         <div className="space-y-2">
-                            <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">Preview</label>
+                            <label className="block text-sm font-medium text-surface-700 dark:text-surface-300">{t('components.groups.AddRecordingModal.preview')}</label>
                             <VideoEmbed url={videoUrl} />
                         </div>
                     )}
@@ -205,14 +206,14 @@ export default function AddRecordingModal({
                     {/* Title */}
                     <div>
                         <label htmlFor="title" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Title *
+                            {t('components.groups.AddRecordingModal.title')}
                         </label>
                         <input
                             type="text"
                             id="title"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="e.g., Introduction to React Hooks"
+                            placeholder={t('components.groups.AddRecordingModal.eGIntroductionReactHooks')}
                             className="input"
                             required
                             minLength={3}
@@ -223,13 +224,13 @@ export default function AddRecordingModal({
                     {/* Description */}
                     <div>
                         <label htmlFor="description" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Description (optional)
+                            {t('components.groups.AddRecordingModal.descriptionOptional')}
                         </label>
                         <textarea
                             id="description"
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            placeholder="Describe what this video covers..."
+                            placeholder={t('components.groups.AddRecordingModal.describeWhatVideoCovers')}
                             rows={4}
                             className="input resize-none"
                             maxLength={1000}
@@ -247,7 +248,7 @@ export default function AddRecordingModal({
                             disabled={isSubmitting}
                             className="flex-1 px-4 py-2.5 border border-surface-200 dark:border-surface-700 rounded-lg text-surface-700 dark:text-surface-300 font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors disabled:opacity-50"
                         >
-                            Cancel
+                            {t('components.groups.AddRecordingModal.cancel')}
                         </button>
                         <button
                             type="submit"
@@ -255,7 +256,7 @@ export default function AddRecordingModal({
                             className="flex-1 px-4 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
                             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                            {isSubmitting ? 'Saving...' : isEditing ? 'Save Changes' : 'Add Recording'}
+                            {isSubmitting ? t('components.groups.AddRecordingModal.saving') : isEditing ? t('components.groups.AddRecordingModal.saveChanges') : t('components.groups.AddRecordingModal.addRecording')}
                         </button>
                     </div>
                 </form>

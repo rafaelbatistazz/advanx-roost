@@ -3,6 +3,7 @@ import { Trophy, Medal, Award } from 'lucide-react';
 import { getTopUsers } from '../../services';
 import type { LeaderboardRank } from '../../types';
 import { ProBadge } from '../common/ProBadge';
+import { t, locale } from '@/i18n';
 
 interface LeaderboardCardProps {
     groupId?: string;
@@ -15,7 +16,7 @@ export default function LeaderboardCard({
     groupId,
     period = 30,
     limit = 10,
-    title = 'Top Contributors',
+    title = t('components.leaderboard.LeaderboardCard.topContributors'),
 }: LeaderboardCardProps) {
     const [leaderboard, setLeaderboard] = useState<LeaderboardRank[]>([]);
     const [loading, setLoading] = useState(true);
@@ -72,7 +73,7 @@ export default function LeaderboardCard({
                         <Award size={20} className="text-purple-600 dark:text-purple-400" />
                         {title}
                     </h3>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">{period}d</span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">{period}{t('components.leaderboard.LeaderboardCard.d')}</span>
                 </div>
             </div>
 
@@ -81,7 +82,7 @@ export default function LeaderboardCard({
                 {leaderboard.length === 0 ? (
                     <div className="px-4 py-8 text-center text-gray-500 dark:text-gray-400">
                         <Award size={32} className="mx-auto mb-2 opacity-20" />
-                        <p className="text-sm">No data yet</p>
+                        <p className="text-sm">{t('components.leaderboard.LeaderboardCard.noDataYet')}</p>
                     </div>
                 ) : (
                     leaderboard.map((entry) => (
@@ -120,7 +121,7 @@ export default function LeaderboardCard({
                                 <div className="flex-1 min-w-0">
                                     <div className="flex items-center gap-1.5">
                                         <p className="text-sm font-medium text-gray-900 dark:text-gray-100 truncate group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                                            {entry.user?.display_name || 'Unknown'}
+                                            {entry.user?.display_name || t('components.leaderboard.LeaderboardCard.unknown')}
                                         </p>
                                         {entry.user?.membership_type === 'premium' && <ProBadge size="xs" />}
                                     </div>
@@ -134,9 +135,9 @@ export default function LeaderboardCard({
                                 {/* Points */}
                                 <div className="flex-shrink-0">
                                     <span className="text-sm font-bold text-purple-600 dark:text-purple-400">
-                                        {(entry.total_points || 0).toLocaleString()}
+                                        {(entry.total_points || 0).toLocaleString(locale())}
                                     </span>
-                                    <span className="text-xs text-gray-500 dark:text-gray-400 ml-1">pts</span>
+                                    <span className="text-xs text-gray-500 dark:text-gray-400 ml-1">{t('components.leaderboard.LeaderboardCard.pts')}</span>
                                 </div>
                             </div>
                         </div>
@@ -151,7 +152,7 @@ export default function LeaderboardCard({
                         href={groupId ? `/classrooms/${groupId}/leaderboard` : '/leaderboard'}
                         className="text-sm text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 font-medium flex items-center justify-center gap-1 group"
                     >
-                        View Full Leaderboard
+                        {t('components.leaderboard.LeaderboardCard.viewFullLeaderboard')}
                         <svg
                             className="w-4 h-4 group-hover:translate-x-1 transition-transform"
                             fill="none"

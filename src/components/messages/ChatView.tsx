@@ -8,6 +8,7 @@ import MessageBubble from './MessageBubble';
 import MessageInput from './MessageInput';
 import OnlineIndicator from '../common/OnlineIndicator';
 import { ProBadge } from '../common/ProBadge';
+import { t } from '@/i18n';
 
 interface ChatViewProps {
   conversation: Conversation | null;
@@ -53,7 +54,7 @@ export default function ChatView({ conversation, onBack }: ChatViewProps) {
       }
     } catch (err) {
       console.error('Error loading messages:', err);
-      setError('Failed to load messages');
+      setError(t('components.messages.ChatView.failedLoadMessages'));
     } finally {
       if (showLoading) {
         setIsLoading(false);
@@ -182,7 +183,7 @@ export default function ChatView({ conversation, onBack }: ChatViewProps) {
       sender: {
         id: user.id,
         username: user.email?.split('@')[0] || '',
-        display_name: user.user_metadata?.display_name || 'You',
+        display_name: user.user_metadata?.display_name || t('components.messages.ChatView.you'),
         avatar_url: user.user_metadata?.avatar_url,
         is_online: true,
         membership_type: user.user_metadata?.membership_type || null
@@ -200,7 +201,7 @@ export default function ChatView({ conversation, onBack }: ChatViewProps) {
       console.error('Error sending message:', err);
       // Remove optimistic message on error
       setMessages(prev => prev.filter(m => m.id !== optimisticMessage.id));
-      setError('Failed to send message. Please try again.');
+      setError(t('components.messages.ChatView.failedSendMessagePleaseTry'));
     }
   };
 
@@ -214,7 +215,7 @@ export default function ChatView({ conversation, onBack }: ChatViewProps) {
       <div className="flex items-center gap-3 p-4 bg-white dark:bg-surface-900 border-b border-surface-200 dark:border-surface-700">
         {onBack && (
           <button
-            aria-label="Back to conversations"
+            aria-label={t('components.messages.ChatView.backConversations')}
             onClick={onBack}
             className="md:hidden p-2 -ml-2 text-surface-600 dark:text-surface-400 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg"
           >
@@ -278,7 +279,7 @@ export default function ChatView({ conversation, onBack }: ChatViewProps) {
         ) : messages.length === 0 ? (
           <div className="flex items-center justify-center h-full text-center">
             <p className="text-sm text-surface-500 dark:text-surface-400">
-              No messages yet. Start the conversation!
+              {t('components.messages.ChatView.noMessagesYetStartConversation')}
             </p>
           </div>
         ) : (

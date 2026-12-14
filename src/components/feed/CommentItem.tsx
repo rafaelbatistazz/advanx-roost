@@ -27,6 +27,7 @@ import CommentForm from './CommentForm';
 import ReactorListModal from './ReactorListModal';
 import { ProBadge, RoleBadge } from '@/components/common/ProBadge';
 import { getRtlClass } from '@/lib/rtl';
+import { t, dateLocale } from '@/i18n';
 
 interface CommentItemProps {
     comment: CommentWithAuthor;
@@ -42,12 +43,12 @@ interface CommentItemProps {
 }
 
 const reactionIcons: Record<ReactionType, { icon: typeof Heart; label: string; color: string; bgColor: string }> = {
-    like: { icon: ThumbsUp, label: 'Like', color: 'text-blue-500', bgColor: 'hover:bg-blue-50 dark:hover:bg-blue-900/30' },
-    love: { icon: Heart, label: 'Love', color: 'text-red-500', bgColor: 'hover:bg-red-50 dark:hover:bg-red-900/30' },
-    fire: { icon: Flame, label: 'Fire', color: 'text-orange-500', bgColor: 'hover:bg-orange-50 dark:hover:bg-orange-900/30' },
-    clap: { icon: Hand, label: 'Clap', color: 'text-yellow-500', bgColor: 'hover:bg-yellow-50 dark:hover:bg-yellow-900/30' },
-    think: { icon: Brain, label: 'Think', color: 'text-purple-500', bgColor: 'hover:bg-purple-50 dark:hover:bg-purple-900/30' },
-    haha: { icon: Laugh, label: 'Haha', color: 'text-green-500', bgColor: 'hover:bg-green-50 dark:hover:bg-green-900/30' },
+    like: { icon: ThumbsUp, label: t('components.feed.CommentItem.like'), color: 'text-blue-500', bgColor: 'hover:bg-blue-50 dark:hover:bg-blue-900/30' },
+    love: { icon: Heart, label: t('components.feed.CommentItem.love'), color: 'text-red-500', bgColor: 'hover:bg-red-50 dark:hover:bg-red-900/30' },
+    fire: { icon: Flame, label: t('components.feed.CommentItem.fire'), color: 'text-orange-500', bgColor: 'hover:bg-orange-50 dark:hover:bg-orange-900/30' },
+    clap: { icon: Hand, label: t('components.feed.CommentItem.clap'), color: 'text-yellow-500', bgColor: 'hover:bg-yellow-50 dark:hover:bg-yellow-900/30' },
+    think: { icon: Brain, label: t('components.feed.CommentItem.think'), color: 'text-purple-500', bgColor: 'hover:bg-purple-50 dark:hover:bg-purple-900/30' },
+    haha: { icon: Laugh, label: t('components.feed.CommentItem.haha'), color: 'text-green-500', bgColor: 'hover:bg-green-50 dark:hover:bg-green-900/30' },
 };
 
 const DEFAULT_REACTION_COUNTS: ReactionCounts = { like: 0, love: 0, fire: 0, clap: 0, think: 0, haha: 0, total: 0 };
@@ -225,7 +226,7 @@ function CommentItem({
     };
 
     const handleDelete = async () => {
-        if (window.confirm('Are you sure you want to delete this comment?')) {
+        if (window.confirm(t('components.feed.CommentItem.sureWantDeleteComment'))) {
             await onDelete(comment.id);
         }
     };
@@ -285,8 +286,8 @@ function CommentItem({
                                 : comment.author.membership_type === 'premium' && <ProBadge size="xs" className="ml-1.5" />
                             }
                             <span className="text-xs text-surface-400 dark:text-surface-500 ml-2">
-                                {formatDistanceToNow(new Date(comment.created_at || Date.now()), { addSuffix: true })}
-                                {comment.is_edited && <span className="ml-1">(edited)</span>}
+                                {formatDistanceToNow(new Date(comment.created_at || Date.now()), { addSuffix: true, locale: dateLocale() })}
+                                {comment.is_edited && <span className="ml-1">{t('components.feed.CommentItem.edited')}</span>}
                             </span>
                         </div>
                     </Link>
@@ -311,7 +312,7 @@ function CommentItem({
                                         className="w-full flex items-center gap-2 px-3 py-2 text-sm text-surface-700 dark:text-surface-200 hover:bg-surface-50 dark:hover:bg-surface-700"
                                     >
                                         <Edit2 className="w-3.5 h-3.5" />
-                                        Edit
+                                        {t('components.feed.CommentItem.edit')}
                                     </button>
                                     <button
                                         onClick={() => {
@@ -321,7 +322,7 @@ function CommentItem({
                                         className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20"
                                     >
                                         <Trash2 className="w-3.5 h-3.5" />
-                                        Delete
+                                        {t('components.feed.CommentItem.delete')}
                                     </button>
                                 </div>
                             )}
@@ -335,7 +336,7 @@ function CommentItem({
                         <CommentForm
                             onSubmit={handleEditSubmit}
                             initialValue={comment.content}
-                            submitLabel="Save"
+                            submitLabel={t('components.feed.CommentItem.save')}
                             onCancel={() => setIsEditing(false)}
                             autoFocus
                             isReply
@@ -395,7 +396,7 @@ function CommentItem({
                                     }`}
                             >
                                 <ReactionIcon className="w-4 h-4" />
-                                <span>{currentReaction ? reactionIcons[currentReaction].label : 'React'}</span>
+                                <span>{currentReaction ? reactionIcons[currentReaction].label : t('components.feed.CommentItem.react')}</span>
                             </button>
 
                             {/* Reaction picker popup */}
@@ -438,7 +439,7 @@ function CommentItem({
                                         ? 'text-green-500'
                                         : 'text-surface-400 hover:text-surface-600 dark:hover:text-surface-300'
                                 }`}
-                                title="Upvote"
+                                title={t('components.feed.CommentItem.upvote')}
                             >
                                 <ChevronUp className="w-4 h-4" />
                             </button>
@@ -459,7 +460,7 @@ function CommentItem({
                                         ? 'text-red-500'
                                         : 'text-surface-400 hover:text-surface-600 dark:hover:text-surface-300'
                                 }`}
-                                title="Downvote"
+                                title={t('components.feed.CommentItem.downvote')}
                             >
                                 <ChevronDown className="w-4 h-4" />
                             </button>
@@ -472,7 +473,7 @@ function CommentItem({
                                 className="flex items-center gap-1 text-xs text-surface-500 hover:text-surface-700 dark:hover:text-surface-300 transition-colors"
                             >
                                 <MessageCircle className="w-4 h-4" />
-                                Reply
+                                {t('components.feed.CommentItem.reply')}
                             </button>
                         )}
 
@@ -484,12 +485,12 @@ function CommentItem({
                                 {showReplies ? (
                                     <>
                                         <ChevronUp className="w-4 h-4" />
-                                        Hide {comment.replies!.length} {comment.replies!.length === 1 ? 'reply' : 'replies'}
+                                        {t('components.feed.CommentItem.hideReplies', { count: comment.replies!.length })}
                                     </>
                                 ) : (
                                     <>
                                         <ChevronDown className="w-4 h-4" />
-                                        Show {comment.replies!.length} {comment.replies!.length === 1 ? 'reply' : 'replies'}
+                                        {t('components.feed.CommentItem.showReplies', { count: comment.replies!.length })}
                                     </>
                                 )}
                             </button>
@@ -502,7 +503,7 @@ function CommentItem({
                     <div className="mt-3">
                         <CommentForm
                             onSubmit={handleReplySubmit}
-                            placeholder={`Reply to ${comment.author.display_name}...`}
+                            placeholder={t('components.feed.CommentItem.replyDisplayName', { display_name: comment.author.display_name })}
                             onCancel={() => setIsReplying(false)}
                             autoFocus
                             isReply

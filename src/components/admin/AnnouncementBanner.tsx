@@ -3,6 +3,7 @@ import { X, AlertCircle, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 import { getActiveAnnouncements, dismissAnnouncement, getDismissedAnnouncementIds } from '../../services';
 import type { Announcement, AnnouncementType } from '../../services';
 import { useAuth } from '../../contexts/AuthContext';
+import { t } from '@/i18n';
 
 interface AnnouncementBannerProps {
     groupId?: string | null;
@@ -99,7 +100,7 @@ export default function AnnouncementBanner({ groupId }: AnnouncementBannerProps)
                             <button
                                 onClick={() => handleDismiss(announcement.id)}
                                 className={`p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 transition-colors ${typeTextColors[announcement.type]}`}
-                                title="Dismiss"
+                                title={t('components.admin.AnnouncementBanner.dismiss')}
                             >
                                 <X className="w-4 h-4" />
                             </button>

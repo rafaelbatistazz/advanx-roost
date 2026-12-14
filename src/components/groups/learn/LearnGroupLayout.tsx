@@ -20,6 +20,7 @@ import LessonPlayer from './LessonPlayer';
 import ManageModuleModal from './ManageModuleModal';
 import { AddRecordingModal, UploadAssetsModal } from '@/components/groups';
 import CommentSection from '@/components/feed/CommentSection';
+import { t } from '@/i18n';
 
 interface LearnGroupLayoutProps {
     group: GroupWithDetails;
@@ -171,7 +172,7 @@ export default function LearnGroupLayout({
 
     const handleDeleteModule = async () => {
         if (!activeModule) return;
-        if (!confirm(`Are you sure you want to delete the module "${activeModule.title}"? This will unassign all recordings and assets.`)) return;
+        if (!confirm(t('components.groups.learn.LearnGroupLayout.sureWantDeleteModuleTitle', { title: activeModule.title }))) return;
 
         try {
             await deleteModule(activeModule.id);
@@ -179,7 +180,7 @@ export default function LearnGroupLayout({
             loadModules();
         } catch (error) {
             console.error('Error deleting module:', error);
-            alert('Failed to delete module');
+            alert(t('components.groups.learn.LearnGroupLayout.failedDeleteModule'));
         }
     };
 
@@ -202,10 +203,10 @@ export default function LearnGroupLayout({
                         <Lock className="w-8 h-8 text-surface-400 dark:text-surface-500" />
                     </div>
                     <h3 className="text-lg font-medium text-surface-900 dark:text-surface-50 mb-2">
-                        This is a private classroom
+                        {t('components.groups.learn.LearnGroupLayout.privateClassroom')}
                     </h3>
                     <p className="text-surface-500 dark:text-surface-400 max-w-md mx-auto">
-                        You need to be a member to see the content of this classroom.
+                        {t('components.groups.learn.LearnGroupLayout.needMemberSeeContentClassroom')}
                     </p>
                 </div>
             </div>

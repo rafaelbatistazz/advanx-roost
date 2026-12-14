@@ -1,7 +1,7 @@
 {
-  "name": "Roost",
-  "short_name": "Roost",
-  "description": "A community platform for learning, building, and growing together",
+  "name": "Comunidade",
+  "short_name": "Comunidade",
+  "description": "Comunidade para aprender e crescer junto",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",

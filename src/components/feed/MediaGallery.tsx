@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { X, ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import { Asset } from '@/services/asset';
 import { getSignedDownloadUrl } from '@/services/s3';
+import { t } from '@/i18n';
 
 interface MediaGalleryProps {
     assets: Asset[];
@@ -124,7 +125,7 @@ export default function MediaGallery({ assets }: MediaGalleryProps) {
                         {index === 5 && assets.length > 6 && (
                             <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                                 <span className="text-white text-xl font-semibold">
-                                    +{assets.length - 6} more
+                                    +{assets.length - 6} {t('components.feed.MediaGallery.more')}
                                 </span>
                             </div>
                         )}
@@ -142,7 +143,7 @@ export default function MediaGallery({ assets }: MediaGalleryProps) {
                     <button
                         onClick={closeLightbox}
                         className="absolute top-4 right-4 z-10 p-3 text-white/70 hover:text-white hover:bg-white/10 rounded-full transition-all"
-                        aria-label="Close"
+                        aria-label={t('components.feed.MediaGallery.close')}
                     >
                         <X className="w-8 h-8" />
                     </button>
@@ -153,14 +154,14 @@ export default function MediaGallery({ assets }: MediaGalleryProps) {
                             <button
                                 onClick={goToPrevious}
                                 className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all hover:scale-110"
-                                aria-label="Previous image"
+                                aria-label={t('components.feed.MediaGallery.previousImage')}
                             >
                                 <ChevronLeft className="w-8 h-8" />
                             </button>
                             <button
                                 onClick={goToNext}
                                 className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 bg-white/10 hover:bg-white/20 rounded-full text-white transition-all hover:scale-110"
-                                aria-label="Next image"
+                                aria-label={t('components.feed.MediaGallery.nextImage')}
                             >
                                 <ChevronRight className="w-8 h-8" />
                             </button>
@@ -191,10 +192,10 @@ export default function MediaGallery({ assets }: MediaGalleryProps) {
                     {/* Footer info */}
                     <div className="absolute bottom-4 left-0 right-0 text-center">
                         <p className="text-white/60 text-sm">
-                            {selectedIndex + 1} of {assets.length}
+                            {selectedIndex + 1} {t('components.feed.MediaGallery.of')} {assets.length}
                         </p>
                         <p className="text-white/40 text-xs mt-1">
-                            Press arrow keys to navigate • ESC to close
+                            {t('components.feed.MediaGallery.pressArrowKeysNavigateEsc')}
                         </p>
                     </div>
 
