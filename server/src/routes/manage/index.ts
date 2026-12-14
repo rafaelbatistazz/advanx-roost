@@ -132,9 +132,13 @@ manageRouter.post('/recordings', async (req, res) => {
 manageRouter.patch('/recordings/:recordingId', async (req, res) => {
   const id = param(req, res, 'recordingId'); if (!id) return;
   const body = parse(recordingUpdateSchema, req.body, res); if (!body || emptyPatch(body, res)) return;
-  const { data: current, error: findError } = await supabaseAdmin.from('recordings').select('group_id').eq('id', id).maybeSingle();
+  const { data: current, error: findError } = await supabaseAdmin.from('recordings').select('group_id, video_platform').eq('id', id).maybeSingle();
   if (findError) return dbError(res, findError);
   if (!current) return res.status(404).json({ error: 'Recording not found' });
+  // Swapping the link would orphan the file in R2; delete the lesson and create a new one instead.
+  if (body.video_url && current.video_platform === 'r2') {
+    return res.status(409).json({ error: 'This lesson plays a video stored in Cloudflare R2; video_url cannot be changed. Delete the lesson and create a new one.' });
+  }
   if (body.module_id && !await moduleInGroup(body.module_id, current.group_id)) {
     return res.status(400).json({ error: 'module_id does not belong to the recording group' });
   }
@@ -212,13 +216,16 @@ manageRouter.delete('/members/:userId', async (req, res) => {
 
 manageRouter.post('/members/:userId/restore', async (req, res) => {
   const id = param(req, res, 'userId'); if (!id) return;
-  const { data, error } = await supabaseAdmin.from('profiles').update({
+  // Read the previous suspension first so the caller keeps a record of it after the reset.
+  const { data: previous, error: findError } = await supabaseAdmin.from('profiles').select('ban_reason, banned_by').eq('id', id).maybeSingle();
+  if (findError) return dbError(res, findError);
+  if (!previous) return res.status(404).json({ error: 'Member not found' });
+  const { error } = await supabaseAdmin.from('profiles').update({
     is_banned: false, ban_reason: null, ban_expires_at: null, banned_by: null, banned_at: null,
-  }).eq('id', id).select('id').maybeSingle();
+  }).eq('id', id);
   if (error) return dbError(res, error);
-  if (!data) return res.status(404).json({ error: 'Member not found' });
   await invalidateUserProfile(id);
-  return res.json({ id, suspended: false });
+  return res.json({ id, suspended: false, previous_ban_reason: previous.ban_reason, previous_banned_by: previous.banned_by });
 });
 
 // ---- Group / course access (group_members) ----

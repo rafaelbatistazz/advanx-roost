@@ -73,6 +73,7 @@ curl -s "${H[@]}" -X PATCH $ROOST/api/v1/manage/modules/<moduleId> -d '{"title":
 | DELETE | `/recordings/:recordingId` | — apaga só esta aula (e os comentários/conclusões dela) |
 
 `video_platform` e `video_id` saem do `video_url`, com as mesmas regras do formulário do Roost. Sem `thumbnail_url`, usa a miniatura do YouTube/Vimeo.
+Aula com vídeo no R2 (`video_platform = 'r2'`): `PATCH` com `video_url` responde `409` (trocar o link deixaria o arquivo órfão no R2); apague a aula e crie outra.
 
 ```bash
 curl -s "${H[@]}" "$ROOST/api/v1/manage/groups/<groupId>/recordings?module_id=<moduleId>"
@@ -88,7 +89,7 @@ curl -s "${H[@]}" -X DELETE $ROOST/api/v1/manage/recordings/<recordingId>
 | GET | `/members?page=1&per_page=50` | — | lista contas (e-mail do Auth + perfil); `per_page` até 100 |
 | POST | `/members` | `email`, `display_name?` | conta já existe: `200` com `created:false`; senão envia convite do Supabase (`201`, `created:true`), com retorno para `FRONTEND_URL` |
 | DELETE | `/members/:userId` | `reason?` (até 500) | suspende o acesso (`is_banned`); não apaga conta nem histórico. Admin da plataforma: `409` |
-| POST | `/members/:userId/restore` | — | desfaz a suspensão |
+| POST | `/members/:userId/restore` | — | desfaz a suspensão; devolve `previous_ban_reason` e `previous_banned_by` |
 
 ```bash
 curl -s "${H[@]}" "$ROOST/api/v1/manage/members?page=1&per_page=50"
@@ -117,8 +118,8 @@ Grupo com `is_premium: true` exige também acesso premium do membro (`can_access
 
 ## Vídeo (envio ao R2) — ponto de integração
 
-O serviço R2 da etapa 1 (`server/src/routes/r2-video.ts`, branch `t197-r2-video-source`) ainda não está em `main`, então esta API não tem rota de vídeo.
-Quando a etapa 1 entrar:
+O serviço R2 da etapa 1 (`server/src/routes/r2-video.ts`) já está em `main`, mas esta API ainda não tem rota de vídeo.
+Próximos passos:
 1. Exportar de `r2-video.ts` o cliente R2 e a geração da URL pré-assinada de PUT (hoje internos à rota que exige JWT de usuário).
 2. Criar `POST /api/v1/manage/videos/upload-url` com `group_id`, `file_name`, `content_type`, `size`, devolvendo `upload_url` e a chave do objeto.
 3. Aceitar `video_platform = 'r2'` (com a chave do objeto) em `POST/PATCH /recordings`; o CHECK do banco é ampliado pela migração da etapa 1.
