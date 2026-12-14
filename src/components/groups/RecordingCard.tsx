@@ -127,6 +127,7 @@ export default function RecordingCard({ recording, canEdit, onDeleted, onEdit }:
                 title={recording.title}
                 videoPlatform={recording.video_platform}
                 videoId={recording.video_id}
+                recordingId={recording.id}
             />
         </>
     );

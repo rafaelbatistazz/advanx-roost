@@ -4,13 +4,14 @@ import { X, Loader2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { createRecording, updateRecording } from '@/services/group';
 import VideoEmbed from '@/components/feed/VideoEmbed';
+import R2RecordingModal, { VideoSourceSelect, type VideoSource } from './R2RecordingModal';
 
 interface Recording {
     id: string;
     title: string;
     description?: string | null;
     video_url: string;
-    video_platform: 'youtube' | 'vimeo';
+    video_platform: 'youtube' | 'vimeo' | 'r2';
     video_id: string;
 }
 
@@ -37,6 +38,7 @@ export default function AddRecordingModal({
     const [description, setDescription] = useState('');
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    const [pickedSource, setPickedSource] = useState<VideoSource | null>(null); // Advanx: R2 source
 
     const isEditing = !!editingRecording;
 
@@ -127,6 +129,7 @@ export default function AddRecordingModal({
         setTitle('');
         setDescription('');
         setError(null);
+        setPickedSource(null);
     };
 
     const handleClose = () => {
@@ -137,6 +140,9 @@ export default function AddRecordingModal({
     };
 
     if (!isOpen) return null;
+    if ((pickedSource ?? (editingRecording?.video_platform === 'r2' ? 'r2' : 'link')) === 'r2') {
+        return <R2RecordingModal groupId={groupId} moduleId={moduleId} editingRecording={editingRecording} onPickLink={() => setPickedSource('link')} onClose={() => { setPickedSource(null); handleClose(); }} onSuccess={() => { setPickedSource(null); onSuccess(); }} />;
+    }
 
     const videoInfo = extractVideoInfo(videoUrl);
     const isValidUrl = videoInfo !== null;
@@ -166,6 +172,8 @@ export default function AddRecordingModal({
                             {error}
                         </div>
                     )}
+
+                    <VideoSourceSelect value="link" onChange={setPickedSource} disabled={isSubmitting} />
 
                     {/* Video URL */}
                     <div>
