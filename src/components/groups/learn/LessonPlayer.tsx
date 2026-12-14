@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, CheckCircle2, Circle, Loader2 } from 'lucide
 import { markLessonComplete, markLessonIncomplete } from '@/services/module';
 import type { RecordingWithCompletion } from '@/types';
 import { APP_CONFIG } from '@/config/app';
+import R2VideoPlayer from '../R2VideoPlayer';
 
 interface LessonPlayerProps {
     recording: RecordingWithCompletion;
@@ -61,7 +62,11 @@ export default function LessonPlayer({
         <div className="space-y-6">
             {/* Video Player */}
             <div className="bg-black rounded-lg overflow-hidden">
-                {embedUrl ? (
+                {recording.video_platform === 'r2' ? (
+                    <div className="relative aspect-video">
+                        <R2VideoPlayer recordingId={recording.id} title={recording.title} />
+                    </div>
+                ) : embedUrl ? (
                     <div className="relative aspect-video">
                         <iframe
                             src={embedUrl}

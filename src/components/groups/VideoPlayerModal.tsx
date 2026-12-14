@@ -1,13 +1,15 @@
 import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
+import R2VideoPlayer from './R2VideoPlayer';
 
 interface VideoPlayerModalProps {
     isOpen: boolean;
     onClose: () => void;
     title: string;
-    videoPlatform: 'youtube' | 'vimeo';
+    videoPlatform: 'youtube' | 'vimeo' | 'r2';
     videoId: string;
+    recordingId?: string; // Advanx: R2 playback
 }
 
 export default function VideoPlayerModal({
@@ -16,6 +18,7 @@ export default function VideoPlayerModal({
     title,
     videoPlatform,
     videoId,
+    recordingId,
 }: VideoPlayerModalProps) {
     // Handle escape key
     useEffect(() => {
@@ -49,7 +52,7 @@ export default function VideoPlayerModal({
 
     const embedUrl = getEmbedUrl();
 
-    if (!embedUrl) return null;
+    if (!embedUrl && !(videoPlatform === 'r2' && recordingId)) return null;
 
     return createPortal(
         <div
@@ -76,6 +79,7 @@ export default function VideoPlayerModal({
                 onClick={(e) => e.stopPropagation()}
             >
                 <div className="relative aspect-video bg-black rounded-lg overflow-hidden shadow-2xl">
+                    {embedUrl ? (
                     <iframe
                         src={embedUrl}
                         className="absolute inset-0 w-full h-full"
@@ -83,6 +87,7 @@ export default function VideoPlayerModal({
                         allowFullScreen
                         title={title}
                     />
+                    ) : <R2VideoPlayer recordingId={recordingId!} title={title} autoPlay />}
                 </div>
             </div>
         </div>,
