@@ -26,7 +26,9 @@ export default function R2VideoPlayer({ recordingId, title, autoPlay = false }: 
         return () => { cancelled = true; };
     }, [recordingId]);
 
-    // The signed URL expires; on the first playback error, fetch a fresh one and resume.
+    // The signed URL expires; on a playback error, fetch a fresh one and resume.
+    // retried resets once the new URL loads, so long sessions renew on every expiry,
+    // while a URL that fails right away still ends in "Video unavailable" (no loop).
     const handleError = async () => {
         if (retried.current) return setFailed(true);
         retried.current = true;
@@ -57,6 +59,7 @@ export default function R2VideoPlayer({ recordingId, title, autoPlay = false }: 
             autoPlay={autoPlay}
             preload="metadata"
             title={title}
+            onLoadedMetadata={() => { retried.current = false; }}
             onError={() => void handleError()}
         />
     );

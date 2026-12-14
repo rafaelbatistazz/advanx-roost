@@ -140,7 +140,7 @@ app.use('/api/email-preview', emailPreviewRouter); // Dev only - disabled in pro
 app.use('/api/backup', backupRouter);
 app.use('/api/activations', adminLimiter, activationApiRouter);
 app.use('/api/upload', uploadRouter);
-app.use('/api/r2-video', r2VideoRouter);
+app.use('/api/r2-video', adminLimiter, r2VideoRouter);
 app.use('/api/site-settings', siteSettingsRouter);
 
 app.use('/api/live-room', liveRoomRouter);

@@ -28,7 +28,7 @@ const r2Client = bucket && endpoint && accessKeyId && secretAccessKey
 const VIDEO_TYPES = new Set(['video/mp4', 'video/webm', 'video/quicktime']);
 const MAX_VIDEO_SIZE = 5 * 1024 * 1024 * 1024; // R2 single PUT limit (5 GiB)
 const UPLOAD_URL_TTL = 60 * 60;
-const PLAY_URL_TTL = 2 * 60 * 60;
+const PLAY_URL_TTL = 30 * 60; // the player fetches a fresh URL when this one expires
 
 async function authenticateUser(req: Request) {
   const header = req.headers.authorization;
