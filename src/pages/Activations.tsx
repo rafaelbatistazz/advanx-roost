@@ -398,7 +398,7 @@ export default function Activations() {
                                                 <div className="flex items-center justify-between gap-3">
                                                     <div className="min-w-0">
                                                         <p className="text-sm font-medium text-primary-800 dark:text-primary-300">
-                                                            {tr('pages.Activations.downloadInstall')} {activation.product.product_type === 'theme' ? 'theme' : 'plugin'} {tr('pages.Activations.wordpressSite')}
+                                                            {activation.product.product_type === 'theme' ? tr('pages.Activations.installTheme') : tr('pages.Activations.installPlugin')}
                                                         </p>
                                                         <p className="text-xs text-primary-600 dark:text-primary-500 mt-0.5 truncate">
                                                             {activation.product.file_name || tr('pages.Activations.file')}

@@ -49,7 +49,8 @@
         "gracePeriod": "Período de carência",
         "subscriptionWasCancelledButStill": "Sua assinatura foi cancelada, mas você ainda tem acesso.",
         "accessEnds": "O acesso termina em:",
-        "daysremainingDayValueRemaining": " ({{daysRemaining}} dia{{value}} restante{{value}})",
+        "daysRemaining_one": " ({{count}} dia restante)",
+        "daysRemaining_other": " ({{count}} dias restantes)",
         "expired": "Expirada",
         "cancelled": "Cancelada",
         "paymentFailed": "Pagamento recusado",
@@ -560,6 +561,28 @@
           "modulesAvailable_one": "{{count}} módulo disponível",
           "modulesAvailable_other": "{{count}} módulos disponíveis"
         }
+      },
+      "R2RecordingModal": {
+        "videoSource": "Origem do vídeo",
+        "sourceLink": "Link do YouTube / Vimeo",
+        "sourceR2": "Cloudflare R2 (enviar arquivo)",
+        "chooseVideoFile": "Escolha um arquivo de vídeo para enviar ao Cloudflare R2.",
+        "failedSaveRecording": "Não foi possível salvar a gravação",
+        "editRecording": "Editar gravação",
+        "addRecording": "Adicionar gravação",
+        "closeRecordingDialog": "Fechar janela da gravação",
+        "videoFileRequired": "Arquivo de vídeo *",
+        "videoFileKeep": "Arquivo de vídeo (deixe vazio para manter o vídeo atual)",
+        "fileHint": "MP4, WebM ou MOV, até 5 GB. Enviado direto ao Cloudflare R2 (privado).",
+        "uploading": "Enviando... {{progress}}%",
+        "title": "Título *",
+        "descriptionOptional": "Descrição (opcional)",
+        "cancel": "Cancelar",
+        "saving": "Salvando...",
+        "saveChanges": "Salvar alterações"
+      },
+      "R2VideoPlayer": {
+        "videoUnavailable": "Vídeo indisponível"
       }
     },
     "leaderboard": {
@@ -1005,8 +1028,8 @@
       "note": "Observação:",
       "requestCouldNotCompleted": "Não foi possível concluir sua solicitação.",
       "reason": "Motivo:",
-      "downloadInstall": "Baixe e instale o",
-      "wordpressSite": "no seu site WordPress",
+      "installTheme": "Baixe e instale o tema no seu site WordPress",
+      "installPlugin": "Baixe e instale o plugin no seu site WordPress",
       "file": "Arquivo",
       "download": "Baixar",
       "notes": "Suas observações:",
@@ -2089,8 +2112,10 @@
     "auth": {
       "Banned": {
         "expired": "Expirado",
-        "daysDayValueHoursHour": "{{days}} dia{{value}}, {{hours}} hora{{value2}}",
-        "hoursHourValueMinutesMinute": "{{hours}} hora{{value}}, {{minutes}} minuto{{value2}}",
+        "dayCount_one": "{{count}} dia",
+        "dayCount_other": "{{count}} dias",
+        "hourCount_one": "{{count}} hora",
+        "hourCount_other": "{{count}} horas",
         "loading": "Carregando...",
         "accountSuspended": "Conta suspensa",
         "accessCommunityHasBeenRestricted": "Seu acesso à comunidade foi restringido",
@@ -2239,8 +2264,10 @@
         "failedStartCheckout": "Não foi possível iniciar o pagamento",
         "failedOpenSubscriptionManagement": "Não foi possível abrir a gestão da assinatura",
         "expired": "Expirado",
-        "daysDayValueRemaining": "{{days}} dia{{value}} restante{{value}}",
-        "hoursHourValueRemaining": "{{hours}} hora{{value}} restante{{value}}",
+        "daysRemaining_one": "{{count}} dia restante",
+        "daysRemaining_other": "{{count}} dias restantes",
+        "hoursRemaining_one": "{{count}} hora restante",
+        "hoursRemaining_other": "{{count}} horas restantes",
         "lessThanHourRemaining": "Menos de uma hora restante",
         "loading": "Carregando...",
         "subscriptionRequired": "Assinatura necessária",
@@ -2321,6 +2348,14 @@
       "failedCreatePortalSession": "Não foi possível abrir o portal da assinatura",
       "failedFetchStats": "Não foi possível carregar os números",
       "failedRunCleanup": "Não foi possível executar a limpeza"
+    },
+    "r2_video": {
+      "authenticationRequired": "É preciso entrar na conta",
+      "invalidVideoType": "Tipo de vídeo inválido. Tipos aceitos: MP4, WebM, MOV",
+      "failedPrepareUpload": "Não foi possível preparar o envio",
+      "uploadFailedStatus": "Falha no envio ({{status}})",
+      "uploadFailedNetwork": "Falha no envio (rede ou CORS)",
+      "videoUnavailable": "Vídeo indisponível"
     }
   },
   "formats": {

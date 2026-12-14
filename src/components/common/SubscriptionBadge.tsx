@@ -86,7 +86,7 @@ export default function SubscriptionBadge({ showDetails = false, className = '' 
                         {endsAt && (
                             <p className="text-xs text-amber-600">
                                 {t('components.common.SubscriptionBadge.accessEnds')} {endsAt.toLocaleDateString(locale())}
-                                {daysRemaining !== null && t('components.common.SubscriptionBadge.daysremainingDayValueRemaining', { daysRemaining, value: daysRemaining !== 1 ? 's' : '' })}
+                                {daysRemaining !== null && t('components.common.SubscriptionBadge.daysRemaining', { count: daysRemaining })}
                             </p>
                         )}
                     </div>

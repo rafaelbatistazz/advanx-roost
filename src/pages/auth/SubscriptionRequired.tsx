@@ -95,8 +95,8 @@ export default function SubscriptionRequired() {
         const days = Math.floor(diff / (1000 * 60 * 60 * 24));
         const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
 
-        if (days > 0) return t('pages.auth.SubscriptionRequired.daysDayValueRemaining', { days, value: days > 1 ? 's' : '' });
-        if (hours > 0) return t('pages.auth.SubscriptionRequired.hoursHourValueRemaining', { hours, value: hours > 1 ? 's' : '' });
+        if (days > 0) return t('pages.auth.SubscriptionRequired.daysRemaining', { count: days });
+        if (hours > 0) return t('pages.auth.SubscriptionRequired.hoursRemaining', { count: hours });
         return t('pages.auth.SubscriptionRequired.lessThanHourRemaining');
     };
 

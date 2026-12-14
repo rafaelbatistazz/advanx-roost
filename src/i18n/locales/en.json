@@ -49,7 +49,8 @@
         "gracePeriod": "Grace Period",
         "subscriptionWasCancelledButStill": "Your subscription was cancelled but you still have access.",
         "accessEnds": "Access ends:",
-        "daysremainingDayValueRemaining": " ({{daysRemaining}} day{{value}} remaining)",
+        "daysRemaining_one": " ({{count}} day remaining)",
+        "daysRemaining_other": " ({{count}} days remaining)",
         "expired": "Expired",
         "cancelled": "Cancelled",
         "paymentFailed": "Payment Failed",
@@ -560,6 +561,28 @@
           "modulesAvailable_one": "{{count}} module available",
           "modulesAvailable_other": "{{count}} modules available"
         }
+      },
+      "R2RecordingModal": {
+        "videoSource": "Video source",
+        "sourceLink": "YouTube / Vimeo link",
+        "sourceR2": "Cloudflare R2 (upload file)",
+        "chooseVideoFile": "Choose a video file to upload to Cloudflare R2.",
+        "failedSaveRecording": "Failed to save recording",
+        "editRecording": "Edit Recording",
+        "addRecording": "Add Recording",
+        "closeRecordingDialog": "Close recording dialog",
+        "videoFileRequired": "Video file *",
+        "videoFileKeep": "Video file (leave empty to keep the current video)",
+        "fileHint": "MP4, WebM or MOV, up to 5 GB. Sent straight to Cloudflare R2 (private).",
+        "uploading": "Uploading... {{progress}}%",
+        "title": "Title *",
+        "descriptionOptional": "Description (optional)",
+        "cancel": "Cancel",
+        "saving": "Saving...",
+        "saveChanges": "Save Changes"
+      },
+      "R2VideoPlayer": {
+        "videoUnavailable": "Video unavailable"
       }
     },
     "leaderboard": {
@@ -1005,8 +1028,8 @@
       "note": "Note:",
       "requestCouldNotCompleted": "Your request could not be completed.",
       "reason": "Reason:",
-      "downloadInstall": "Download & install the",
-      "wordpressSite": "on your WordPress site",
+      "installTheme": "Download & install the theme on your WordPress site",
+      "installPlugin": "Download & install the plugin on your WordPress site",
       "file": "File",
       "download": "Download",
       "notes": "Your notes:",
@@ -2089,8 +2112,10 @@
     "auth": {
       "Banned": {
         "expired": "Expired",
-        "daysDayValueHoursHour": "{{days}} day{{value}}, {{hours}} hour{{value2}}",
-        "hoursHourValueMinutesMinute": "{{hours}} hour{{value}}, {{minutes}} minute{{value2}}",
+        "dayCount_one": "{{count}} day",
+        "dayCount_other": "{{count}} days",
+        "hourCount_one": "{{count}} hour",
+        "hourCount_other": "{{count}} hours",
         "loading": "Loading...",
         "accountSuspended": "Account Suspended",
         "accessCommunityHasBeenRestricted": "Your access to the community has been restricted",
@@ -2239,8 +2264,10 @@
         "failedStartCheckout": "Failed to start checkout",
         "failedOpenSubscriptionManagement": "Failed to open subscription management",
         "expired": "Expired",
-        "daysDayValueRemaining": "{{days}} day{{value}} remaining",
-        "hoursHourValueRemaining": "{{hours}} hour{{value}} remaining",
+        "daysRemaining_one": "{{count}} day remaining",
+        "daysRemaining_other": "{{count}} days remaining",
+        "hoursRemaining_one": "{{count}} hour remaining",
+        "hoursRemaining_other": "{{count}} hours remaining",
         "lessThanHourRemaining": "Less than an hour remaining",
         "loading": "Loading...",
         "subscriptionRequired": "Subscription Required",
@@ -2321,6 +2348,14 @@
       "failedCreatePortalSession": "Failed to create portal session",
       "failedFetchStats": "Failed to fetch stats",
       "failedRunCleanup": "Failed to run cleanup"
+    },
+    "r2_video": {
+      "authenticationRequired": "Authentication required",
+      "invalidVideoType": "Invalid video type. Allowed types: MP4, WebM, MOV",
+      "failedPrepareUpload": "Failed to prepare upload",
+      "uploadFailedStatus": "Upload failed ({{status}})",
+      "uploadFailedNetwork": "Upload failed (network or CORS)",
+      "videoUnavailable": "Video unavailable"
     }
   },
   "formats": {

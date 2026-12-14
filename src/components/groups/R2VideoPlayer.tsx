@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { getR2PlaybackUrl } from '@/services/r2-video';
+import { t } from '@/i18n';
 
 interface R2VideoPlayerProps {
     recordingId: string;
@@ -43,7 +44,7 @@ export default function R2VideoPlayer({ recordingId, title, autoPlay = false }: 
     };
 
     if (failed) {
-        return <div className="absolute inset-0 flex items-center justify-center text-surface-400">Video unavailable</div>;
+        return <div className="absolute inset-0 flex items-center justify-center text-surface-400">{t('components.groups.R2VideoPlayer.videoUnavailable')}</div>;
     }
     if (!url) {
         return <div className="absolute inset-0 flex items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-surface-400" /></div>;

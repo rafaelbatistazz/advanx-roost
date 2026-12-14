@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { createRecording, updateRecording } from '@/services/group';
 import { uploadLessonVideoToR2 } from '@/services/r2-video';
 import { ALLOWED_VIDEO_TYPES } from '@/services/s3';
+import { t } from '@/i18n';
 
 // Advanx customization (see CUSTOMIZACOES.md): lesson form for the extra
 // "Cloudflare R2" video source. Kept out of AddRecordingModal to ease upstream merges.
@@ -15,11 +16,11 @@ export function VideoSourceSelect({ value, onChange, disabled }: { value: VideoS
     return (
         <div>
             <label htmlFor="videoSource" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                Video source
+                {t('components.groups.R2RecordingModal.videoSource')}
             </label>
             <select id="videoSource" value={value} onChange={(e) => onChange(e.target.value as VideoSource)} disabled={disabled} className="input">
-                <option value="link">YouTube / Vimeo link</option>
-                <option value="r2">Cloudflare R2 (upload file)</option>
+                <option value="link">{t('components.groups.R2RecordingModal.sourceLink')}</option>
+                <option value="r2">{t('components.groups.R2RecordingModal.sourceR2')}</option>
             </select>
         </div>
     );
@@ -48,7 +49,7 @@ export default function R2RecordingModal({ groupId, moduleId, onClose, onSuccess
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!user) return;
-        if (!file && !existingKey) return setError('Choose a video file to upload to Cloudflare R2.');
+        if (!file && !existingKey) return setError(t('components.groups.R2RecordingModal.chooseVideoFile'));
         setError(null);
         setIsSubmitting(true);
         try {
@@ -69,7 +70,7 @@ export default function R2RecordingModal({ groupId, moduleId, onClose, onSuccess
             onSuccess();
         } catch (err) {
             console.error('Error saving R2 recording:', err);
-            setError(err instanceof Error ? err.message : 'Failed to save recording');
+            setError(err instanceof Error ? err.message : t('components.groups.R2RecordingModal.failedSaveRecording'));
         } finally {
             setIsSubmitting(false);
             setProgress(null);
@@ -80,12 +81,12 @@ export default function R2RecordingModal({ groupId, moduleId, onClose, onSuccess
 
     return createPortal(
         <div className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50 p-4">
-            <div role="dialog" aria-modal="true" aria-label={isEditing ? 'Edit Recording' : 'Add Recording'} className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-2xl max-h-[90dvh] overflow-y-auto">
+            <div role="dialog" aria-modal="true" aria-label={isEditing ? t('components.groups.R2RecordingModal.editRecording') : t('components.groups.R2RecordingModal.addRecording')} className="bg-white dark:bg-surface-900 rounded-xl w-full max-w-2xl max-h-[90dvh] overflow-y-auto">
                 <div className="flex items-center justify-between p-6 border-b border-surface-100 dark:border-surface-700">
                     <h2 className="text-xl font-semibold text-surface-900 dark:text-surface-100">
-                        {isEditing ? 'Edit Recording' : 'Add Recording'}
+                        {isEditing ? t('components.groups.R2RecordingModal.editRecording') : t('components.groups.R2RecordingModal.addRecording')}
                     </h2>
-                    <button onClick={handleClose} aria-label="Close recording dialog" disabled={isSubmitting} className="p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors disabled:opacity-50">
+                    <button onClick={handleClose} aria-label={t('components.groups.R2RecordingModal.closeRecordingDialog')} disabled={isSubmitting} className="p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors disabled:opacity-50">
                         <X className="w-5 h-5 text-surface-500 dark:text-surface-400" />
                     </button>
                 </div>
@@ -101,7 +102,7 @@ export default function R2RecordingModal({ groupId, moduleId, onClose, onSuccess
 
                     <div>
                         <label htmlFor="r2File" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Video file {existingKey ? '(leave empty to keep the current video)' : '*'}
+                            {existingKey ? t('components.groups.R2RecordingModal.videoFileKeep') : t('components.groups.R2RecordingModal.videoFileRequired')}
                         </label>
                         <input
                             type="file"
@@ -113,25 +114,25 @@ export default function R2RecordingModal({ groupId, moduleId, onClose, onSuccess
                             required={!existingKey}
                         />
                         <p className="mt-1 text-xs text-surface-500 dark:text-surface-400">
-                            MP4, WebM or MOV, up to 5 GB. Sent straight to Cloudflare R2 (private).
+                            {t('components.groups.R2RecordingModal.fileHint')}
                         </p>
                         {progress !== null && (
                             <p className="mt-1 text-xs text-surface-600 dark:text-surface-300" aria-live="polite">
-                                Uploading... {progress}%
+                                {t('components.groups.R2RecordingModal.uploading', { progress })}
                             </p>
                         )}
                     </div>
 
                     <div>
                         <label htmlFor="r2Title" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Title *
+                            {t('components.groups.R2RecordingModal.title')}
                         </label>
                         <input type="text" id="r2Title" value={title} onChange={(e) => setTitle(e.target.value)} className="input" required minLength={3} maxLength={200} />
                     </div>
 
                     <div>
                         <label htmlFor="r2Description" className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Description (optional)
+                            {t('components.groups.R2RecordingModal.descriptionOptional')}
                         </label>
                         <textarea id="r2Description" value={description} onChange={(e) => setDescription(e.target.value)} rows={4} className="input resize-none" maxLength={1000} />
                         <p className="mt-1 text-xs text-surface-500 dark:text-surface-400 text-right">{description.length}/1000</p>
@@ -139,7 +140,7 @@ export default function R2RecordingModal({ groupId, moduleId, onClose, onSuccess
 
                     <div className="flex gap-3 pt-4">
                         <button type="button" onClick={handleClose} disabled={isSubmitting} className="flex-1 px-4 py-2.5 border border-surface-200 dark:border-surface-700 rounded-lg text-surface-700 dark:text-surface-300 font-medium hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors disabled:opacity-50">
-                            Cancel
+                            {t('components.groups.R2RecordingModal.cancel')}
                         </button>
                         <button
                             type="submit"
@@ -147,7 +148,7 @@ export default function R2RecordingModal({ groupId, moduleId, onClose, onSuccess
                             className="flex-1 px-4 py-2.5 bg-primary-600 text-white rounded-lg font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                         >
                             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                            {isSubmitting ? 'Saving...' : isEditing ? 'Save Changes' : 'Add Recording'}
+                            {isSubmitting ? t('components.groups.R2RecordingModal.saving') : isEditing ? t('components.groups.R2RecordingModal.saveChanges') : t('components.groups.R2RecordingModal.addRecording')}
                         </button>
                     </div>
                 </form>

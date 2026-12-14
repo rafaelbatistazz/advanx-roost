@@ -43,8 +43,8 @@ export default function Banned() {
         const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
         const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
-        if (days > 0) return t('pages.auth.Banned.daysDayValueHoursHour', { days, value: days > 1 ? 's' : '', hours, value2: hours > 1 ? 's' : '' });
-        if (hours > 0) return t('pages.auth.Banned.hoursHourValueMinutesMinute', { hours, value: hours > 1 ? 's' : '', minutes, value2: minutes > 1 ? 's' : '' });
+        if (days > 0) return `${t('pages.auth.Banned.dayCount', { count: days })}, ${t('pages.auth.Banned.hourCount', { count: hours })}`;
+        if (hours > 0) return `${t('pages.auth.Banned.hourCount', { count: hours })}, ${t('pages.auth.Banned.minuteCount', { count: minutes })}`;
         return t('pages.auth.Banned.minuteCount', { count: minutes });
     };
 
