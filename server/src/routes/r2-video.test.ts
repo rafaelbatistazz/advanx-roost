@@ -18,6 +18,9 @@ function fakeClient(fail = false) {
   return { sent, client: { send } as never };
 }
 
+const unused = async () => false;
+const used = async () => true;
+
 async function quiet<T>(fn: () => Promise<T>): Promise<T> {
   const original = console.error;
   console.error = () => {};
@@ -31,21 +34,40 @@ async function quiet<T>(fn: () => Promise<T>): Promise<T> {
 test('deletes the lesson object from R2', async () => {
   const { deleteR2LessonVideo } = await load();
   const { sent, client } = fakeClient();
-  assert.equal(await deleteR2LessonVideo('lessons/g1/123-a.mp4', client), true);
+  assert.equal(await deleteR2LessonVideo('lessons/g1/123-a.mp4', 'g1', client, unused), true);
   assert.equal(sent[0].Key, 'lessons/g1/123-a.mp4');
 });
 
 test('R2 failure is logged, not thrown', async () => {
   const { deleteR2LessonVideo } = await load();
   const { client } = fakeClient(true);
-  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/g1/123-a.mp4', client)), false);
+  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/g1/123-a.mp4', 'g1', client, unused)), false);
 });
 
 test('never deletes keys outside lessons/ or without R2 configured', async () => {
   const { deleteR2LessonVideo } = await load();
   const { sent, client } = fakeClient();
-  assert.equal(await quiet(() => deleteR2LessonVideo('uploads/x.png', client)), false);
-  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/../secret', client)), false);
+  assert.equal(await quiet(() => deleteR2LessonVideo('uploads/x.png', 'g1', client, unused)), false);
+  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/../secret', 'g1', client, unused)), false);
+  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/g1/../g2/a.mp4', 'g1', client, unused)), false);
   assert.equal(sent.length, 0);
-  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/g1/a.mp4', null)), false);
+  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/g1/a.mp4', 'g1', null, unused)), false);
+});
+
+test('never deletes a file of another group', async () => {
+  const { deleteR2LessonVideo } = await load();
+  const { sent, client } = fakeClient();
+  // Lesson of group A pointing at a group B file.
+  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/groupB/123-b.mp4', 'groupA', client, unused)), false);
+  // Prefix trick: "g1" must not match "g10".
+  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/g10/123-b.mp4', 'g1', client, unused)), false);
+  assert.equal(await quiet(() => deleteR2LessonVideo('lessons/g1/123-b.mp4', '', client, unused)), false);
+  assert.equal(sent.length, 0);
+});
+
+test('keeps the file while another lesson still uses it (or the check fails)', async () => {
+  const { deleteR2LessonVideo } = await load();
+  const { sent, client } = fakeClient();
+  assert.equal(await deleteR2LessonVideo('lessons/g1/123-a.mp4', 'g1', client, used), false);
+  assert.equal(sent.length, 0);
 });

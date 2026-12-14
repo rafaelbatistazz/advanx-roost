@@ -157,9 +157,9 @@ manageRouter.patch('/recordings/:recordingId', async (req, res) => {
 // lesson completions (ON DELETE CASCADE in schema.sql); an R2 lesson also loses its video file.
 manageRouter.delete('/recordings/:recordingId', async (req, res) => {
   const id = param(req, res, 'recordingId'); if (!id) return;
-  const { data, error } = await supabaseAdmin.from('recordings').delete().eq('id', id).select('id, video_platform, video_id').maybeSingle();
+  const { data, error } = await supabaseAdmin.from('recordings').delete().eq('id', id).select('id, group_id, video_platform, video_id').maybeSingle();
   if (error) return dbError(res, error);
-  if (data?.video_platform === 'r2') await deleteR2LessonVideo(data.video_id as string);
+  if (data?.video_platform === 'r2') await deleteR2LessonVideo(data.video_id as string, data.group_id as string);
   return data ? res.json({ deleted: data.id }) : res.status(404).json({ error: 'Recording not found' });
 });
 
