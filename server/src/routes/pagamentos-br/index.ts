@@ -7,7 +7,7 @@ import { invalidateWebhookRelatedCaches } from '../../services/cache.js';
 import { caktoConfigured, parseCakto, verifyCakto } from './cakto.js';
 import { eduzzConfigured, parseEduzz, verifyEduzz } from './eduzz.js';
 import { asaasConfigured, fetchAsaasCustomerEmail, parseAsaas, verifyAsaas } from './asaas.js';
-import type { Decision, ParsedEvent, Provider } from './comum.js';
+import { isStaleReactivation, laterPeriodEnd, type Decision, type ParsedEvent, type Provider } from './comum.js';
 
 export const pagamentosBrRouter = Router();
 
@@ -16,12 +16,13 @@ type Upsert = Extract<Decision, { action: 'upsert' }>;
 async function applyDecision(provider: Provider, d: Upsert, eventType: string, payload: unknown): Promise<string> {
   const { data: existing, error: lookupError } = await supabaseAdmin
     .from('external_subscriptions')
-    .select('id, user_id, email')
+    .select('id, user_id, email, status, current_period_end')
     .eq('provider', provider)
     .eq('external_id', d.externalId)
     .maybeSingle();
   if (lookupError) throw new Error(`External subscription lookup failed: ${lookupError.message}`);
   if (d.requireExisting && !existing) return 'ignored: subscription not registered as ours';
+  if (isStaleReactivation(existing?.status, d)) return `ignored: late charge on ${existing?.status} subscription`;
 
   let email = d.email;
   if (!email && !existing?.email && provider === 'asaas' && d.customerId) {
@@ -40,7 +41,8 @@ async function applyDecision(provider: Provider, d: Upsert, eventType: string, p
   if (email) row.email = email;
   if (d.customerId) row.external_customer_id = d.customerId;
   if (d.productId) row.product_id = d.productId;
-  if (d.periodEnd) row.current_period_end = d.periodEnd;
+  const periodEnd = laterPeriodEnd(existing?.current_period_end, d.periodEnd);
+  if (periodEnd) row.current_period_end = periodEnd;
 
   const { data: saved, error: upsertError } = await supabaseAdmin
     .from('external_subscriptions')

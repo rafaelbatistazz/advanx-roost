@@ -1,7 +1,7 @@
 // Advanx T197 etapa 5: Eduzz webhook (docs: https://developers.eduzz.com/docs/webhook,
 // payloads in https://developers.eduzz.com/api/openapi -> webhooks "myeduzz.*").
 // Body: { id, event, sentDate, data }. Header x-signature = hmac('sha256', secret, raw body).
-import { csvSet, hmacSha256Hex, isoDate, normalizeEmail, obj, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
+import { csvSet, hmacSha256Hex, isoDate, normalizeEmail, obj, plusOneMonth, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
 
 export function eduzzConfigured(): boolean {
   return Boolean(process.env.EDUZZ_WEBHOOK_SECRET) && csvSet(process.env.EDUZZ_PRODUCT_IDS).size > 0;
@@ -80,6 +80,8 @@ export function parseEduzz(body: unknown, allowedProducts = csvSet(process.env.E
     status,
     email: normalizeEmail(obj(data.buyer).email),
     productId,
-    periodEnd: null, // the next contract_updated brings recurrence.nextDue
+    // A paid invoice covers dueDate + 1 cycle; the next contract_updated brings recurrence.nextDue.
+    periodEnd: status === 'active' ? plusOneMonth(data.dueDate) : null,
+    fromCharge: true,
   });
 }

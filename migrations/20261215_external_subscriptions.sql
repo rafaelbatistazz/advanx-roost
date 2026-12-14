@@ -64,7 +64,35 @@ REVOKE ALL ON public.external_subscriptions, public.external_webhook_logs FROM a
 GRANT SELECT ON public.external_subscriptions TO authenticated;
 GRANT ALL ON public.external_subscriptions, public.external_webhook_logs TO service_role;
 
--- 4. Helpers
+-- 4. Manual premium: premium given by an admin is never removed by a webhook (Stripe or external).
+-- Only admins can change membership_type from a user session (profiles guard trigger), so any
+-- change with auth.uid() set is an admin action; service-role webhooks run with auth.uid() NULL.
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS premium_manual BOOLEAN NOT NULL DEFAULT FALSE;
+-- Premium that exists today was given by an admin or by Stripe; keep it manual unless Stripe backs it.
+UPDATE public.profiles p SET premium_manual = TRUE
+WHERE p.membership_type = 'premium' AND NOT p.premium_manual
+  AND NOT EXISTS (SELECT 1 FROM stripe_subscriptions s WHERE s.user_id = p.id AND s.status IN ('active', 'trialing'));
+
+CREATE OR REPLACE FUNCTION public.mark_premium_manual()
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $
+BEGIN
+    IF auth.uid() IS NULL THEN RETURN NEW; END IF;  -- server/webhooks: keep whatever is there
+    IF TG_OP = 'INSERT' THEN
+        NEW.premium_manual := FALSE;
+    ELSIF OLD.membership_type IS DISTINCT FROM NEW.membership_type THEN
+        NEW.premium_manual := NEW.membership_type = 'premium';
+    ELSE
+        NEW.premium_manual := OLD.premium_manual;  -- users cannot set the flag themselves
+    END IF;
+    RETURN NEW;
+END $;
+
+DROP TRIGGER IF EXISTS mark_premium_manual ON public.profiles;
+CREATE TRIGGER mark_premium_manual
+    BEFORE INSERT OR UPDATE ON public.profiles
+    FOR EACH ROW EXECUTE FUNCTION public.mark_premium_manual();
+
+-- 5. Helpers
 -- 3-day grace after current_period_end: renewals by Pix/boleto are often confirmed a day or two late.
 -- Overdue/cancel/refund events still cut access immediately (status leaves 'active').
 CREATE OR REPLACE FUNCTION public.has_active_external_subscription(p_user_id UUID)
@@ -88,7 +116,7 @@ BEGIN
         RETURN 'premium';
     END IF;
     UPDATE profiles SET membership_type = 'free', updated_at = NOW()
-    WHERE id = p_user_id AND membership_type = 'premium';
+    WHERE id = p_user_id AND membership_type = 'premium' AND NOT premium_manual;
     RETURN 'free';
 END $$;
 
@@ -141,7 +169,8 @@ CREATE OR REPLACE FUNCTION public.keep_premium_with_external()
 RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
 BEGIN
     IF NEW.membership_type = 'free' AND OLD.membership_type = 'premium'
-       AND public.has_active_external_subscription(NEW.id) THEN
+       AND (public.has_active_external_subscription(NEW.id)
+            OR (OLD.premium_manual AND auth.uid() IS NULL)) THEN
         NEW.membership_type := 'premium';
     END IF;
     RETURN NEW;
@@ -156,11 +185,12 @@ REVOKE ALL ON FUNCTION public.has_active_external_subscription(UUID),
     public.sync_external_membership(UUID),
     public.external_subscription_link_user(),
     public.link_pending_external_subscriptions(),
-    public.keep_premium_with_external() FROM PUBLIC, anon, authenticated;
+    public.keep_premium_with_external(),
+    public.mark_premium_manual() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.has_active_external_subscription(UUID),
     public.sync_external_membership(UUID) TO service_role;
 
--- 5. Same bodies as schema.sql (latest versions) + "OR external subscription active".
+-- 6. Same bodies as schema.sql (latest versions) + "OR external subscription active".
 CREATE OR REPLACE FUNCTION public.has_active_subscription(p_user_id UUID)
 RETURNS BOOLEAN LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public,pg_temp AS $$
   SELECT public.is_session_allowed()
@@ -210,6 +240,9 @@ COMMIT;
 --           OR EXISTS (SELECT 1 FROM stripe_subscriptions WHERE user_id=p_user_id AND status IN ('active','trialing')) END
 -- $$;
 -- DROP TRIGGER IF EXISTS keep_premium_with_external ON public.profiles;
+-- DROP TRIGGER IF EXISTS mark_premium_manual ON public.profiles;
+-- DROP FUNCTION IF EXISTS public.mark_premium_manual();
+-- ALTER TABLE public.profiles DROP COLUMN IF EXISTS premium_manual;
 -- DROP TRIGGER IF EXISTS on_auth_user_link_external_subs ON auth.users;
 -- DROP FUNCTION IF EXISTS public.keep_premium_with_external();
 -- DROP FUNCTION IF EXISTS public.link_pending_external_subscriptions();

@@ -2,7 +2,7 @@
 // payment-events, subscription-events). Body: { id, event, dateCreated, payment | subscription }.
 // Auth: header asaas-access-token = authToken set on the Asaas webhook. Delivery is at-least-once;
 // after 15 consecutive failures Asaas pauses this webhook's queue.
-import { csvSet, obj, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
+import { csvSet, obj, plusOneMonth, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
 
 export function asaasConfigured(): boolean {
   return (process.env.ASAAS_WEBHOOK_TOKEN || '').length >= 32 && csvSet(process.env.ASAAS_PAYMENT_LINK_IDS).size > 0;
@@ -62,7 +62,9 @@ export function parseAsaas(body: unknown, allowedLinks = csvSet(process.env.ASAA
     email: null, // not in the payload: fetched from GET /v3/customers/{id}
     customerId: str(resource.customer),
     productId,
-    periodEnd: null,
+    // Asaas payments carry no period end: a paid charge covers dueDate + 1 cycle.
+    periodEnd: !isSubscriptionEvent && status === 'active' ? plusOneMonth(resource.dueDate) : null,
+    fromCharge: !isSubscriptionEvent,
     // Without an allowed payment link the event only updates a subscription already registered as ours.
     requireExisting: !productId,
   });

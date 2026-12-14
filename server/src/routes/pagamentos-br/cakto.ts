@@ -1,7 +1,7 @@
 // Advanx T197 etapa 5: Cakto webhook (docs: https://cakto-dece4a15.mintlify.app/webhooks/visao-geral).
 // Body: { secret, event, data }. The secret configured on the Cakto webhook comes in the body.
 // Cakto treats any response as delivered (no retry): failures stay in external_webhook_logs.
-import { csvSet, normalizeEmail, isoDate, obj, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
+import { csvSet, normalizeEmail, isoDate, obj, safeEqual, sha256Hex, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
 
 export function caktoConfigured(): boolean {
   return Boolean(process.env.CAKTO_WEBHOOK_SECRET) && csvSet(process.env.CAKTO_PRODUCT_IDS).size > 0;
@@ -35,7 +35,9 @@ export function parseCakto(body: unknown, allowedProducts = csvSet(process.env.C
   const data = obj(root.data);
   const eventType = str(root.event) || 'unknown';
   // No event id in the Cakto payload: event + order id (data.id) is unique per notification.
-  const eventId = `${eventType}:${str(data.id) || 'sem-id'}`;
+  // Without data.id, a hash of the body (secret already removed) keeps distinct events apart.
+  const { secret: _secret, ...rest } = root;
+  const eventId = `${eventType}:${str(data.id) || `hash-${sha256Hex(JSON.stringify(rest))}`}`;
   const decide = (decision: Decision): ParsedEvent => ({ eventId, eventType, decision });
 
   const status = mapCaktoEvent(eventType);
@@ -56,5 +58,6 @@ export function parseCakto(body: unknown, allowedProducts = csvSet(process.env.C
     email: normalizeEmail(obj(data.customer).email),
     productId,
     periodEnd: status === 'active' ? isoDate(subscription.next_payment_date) : null,
+    fromCharge: true, // order events: purchase_approved/subscription_renewed are per charge
   });
 }
