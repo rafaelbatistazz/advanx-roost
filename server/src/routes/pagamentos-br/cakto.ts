@@ -1,0 +1,60 @@
+// Advanx T197 etapa 5: Cakto webhook (docs: https://cakto-dece4a15.mintlify.app/webhooks/visao-geral).
+// Body: { secret, event, data }. The secret configured on the Cakto webhook comes in the body.
+// Cakto treats any response as delivered (no retry): failures stay in external_webhook_logs.
+import { csvSet, normalizeEmail, isoDate, obj, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
+
+export function caktoConfigured(): boolean {
+  return Boolean(process.env.CAKTO_WEBHOOK_SECRET) && csvSet(process.env.CAKTO_PRODUCT_IDS).size > 0;
+}
+
+export function verifyCakto(body: unknown, secret = process.env.CAKTO_WEBHOOK_SECRET || ''): boolean {
+  const got = str(obj(body).secret);
+  return Boolean(secret && got && safeEqual(got, secret));
+}
+
+// atalho: purchase_refused (renewal retries) is not mapped; Cakto sends subscription_canceled
+// after max_retries. Cakto has no "overdue" event in the docs; revisit if one appears.
+export function mapCaktoEvent(event: string): ExternalStatus | null {
+  switch (event) {
+    case 'purchase_approved':
+    case 'subscription_renewed':
+      return 'active';
+    case 'subscription_canceled':
+      return 'cancelled';
+    case 'refund':
+      return 'refunded';
+    case 'chargeback':
+      return 'chargeback';
+    default:
+      return null;
+  }
+}
+
+export function parseCakto(body: unknown, allowedProducts = csvSet(process.env.CAKTO_PRODUCT_IDS)): ParsedEvent {
+  const root = obj(body);
+  const data = obj(root.data);
+  const eventType = str(root.event) || 'unknown';
+  // No event id in the Cakto payload: event + order id (data.id) is unique per notification.
+  const eventId = `${eventType}:${str(data.id) || 'sem-id'}`;
+  const decide = (decision: Decision): ParsedEvent => ({ eventId, eventType, decision });
+
+  const status = mapCaktoEvent(eventType);
+  if (!status) return decide({ action: 'ignore', reason: `event ${eventType} not handled` });
+
+  const product = obj(data.product);
+  const productId = [str(product.id), str(product.short_id)].find((id) => id && allowedProducts.has(id)) || null;
+  if (!productId) return decide({ action: 'ignore', reason: 'product not in CAKTO_PRODUCT_IDS' });
+
+  const subscription = obj(data.subscription);
+  const externalId = str(subscription.id);
+  if (!externalId) return decide({ action: 'ignore', reason: 'not a subscription order' });
+
+  return decide({
+    action: 'upsert',
+    externalId,
+    status,
+    email: normalizeEmail(obj(data.customer).email),
+    productId,
+    periodEnd: status === 'active' ? isoDate(subscription.next_payment_date) : null,
+  });
+}
