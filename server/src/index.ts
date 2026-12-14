@@ -15,6 +15,7 @@ import { activationApiRouter } from './routes/activation-api.js';
 import { uploadRouter } from './routes/upload.js';
 import { liveRoomRouter } from './routes/live-room.js';
 import { siteSettingsRouter } from './routes/site-settings.js';
+import { manageRouter } from './routes/manage/index.js';
 import { initRedis, closeRedis, isRedisAvailable, isRedisConfigured } from './lib/redis.js';
 import {
   apiRateLimiter,
@@ -117,6 +118,7 @@ app.use('/api/webhooks/stripe', express.raw({ type: 'application/json' }), strip
 // Body parsing
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(express.json({ limit: '1mb' }));
+app.use('/api/v1/manage', manageRouter); // Advanx T197: own API key, so it must run before the JWT check below
 app.use('/api', enforceAccountStatus);
 
 // Auth rate limiting (stricter for password reset to prevent abuse)
