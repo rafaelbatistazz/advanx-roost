@@ -47,7 +47,7 @@ export type ActivationRequestStatus = 'pending' | 'in_progress' | 'completed' | 
 export type FeatureRequestStatus = 'pending' | 'approved' | 'completed' | 'rejected';
 export type MembershipType = 'free' | 'premium';
 export type LiveSessionStatus = 'idle' | 'live' | 'ended';
-export type VideoPlatform = 'youtube' | 'vimeo';
+export type VideoPlatform = 'youtube' | 'vimeo' | 'r2';
 
 // --- Base Entity ---
 export interface BaseEntity {

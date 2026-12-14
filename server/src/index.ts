@@ -13,6 +13,7 @@ import { notificationsRouter } from './routes/notifications.js';
 import { backupRouter } from './routes/backup.js';
 import { activationApiRouter } from './routes/activation-api.js';
 import { uploadRouter } from './routes/upload.js';
+import { r2VideoRouter } from './routes/r2-video.js';
 import { liveRoomRouter } from './routes/live-room.js';
 import { siteSettingsRouter } from './routes/site-settings.js';
 import { initRedis, closeRedis, isRedisAvailable, isRedisConfigured } from './lib/redis.js';
@@ -139,6 +140,7 @@ app.use('/api/email-preview', emailPreviewRouter); // Dev only - disabled in pro
 app.use('/api/backup', backupRouter);
 app.use('/api/activations', adminLimiter, activationApiRouter);
 app.use('/api/upload', uploadRouter);
+app.use('/api/r2-video', r2VideoRouter);
 app.use('/api/site-settings', siteSettingsRouter);
 
 app.use('/api/live-room', liveRoomRouter);
