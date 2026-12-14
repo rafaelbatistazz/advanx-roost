@@ -13,8 +13,10 @@ import { notificationsRouter } from './routes/notifications.js';
 import { backupRouter } from './routes/backup.js';
 import { activationApiRouter } from './routes/activation-api.js';
 import { uploadRouter } from './routes/upload.js';
+import { r2VideoRouter } from './routes/r2-video.js';
 import { liveRoomRouter } from './routes/live-room.js';
 import { siteSettingsRouter } from './routes/site-settings.js';
+import { manageRouter } from './routes/manage/index.js';
 import { initRedis, closeRedis, isRedisAvailable, isRedisConfigured } from './lib/redis.js';
 import {
   apiRateLimiter,
@@ -117,6 +119,7 @@ app.use('/api/webhooks/stripe', express.raw({ type: 'application/json' }), strip
 // Body parsing
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(express.json({ limit: '1mb' }));
+app.use('/api/v1/manage', manageRouter); // Advanx T197: own API key, so it must run before the JWT check below
 app.use('/api', enforceAccountStatus);
 
 // Auth rate limiting (stricter for password reset to prevent abuse)
@@ -139,6 +142,7 @@ app.use('/api/email-preview', emailPreviewRouter); // Dev only - disabled in pro
 app.use('/api/backup', backupRouter);
 app.use('/api/activations', adminLimiter, activationApiRouter);
 app.use('/api/upload', uploadRouter);
+app.use('/api/r2-video', adminLimiter, r2VideoRouter);
 app.use('/api/site-settings', siteSettingsRouter);
 
 app.use('/api/live-room', liveRoomRouter);
