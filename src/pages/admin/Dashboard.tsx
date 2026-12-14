@@ -173,12 +173,12 @@ export default function AdminDashboard() {
                                     <div
                                         className="h-6 bg-primary-500 rounded"
                                         style={{ width: `${Math.min(day.posts * 10, 100)}%` }}
-                                        title={`${day.posts} posts`}
+                                        title={t('pages.admin.Dashboard.chartPosts', { count: day.posts })}
                                     />
                                     <div
                                         className="h-6 bg-green-500 rounded"
                                         style={{ width: `${Math.min(day.comments * 5, 100)}%` }}
-                                        title={`${day.comments} comments`}
+                                        title={t('pages.admin.Dashboard.chartComments', { count: day.comments })}
                                     />
                                 </div>
                             </div>
