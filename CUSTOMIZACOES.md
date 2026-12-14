@@ -92,6 +92,27 @@ Também: texto do estado vazio das gravações cita Cloudflare R2; todos os plur
 - Ganchos: `src/components/groups/RecordingCard.tsx` (aula `'r2'` apaga pelo backend; as outras seguem pelo Supabase direto) e `server/src/routes/manage/index.ts` (`DELETE /recordings/:id` chama `deleteR2LessonVideo` depois de apagar).
 - Não coberto: apagar um curso inteiro (cascata no banco) não apaga os arquivos R2 das aulas dele.
 
+## T197 etapa 5 — mensalidade por Cakto, Eduzz e Asaas (além da Stripe)
+
+Arquivos novos:
+- `server/src/routes/pagamentos-br/index.ts`: rotas `POST /api/webhooks/{cakto,eduzz,asaas}`. Log idempotente (`external_webhook_logs`), grava a assinatura (`external_subscriptions`), chama `sync_external_membership` e limpa o cache.
+- `server/src/routes/pagamentos-br/{cakto,eduzz,asaas}.ts`: segredo/assinatura, mapa de status e filtro de produto de cada plataforma (código puro). `comum.ts`: tipos e utilitários.
+- Teste: `cd server && npx tsx --test src/routes/pagamentos-br/pagamentos-br.test.ts`.
+- `migrations/20261215_external_subscriptions.sql` (SQL de volta no fim do arquivo).
+
+Gancho no original: `server/src/index.ts` (import + `app.use('/api/webhooks', express.raw(...), pagamentosBrRouter)` logo após a rota Stripe, para ter o corpo cru da assinatura Eduzz).
+
+Banco (só acrescenta): tabelas `external_subscriptions` e `external_webhook_logs`; funções `has_active_external_subscription` e `sync_external_membership`; gatilhos que ligam a assinatura pendente quando o e-mail se cadastra **e confirma**, e que mantêm `premium` se o webhook Stripe tentar pôr `free` com assinatura externa ativa. `has_active_subscription` e `has_premium_access` ganham "OU assinatura externa ativa". Efeitos: admin não consegue pôr `free` quem tem externa ativa. Coluna `profiles.premium_manual`: premium dado pelo admin não é tirado por nenhum webhook (Stripe ou externo). Cobrança paga atrasada não reativa assinatura cancelada/reembolsada/chargeback; período = vencimento + 1 mês.
+
+Antes de aplicar a migração (backfill marca como manual todo premium sem Stripe ativo/trialing, e isso fica para sempre): rodar `SELECT id FROM profiles p WHERE membership_type='premium' AND NOT EXISTS (SELECT 1 FROM stripe_subscriptions s WHERE s.user_id=p.id AND s.status IN ('active','trialing'))` e o Rafael conferir a lista (quem estiver com Stripe `past_due`/`canceled` sai do backfill à mão).
+
+Runbook Asaas: assinatura reativada com o mesmo id depois de `SUBSCRIPTION_INACTIVATED` tem o pagamento novo ignorado ("late charge"); o cliente paga e fica sem acesso. Raro; resolver dando premium manual no admin.
+
+Env novas (sem segredo + lista de produtos, a rota responde 503):
+- Cakto: `CAKTO_WEBHOOK_SECRET`, `CAKTO_PRODUCT_IDS` (id ou short_id, vírgula).
+- Eduzz: `EDUZZ_WEBHOOK_SECRET`, `EDUZZ_PRODUCT_IDS` (id do produto ou do plano).
+- Asaas: `ASAAS_WEBHOOK_TOKEN` (32+ caracteres), `ASAAS_PAYMENT_LINK_IDS`, `ASAAS_API_KEY` (busca o e-mail do cliente), `ASAAS_ENVIRONMENT` (`sandbox` ou produção).
+
 ## Marca
 
 - Nada de "Advanx" no código. O nome vem de `site_settings` (painel admin) ou de `VITE_APP_NAME` / `VITE_APP_TAGLINE` / `VITE_APP_DESCRIPTION`.

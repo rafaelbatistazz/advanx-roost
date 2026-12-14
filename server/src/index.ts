@@ -17,6 +17,7 @@ import { r2VideoRouter } from './routes/r2-video.js';
 import { liveRoomRouter } from './routes/live-room.js';
 import { siteSettingsRouter } from './routes/site-settings.js';
 import { manageRouter } from './routes/manage/index.js';
+import { pagamentosBrRouter } from './routes/pagamentos-br/index.js';
 import { initRedis, closeRedis, isRedisAvailable, isRedisConfigured } from './lib/redis.js';
 import {
   apiRateLimiter,
@@ -115,6 +116,7 @@ const adminLimiter = USE_REDIS_RATE_LIMIT
 
 // Stripe webhook needs raw body for signature verification — mount BEFORE JSON parser
 app.use('/api/webhooks/stripe', express.raw({ type: 'application/json' }), stripeWebhookRouter);
+app.use('/api/webhooks', express.raw({ type: '*/*', limit: '1mb' }), pagamentosBrRouter); // Advanx T197: Cakto/Eduzz/Asaas (raw body for signatures)
 
 // Body parsing
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
