@@ -1,5 +1,6 @@
 import { useSubscription } from '@/hooks/useSubscription';
 import { CheckCircle, AlertCircle, Clock, XCircle } from 'lucide-react';
+import { t, locale } from '@/i18n';
 
 interface SubscriptionBadgeProps {
     showDetails?: boolean;
@@ -20,7 +21,7 @@ export default function SubscriptionBadge({ showDetails = false, className = '' 
         return (
             <div className={`inline-flex items-center gap-2 px-3 py-1.5 bg-surface-100 text-surface-600 rounded-lg ${className}`}>
                 <XCircle className="w-4 h-4" />
-                <span className="text-sm font-medium">No Subscription</span>
+                <span className="text-sm font-medium">{t('components.common.SubscriptionBadge.noSubscription')}</span>
             </div>
         );
     }
@@ -31,7 +32,7 @@ export default function SubscriptionBadge({ showDetails = false, className = '' 
             <div className={`${showDetails ? 'p-4 rounded-xl border' : 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg'} bg-green-50 border-green-200 ${className}`}>
                 <div className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-600" />
-                    <span className="text-sm font-medium text-green-700">Active</span>
+                    <span className="text-sm font-medium text-green-700">{t('components.common.SubscriptionBadge.active')}</span>
                     {subscription.productName && !showDetails && (
                         <span className="text-sm text-green-600">- {subscription.variantName || subscription.productName}</span>
                     )}
@@ -44,12 +45,12 @@ export default function SubscriptionBadge({ showDetails = false, className = '' 
                         </p>
                         {subscription.billingCycle && (
                             <p className="text-xs text-green-600 capitalize">
-                                Billing: {subscription.billingCycle}
+                                {t('components.common.SubscriptionBadge.billing')} {subscription.billingCycle}
                             </p>
                         )}
                         {subscription.startedAt && (
                             <p className="text-xs text-green-600">
-                                Member since: {new Date(subscription.startedAt).toLocaleDateString()}
+                                {t('components.common.SubscriptionBadge.memberSince')} {new Date(subscription.startedAt).toLocaleDateString(locale())}
                             </p>
                         )}
                     </div>
@@ -70,22 +71,22 @@ export default function SubscriptionBadge({ showDetails = false, className = '' 
             <div className={`${showDetails ? 'p-4 rounded-xl border' : 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg'} bg-amber-50 border-amber-200 ${className}`}>
                 <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-amber-600" />
-                    <span className="text-sm font-medium text-amber-700">Grace Period</span>
+                    <span className="text-sm font-medium text-amber-700">{t('components.common.SubscriptionBadge.gracePeriod')}</span>
                     {daysRemaining !== null && !showDetails && (
                         <span className="text-sm text-amber-600">
-                            - {daysRemaining} day{daysRemaining !== 1 ? 's' : ''} left
+                            - {t('components.common.SubscriptionBadge.daysLeft', { count: daysRemaining })}
                         </span>
                     )}
                 </div>
                 {showDetails && (
                     <div className="mt-2 space-y-1">
                         <p className="text-sm text-amber-700">
-                            Your subscription was cancelled but you still have access.
+                            {t('components.common.SubscriptionBadge.subscriptionWasCancelledButStill')}
                         </p>
                         {endsAt && (
                             <p className="text-xs text-amber-600">
-                                Access ends: {endsAt.toLocaleDateString()}
-                                {daysRemaining !== null && ` (${daysRemaining} day${daysRemaining !== 1 ? 's' : ''} remaining)`}
+                                {t('components.common.SubscriptionBadge.accessEnds')} {endsAt.toLocaleDateString(locale())}
+                                {daysRemaining !== null && t('components.common.SubscriptionBadge.daysremainingDayValueRemaining', { daysRemaining, value: daysRemaining !== 1 ? 's' : '' })}
                             </p>
                         )}
                     </div>
@@ -101,28 +102,28 @@ export default function SubscriptionBadge({ showDetails = false, className = '' 
             border: 'border-red-200',
             text: 'text-red-700',
             icon: XCircle,
-            label: 'Expired',
+            label: t('components.common.SubscriptionBadge.expired'),
         },
         cancelled: {
             bg: 'bg-surface-100',
             border: 'border-surface-200',
             text: 'text-surface-600',
             icon: XCircle,
-            label: 'Cancelled',
+            label: t('components.common.SubscriptionBadge.cancelled'),
         },
         failed_payment: {
             bg: 'bg-red-50',
             border: 'border-red-200',
             text: 'text-red-700',
             icon: AlertCircle,
-            label: 'Payment Failed',
+            label: t('components.common.SubscriptionBadge.paymentFailed'),
         },
         refunded: {
             bg: 'bg-surface-100',
             border: 'border-surface-200',
             text: 'text-surface-600',
             icon: XCircle,
-            label: 'Refunded',
+            label: t('components.common.SubscriptionBadge.refunded'),
         },
     };
 
@@ -138,7 +139,7 @@ export default function SubscriptionBadge({ showDetails = false, className = '' 
             {showDetails && (
                 <div className="mt-2">
                     <p className={`text-sm ${config.text}`}>
-                        Your subscription is no longer active. Please renew to continue accessing the community.
+                        {t('components.common.SubscriptionBadge.subscriptionNoLongerActivePlease')}
                     </p>
                 </div>
             )}

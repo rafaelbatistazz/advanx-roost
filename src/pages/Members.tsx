@@ -5,6 +5,7 @@ import { searchMembers, getMembersCount, getOnlineUsersCount } from '@/services/
 import { MemberFilters } from '@/components/members/MemberFilters';
 import { MembersGrid } from '@/components/members/MembersGrid';
 import type { Profile } from '@/types/database';
+import { t } from '@/i18n';
 
 export function Members() {
     const [members, setMembers] = useState<Profile[]>([]);
@@ -88,12 +89,12 @@ export function Members() {
                     <div className="p-2 bg-primary-100 dark:bg-primary-900/30 rounded-lg text-primary-600 dark:text-primary-400">
                         <Users className="w-6 h-6" />
                     </div>
-                    <h1 className="text-3xl font-bold text-surface-900 dark:text-surface-50">Members Directory</h1>
+                    <h1 className="text-3xl font-bold text-surface-900 dark:text-surface-50">{t('pages.Members.membersDirectory')}</h1>
                 </div>
                 <div className="flex gap-4 text-surface-500 dark:text-surface-400 text-sm">
-                    <p>Total Members: <span className="font-medium text-surface-900 dark:text-surface-100">{totalCount}</span></p>
+                    <p>{t('pages.Members.totalMembers')} <span className="font-medium text-surface-900 dark:text-surface-100">{totalCount}</span></p>
                     <p>•</p>
-                    <p>Online Now: <span className="font-medium text-green-700 dark:text-green-400">{onlineCount}</span></p>
+                    <p>{t('pages.Members.onlineNow')} <span className="font-medium text-green-700 dark:text-green-400">{onlineCount}</span></p>
                 </div>
             </div>
 

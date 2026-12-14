@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronUp, Star, MessageSquare } from 'lucide-react';
 import type { ShowcaseCardData } from '@/types/showcase';
 import { SHOWCASE_CATEGORY_INFO } from '@/types/showcase';
+import { t } from '@/i18n';
 
 interface ShowcaseCardProps {
     showcase: ShowcaseCardData;
@@ -40,7 +41,7 @@ export default function ShowcaseCard({ showcase, onVote, isVoting }: ShowcaseCar
                 {/* Featured badge */}
                 {showcase.is_featured && (
                     <div className="absolute top-2 left-2 px-2 py-1 bg-purple-600 text-white text-xs font-medium rounded-full">
-                        Featured
+                        {t('components.showcase.ShowcaseCard.featured')}
                     </div>
                 )}
                 {/* Category badge */}

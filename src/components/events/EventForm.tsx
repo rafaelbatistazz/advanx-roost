@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import type { Event } from '../../types/database';
 import { useAuth } from '../../contexts/AuthContext';
 import { getUserGroups, type GroupWithDetails } from '../../services/group';
+import { t } from '@/i18n';
 
 interface EventFormProps {
     isOpen: boolean;
@@ -110,15 +111,15 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
             />
 
             {/* Modal */}
-            <div role="dialog" aria-modal="true" aria-label={initialData ? "Edit Event" : "Create New Event"} className="fixed inset-4 md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-2xl md:max-h-[90vh] bg-white dark:bg-surface-900 rounded-lg shadow-2xl z-50 flex flex-col">
+            <div role="dialog" aria-modal="true" aria-label={initialData ? t('components.events.EventForm.editEvent') : t('components.events.EventForm.createNewEvent')} className="fixed inset-4 md:inset-auto md:left-1/2 md:top-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-2xl md:max-h-[90vh] bg-white dark:bg-surface-900 rounded-lg shadow-2xl z-50 flex flex-col">
                 {/* Header */}
                 <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-surface-700">
                     <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                        {initialData ? 'Edit Event' : 'Create New Event'}
+                        {initialData ? t('components.events.EventForm.editEvent') : t('components.events.EventForm.createNewEvent')}
                     </h2>
                     <button
                         onClick={onClose}
-                        aria-label="Close event form"
+                        aria-label={t('components.events.EventForm.closeEventForm')}
                         className="p-2 hover:bg-gray-100 dark:hover:bg-surface-800 rounded-lg transition-colors text-gray-600 dark:text-gray-400"
                     >
                         <X size={24} />
@@ -130,14 +131,14 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                     {/* Group Selection */}
                     <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            Group (Optional)
+                            {t('components.events.EventForm.groupOptional')}
                         </label>
                         <select
                             value={formData.group_id || ''}
                             onChange={(e) => handleChange('group_id', e.target.value)}
                             className="w-full px-3 py-2 border border-gray-300 dark:border-surface-600 bg-white dark:bg-surface-800 text-gray-900 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
                         >
-                            <option value="">General (Community Event)</option>
+                            <option value="">{t('components.events.EventForm.generalCommunityEvent')}</option>
                             {userGroups.map((group) => (
                                 <option key={group.id} value={group.id}>
                                     {group.name}
@@ -145,14 +146,14 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                             ))}
                         </select>
                         <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                            Select "General" for community-wide events, or choose a specific group.
+                            {t('components.events.EventForm.selectGeneralCommunityWideEvents')}
                         </p>
                     </div>
 
                     {/* Title */}
                     <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            Event Title <span className="text-red-500">*</span>
+                            {t('components.events.EventForm.eventTitle')} <span className="text-red-500">*</span>
                         </label>
                         <input
                             type="text"
@@ -160,21 +161,21 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                             value={formData.title}
                             onChange={(e) => handleChange('title', e.target.value)}
                             className="w-full px-3 py-2 border border-gray-300 dark:border-surface-600 bg-white dark:bg-surface-800 text-gray-900 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                            placeholder="Monthly Team Meetup"
+                            placeholder={t('components.events.EventForm.monthlyTeamMeetup')}
                         />
                     </div>
 
                     {/* Description */}
                     <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                            Description
+                            {t('components.events.EventForm.description')}
                         </label>
                         <textarea
                             value={formData.description}
                             onChange={(e) => handleChange('description', e.target.value)}
                             rows={4}
                             className="w-full px-3 py-2 border border-gray-300 dark:border-surface-600 bg-white dark:bg-surface-800 text-gray-900 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                            placeholder="Tell attendees what to expect..."
+                            placeholder={t('components.events.EventForm.tellAttendeesWhatExpect')}
                         />
                     </div>
 
@@ -182,7 +183,7 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                                Start Date & Time <span className="text-red-500">*</span>
+                                {t('components.events.EventForm.startDateTime')} <span className="text-red-500">*</span>
                             </label>
                             <input
                                 type="datetime-local"
@@ -194,7 +195,7 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                                End Date & Time <span className="text-red-500">*</span>
+                                {t('components.events.EventForm.endDateTime')} <span className="text-red-500">*</span>
                             </label>
                             <input
                                 type="datetime-local"
@@ -216,7 +217,7 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                             className="w-5 h-5 text-purple-600 rounded focus:ring-2 focus:ring-purple-500"
                         />
                         <label htmlFor="is_virtual" className="text-sm font-medium text-gray-700 dark:text-gray-300 cursor-pointer">
-                            This is a virtual event
+                            {t('components.events.EventForm.virtualEvent')}
                         </label>
                     </div>
 
@@ -224,7 +225,7 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                     {formData.is_virtual ? (
                         <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                                Meeting URL
+                                {t('components.events.EventForm.meetingUrl')}
                             </label>
                             <input
                                 type="url"
@@ -234,20 +235,20 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                                 placeholder="https://zoom.us/j/123456789"
                             />
                             <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                                Optional: Add after event creation or closer to event date
+                                {t('components.events.EventForm.optionalAddAfterEventCreation')}
                             </p>
                         </div>
                     ) : (
                         <div>
                             <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
-                                Location
+                                {t('components.events.EventForm.location')}
                             </label>
                             <input
                                 type="text"
                                 value={formData.location}
                                 onChange={(e) => handleChange('location', e.target.value)}
                                 className="w-full px-3 py-2 border border-gray-300 dark:border-surface-600 bg-white dark:bg-surface-800 text-gray-900 dark:text-gray-100 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"
-                                placeholder="123 Main St, City, State"
+                                placeholder={t('components.events.EventForm.n123MainStCityState')}
                             />
                         </div>
                     )}
@@ -260,14 +261,14 @@ export default function EventForm({ isOpen, onClose, onSubmit, initialData, grou
                         onClick={onClose}
                         className="px-4 py-2 border border-gray-300 dark:border-surface-600 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-50 dark:hover:bg-surface-800 transition-colors"
                     >
-                        Cancel
+                        {t('components.events.EventForm.cancel')}
                     </button>
                     <button
                         onClick={handleSubmit}
                         disabled={loading}
                         className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors disabled:opacity-50"
                     >
-                        {loading ? 'Saving...' : initialData ? 'Update Event' : 'Create Event'}
+                        {loading ? t('components.events.EventForm.saving') : initialData ? t('components.events.EventForm.updateEvent') : t('components.events.EventForm.createEvent')}
                     </button>
                 </div>
             </div>

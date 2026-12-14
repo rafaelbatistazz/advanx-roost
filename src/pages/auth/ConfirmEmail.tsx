@@ -4,6 +4,7 @@ import { Mail, RefreshCw, LogOut, CheckCircle } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/services/supabase';
 import { APP_CONFIG } from '@/config/app';
+import { t } from '@/i18n';
 
 export default function ConfirmEmail() {
     const { user, isEmailConfirmed, signOut, isLoading } = useAuth();
@@ -40,7 +41,7 @@ export default function ConfirmEmail() {
         } catch (error) {
             console.error('Error resending confirmation email:', error);
             setResendStatus('error');
-            setErrorMessage(error instanceof Error ? error.message : 'Failed to resend email');
+            setErrorMessage(error instanceof Error ? error.message : t('pages.auth.ConfirmEmail.failedResendEmail'));
         }
     };
 
@@ -63,12 +64,12 @@ export default function ConfirmEmail() {
 
                     {/* Title */}
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-white mb-2">
-                        Confirm Your Email
+                        {t('pages.auth.ConfirmEmail.confirmEmail')}
                     </h1>
 
                     {/* Description */}
                     <p className="text-surface-600 dark:text-surface-400 mb-6">
-                        We've sent a confirmation link to:
+                        {t('pages.auth.ConfirmEmail.weVeSentConfirmationLink')}
                     </p>
 
                     {/* Email display */}
@@ -81,12 +82,12 @@ export default function ConfirmEmail() {
                     {/* Instructions */}
                     <div className="text-left bg-surface-50 dark:bg-surface-700/50 rounded-lg p-4 mb-6">
                         <p className="text-sm text-surface-600 dark:text-surface-400 mb-3">
-                            Please check your inbox and:
+                            {t('pages.auth.ConfirmEmail.pleaseCheckInbox')}
                         </p>
                         <ol className="text-sm text-surface-600 dark:text-surface-400 space-y-2 list-decimal list-inside">
-                            <li>Open the email from {APP_CONFIG.name}</li>
-                            <li>Click the confirmation link</li>
-                            <li>Return here and refresh the page</li>
+                            <li>{t('pages.auth.ConfirmEmail.openEmailFrom')} {APP_CONFIG.name}</li>
+                            <li>{t('pages.auth.ConfirmEmail.clickConfirmationLink')}</li>
+                            <li>{t('pages.auth.ConfirmEmail.returnHereRefreshPage')}</li>
                         </ol>
                     </div>
 
@@ -94,13 +95,13 @@ export default function ConfirmEmail() {
                     {resendStatus === 'sent' && (
                         <div className="flex items-center justify-center gap-2 text-green-600 dark:text-green-400 mb-4">
                             <CheckCircle className="w-5 h-5" />
-                            <span className="text-sm">Confirmation email sent!</span>
+                            <span className="text-sm">{t('pages.auth.ConfirmEmail.confirmationEmailSent')}</span>
                         </div>
                     )}
 
                     {resendStatus === 'error' && (
                         <div className="text-red-600 dark:text-red-400 text-sm mb-4">
-                            {errorMessage || 'Failed to resend email. Please try again.'}
+                            {errorMessage || t('pages.auth.ConfirmEmail.failedResendEmailPleaseTry')}
                         </div>
                     )}
 
@@ -114,17 +115,17 @@ export default function ConfirmEmail() {
                             {resendStatus === 'sending' ? (
                                 <>
                                     <RefreshCw className="w-5 h-5 animate-spin" />
-                                    Sending...
+                                    {t('pages.auth.ConfirmEmail.sending')}
                                 </>
                             ) : resendStatus === 'sent' ? (
                                 <>
                                     <CheckCircle className="w-5 h-5" />
-                                    Email Sent
+                                    {t('pages.auth.ConfirmEmail.emailSent')}
                                 </>
                             ) : (
                                 <>
                                     <RefreshCw className="w-5 h-5" />
-                                    Resend Confirmation Email
+                                    {t('pages.auth.ConfirmEmail.resendConfirmationEmail')}
                                 </>
                             )}
                         </button>
@@ -134,7 +135,7 @@ export default function ConfirmEmail() {
                             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-surface-100 hover:bg-surface-200 dark:bg-surface-700 dark:hover:bg-surface-600 text-surface-700 dark:text-surface-300 rounded-lg font-medium transition-colors"
                         >
                             <RefreshCw className="w-5 h-5" />
-                            I've Confirmed - Refresh
+                            {t('pages.auth.ConfirmEmail.iVeConfirmedRefresh')}
                         </button>
 
                         <button
@@ -142,13 +143,13 @@ export default function ConfirmEmail() {
                             className="w-full flex items-center justify-center gap-2 px-4 py-2.5 text-surface-600 dark:text-surface-400 hover:text-surface-900 dark:hover:text-white transition-colors"
                         >
                             <LogOut className="w-5 h-5" />
-                            Sign Out
+                            {t('pages.auth.ConfirmEmail.signOut')}
                         </button>
                     </div>
 
                     {/* Help text */}
                     <p className="text-xs text-surface-500 dark:text-surface-500 mt-6">
-                        Didn't receive the email? Check your spam folder or try resending.
+                        {t('pages.auth.ConfirmEmail.didnTReceiveEmailCheck')}
                     </p>
                 </div>
             </div>

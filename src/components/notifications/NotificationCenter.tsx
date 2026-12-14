@@ -7,6 +7,7 @@ import { supabase } from '../../services/supabase';
 import type { Notification } from '../../types/database';
 import { useAuth } from '../../contexts/AuthContext';
 import NotificationItem from './NotificationItem';
+import { t } from '@/i18n';
 
 interface NotificationCenterProps {
   isOpen: boolean;
@@ -45,7 +46,7 @@ export default function NotificationCenter({ isOpen, onClose, onNavigate, onUnre
       setHasMore(data.length >= NOTIFICATIONS_PER_PAGE);
     } catch (err) {
       console.error('Error loading notifications:', err);
-      setError('Failed to load notifications');
+      setError(t('components.notifications.NotificationCenter.failedLoadNotifications'));
     } finally {
       if (showLoading) {
         setIsLoading(false);
@@ -178,28 +179,28 @@ export default function NotificationCenter({ isOpen, onClose, onNavigate, onUnre
       />
 
       {/* Desktop: Dropdown | Mobile: Slide-in panel from right */}
-      <div role="dialog" aria-label="Notifications" className="
+      <div role="dialog" aria-label={t('components.notifications.NotificationCenter.notifications')} className="
         fixed inset-y-0 right-0 w-full max-w-sm bg-white dark:bg-surface-900 shadow-elevated dark:shadow-elevated-dark border-l border-surface-200 dark:border-surface-700 z-50 flex flex-col animate-slide-in-right
         md:absolute md:inset-y-auto md:right-0 md:top-full md:mt-2 md:w-96 md:max-h-[min(600px,calc(100dvh-6rem))] md:rounded-lg md:border md:animate-none
       ">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-surface-200 dark:border-surface-700">
-          <h3 className="text-lg font-semibold text-surface-900 dark:text-surface-100">Notifications</h3>
+          <h3 className="text-lg font-semibold text-surface-900 dark:text-surface-100">{t('components.notifications.NotificationCenter.notifications')}</h3>
           <div className="flex items-center gap-2">
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
                 disabled={APP_CONFIG.demo.enabled}
-                title={APP_CONFIG.demo.enabled ? 'Read-only demo' : undefined}
+                title={APP_CONFIG.demo.enabled ? t('components.notifications.NotificationCenter.readOnlyDemo') : undefined}
                 className="text-xs text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium flex items-center gap-1"
               >
                 <CheckCheck className="w-4 h-4" />
-                Mark all read
+                {t('components.notifications.NotificationCenter.markAllRead')}
               </button>
             )}
             <button
               onClick={onClose}
-              aria-label="Close notifications"
+              aria-label={t('components.notifications.NotificationCenter.closeNotifications')}
               className="p-1 text-surface-400 dark:text-surface-500 hover:text-surface-600 dark:hover:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
             >
               <X className="w-5 h-5" />
@@ -217,15 +218,15 @@ export default function NotificationCenter({ isOpen, onClose, onNavigate, onUnre
             <div className="flex flex-col items-center justify-center p-8 text-center">
               <p className="text-sm text-error mb-2">{error}</p>
               <button onClick={() => void loadNotifications(true)} className="btn btn-secondary btn-sm">
-                Retry
+                {t('components.notifications.NotificationCenter.retry')}
               </button>
             </div>
           ) : notifications.length === 0 ? (
             <div className="flex flex-col items-center justify-center p-8 text-center">
               <Bell className="w-12 h-12 text-surface-300 dark:text-surface-600 mb-3" />
-              <p className="text-sm text-surface-500 dark:text-surface-400">No notifications yet</p>
+              <p className="text-sm text-surface-500 dark:text-surface-400">{t('components.notifications.NotificationCenter.noNotificationsYet')}</p>
               <p className="text-xs text-surface-400 dark:text-surface-500 mt-1">
-                You'll be notified about comments, reactions, and messages
+                {t('components.notifications.NotificationCenter.llNotifiedAboutCommentsReactions')}
               </p>
             </div>
           ) : (
@@ -244,10 +245,10 @@ export default function NotificationCenter({ isOpen, onClose, onNavigate, onUnre
                   {loadingMore ? (
                     <div className="flex items-center justify-center gap-2 text-surface-500 dark:text-surface-400">
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span className="text-xs">Loading more...</span>
+                      <span className="text-xs">{t('components.notifications.NotificationCenter.loadingMore')}</span>
                     </div>
                   ) : (
-                    <span className="text-xs text-surface-400 dark:text-surface-500">Scroll for more</span>
+                    <span className="text-xs text-surface-400 dark:text-surface-500">{t('components.notifications.NotificationCenter.scrollMore')}</span>
                   )}
                 </div>
               )}

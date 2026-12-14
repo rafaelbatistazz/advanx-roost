@@ -3,6 +3,7 @@ import { GroupHeader, GroupMembers, GroupTabs, GroupAssets, GroupRecordings } fr
 import type { TabValue } from '@/components/groups/GroupTabs';
 import type { GroupWithDetails } from '@/services/group';
 import { PostFeed } from '@/components/feed';
+import { t } from '@/i18n';
 
 interface SidebarGroupLayoutProps {
     group: GroupWithDetails;
@@ -35,11 +36,10 @@ export default function SidebarGroupLayout({
                         <Lock className="w-8 h-8 text-surface-400 dark:text-surface-500" />
                     </div>
                     <h3 className="text-lg font-medium text-surface-900 dark:text-surface-50 mb-2">
-                        This is a private classroom
+                        {t('components.groups.SidebarGroupLayout.privateClassroom')}
                     </h3>
                     <p className="text-surface-500 dark:text-surface-400 max-w-md mx-auto">
-                        You need to be a member to see the content of this classroom.
-                        Request to join or contact the classroom admin.
+                        {t('components.groups.SidebarGroupLayout.needMemberSeeContentClassroom')}
                     </p>
                 </div>
             </div>

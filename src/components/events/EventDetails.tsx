@@ -6,6 +6,7 @@ import type { RSVPStatus } from '../../types/database';
 import RSVPButton from './RSVPButton';
 import AttendeeList from './AttendeeList';
 import { useAuth } from '../../contexts/AuthContext';
+import { t, dateLocale } from '@/i18n';
 
 interface EventDetailsProps {
     event: EventWithDetails;
@@ -45,7 +46,7 @@ export default function EventDetails({
     const isCreator = user?.id === event.created_by;
 
     const handleDelete = async () => {
-        if (!onDelete || !confirm('Are you sure you want to delete this event?')) return;
+        if (!onDelete || !confirm(t('components.events.EventDetails.sureWantDeleteEvent'))) return;
 
         try {
             setDeleting(true);
@@ -81,7 +82,7 @@ export default function EventDetails({
                         )}
                     </div>
                     <button
-                        aria-label="Close event details"
+                        aria-label={t('components.events.EventDetails.closeEventDetails')}
                         onClick={onClose}
                         className="p-2 hover:bg-gray-100 dark:hover:bg-surface-800 rounded-lg transition-colors text-gray-600 dark:text-gray-400"
                     >
@@ -95,12 +96,12 @@ export default function EventDetails({
                     <div>
                         <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400 mb-2">
                             <Calendar size={20} />
-                            <span className="font-semibold">Date & Time</span>
+                            <span className="font-semibold">{t('components.events.EventDetails.dateTime')}</span>
                         </div>
                         <p className="text-gray-900 dark:text-gray-100 ml-7">
-                            {format(startDate, 'EEEE, MMMM d, yyyy')}
+                            {format(startDate, t('formats.fullDate'), { locale: dateLocale() })}
                             <br />
-                            {format(startDate, 'h:mm a')} - {format(endDate, 'h:mm a')}
+                            {format(startDate, 'p', { locale: dateLocale() })} - {format(endDate, 'p', { locale: dateLocale() })}
                         </p>
                     </div>
 
@@ -109,7 +110,7 @@ export default function EventDetails({
                         <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400 mb-2">
                             {event.is_virtual ? <Video size={20} /> : <MapPin size={20} />}
                             <span className="font-semibold">
-                                {event.is_virtual ? 'Virtual Meeting' : 'Location'}
+                                {event.is_virtual ? t('components.events.EventDetails.virtualMeeting') : t('components.events.EventDetails.location')}
                             </span>
                         </div>
                         {event.is_virtual ? (
@@ -120,13 +121,13 @@ export default function EventDetails({
                                     rel="noopener noreferrer"
                                     className="text-purple-600 dark:text-purple-400 hover:text-purple-700 dark:hover:text-purple-300 underline ml-7"
                                 >
-                                    Join Meeting
+                                    {t('components.events.EventDetails.joinMeeting')}
                                 </a>
                             ) : (
-                                <p className="text-gray-500 dark:text-gray-400 ml-7 italic">Meeting link will be shared closer to the event</p>
+                                <p className="text-gray-500 dark:text-gray-400 ml-7 italic">{t('components.events.EventDetails.meetingLinkWillSharedCloser')}</p>
                             )
                         ) : (
-                            <p className="text-gray-900 dark:text-gray-100 ml-7">{event.location || 'TBA'}</p>
+                            <p className="text-gray-900 dark:text-gray-100 ml-7">{event.location || t('components.events.EventDetails.tba')}</p>
                         )}
                     </div>
 
@@ -135,7 +136,7 @@ export default function EventDetails({
                         <div>
                             <div className="flex items-center gap-2 text-gray-600 dark:text-gray-400 mb-2">
                                 <User size={20} />
-                                <span className="font-semibold">Hosted by</span>
+                                <span className="font-semibold">{t('components.events.EventDetails.hosted')}</span>
                             </div>
                             <div className="flex items-center gap-2 ml-7">
                                 {event.creator.avatar_url && (
@@ -156,7 +157,7 @@ export default function EventDetails({
                     {/* Description */}
                     {event.description && (
                         <div>
-                            <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">About</h3>
+                            <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-2">{t('components.events.EventDetails.about')}</h3>
                             <p className="text-gray-700 dark:text-gray-300 whitespace-pre-wrap">{event.description}</p>
                         </div>
                     )}
@@ -164,7 +165,7 @@ export default function EventDetails({
                     {/* RSVP Section */}
                     {onRSVP && !isPast && (
                         <div>
-                            <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-3">Your Response</h3>
+                            <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-3">{t('components.events.EventDetails.response')}</h3>
                             <RSVPButton
                                 eventId={event.id}
                                 currentStatus={event.userRSVP || null}
@@ -180,7 +181,7 @@ export default function EventDetails({
                             onClick={() => setShowAttendees(!showAttendees)}
                             className="font-semibold text-gray-900 dark:text-gray-100 mb-3 hover:text-purple-600 dark:hover:text-purple-400 transition-colors"
                         >
-                            {showAttendees ? '▼' : '▶'} Attendees
+                            {showAttendees ? '▼' : '▶'} {t('components.events.EventDetails.attendees')}
                             {event.attendeeCount && ` (${event.attendeeCount.going + event.attendeeCount.maybe})`}
                         </button>
                         {showAttendees && <AttendeeList eventId={event.id} />}
@@ -196,7 +197,7 @@ export default function EventDetails({
                                 className="flex items-center gap-2 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
                             >
                                 <Edit size={18} />
-                                Edit Event
+                                {t('components.events.EventDetails.editEvent')}
                             </button>
                         )}
                         {onDelete && (
@@ -206,7 +207,7 @@ export default function EventDetails({
                                 className="flex items-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50"
                             >
                                 <Trash2 size={18} />
-                                {deleting ? 'Deleting...' : 'Delete Event'}
+                                {deleting ? t('components.events.EventDetails.deleting') : t('components.events.EventDetails.deleteEvent')}
                             </button>
                         )}
                     </div>

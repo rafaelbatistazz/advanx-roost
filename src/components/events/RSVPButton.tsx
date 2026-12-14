@@ -2,6 +2,7 @@ import { APP_CONFIG } from '@/config/app';
 import { useState } from 'react';
 import { Check, X, HelpCircle } from 'lucide-react';
 import type { RSVPStatus } from '../../types/database';
+import { t } from '@/i18n';
 
 interface RSVPButtonProps {
     eventId: string;
@@ -41,21 +42,21 @@ export default function RSVPButton({
         {
             status: 'going' as RSVPStatus,
             icon: Check,
-            label: 'Going',
+            label: t('components.events.RSVPButton.going'),
             color: 'green',
             count: attendeeCounts?.going || 0,
         },
         {
             status: 'maybe' as RSVPStatus,
             icon: HelpCircle,
-            label: 'Maybe',
+            label: t('components.events.RSVPButton.maybe'),
             color: 'yellow',
             count: attendeeCounts?.maybe || 0,
         },
         {
             status: 'not_going' as RSVPStatus,
             icon: X,
-            label: 'Can\'t Go',
+            label: t('components.events.RSVPButton.canTGo'),
             color: 'red',
             count: attendeeCounts?.not_going || 0,
         },

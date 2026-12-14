@@ -8,6 +8,7 @@ import {
   deleteMessage,
   type LiveChatMessage,
 } from '@/services/live-chat';
+import { t, locale } from '@/i18n';
 
 interface LiveRoomChatProps {
   sessionId: string;
@@ -125,7 +126,7 @@ export default function LiveRoomChat({ sessionId }: LiveRoomChatProps) {
       content,
       created_at: new Date().toISOString(),
       profiles: {
-        display_name: profile?.display_name || 'You',
+        display_name: profile?.display_name || t('components.live_room.LiveRoomChat.you'),
         avatar_url: profile?.avatar_url || null,
       },
     };
@@ -166,7 +167,7 @@ export default function LiveRoomChat({ sessionId }: LiveRoomChatProps) {
   };
 
   const formatTime = (dateStr: string) => {
-    return new Date(dateStr).toLocaleTimeString('en-US', {
+    return new Date(dateStr).toLocaleTimeString(locale(), {
       hour: 'numeric',
       minute: '2-digit',
     });
@@ -186,7 +187,7 @@ export default function LiveRoomChat({ sessionId }: LiveRoomChatProps) {
           </div>
         ) : messages.length === 0 ? (
           <div className="flex items-center justify-center h-full text-surface-400 dark:text-surface-500 text-sm">
-            No messages yet. Say hello!
+            {t('components.live_room.LiveRoomChat.noMessagesYetSayHello')}
           </div>
         ) : (
           messages.map((msg) => {
@@ -215,7 +216,7 @@ export default function LiveRoomChat({ sessionId }: LiveRoomChatProps) {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline gap-2">
                     <span className={`text-xs font-semibold truncate ${isOwn ? 'text-primary-600 dark:text-primary-400' : 'text-surface-900 dark:text-surface-100'}`}>
-                      {msg.profiles?.display_name || 'Unknown'}
+                      {msg.profiles?.display_name || t('components.live_room.LiveRoomChat.unknown')}
                     </span>
                     <span className="text-[10px] text-surface-400 dark:text-surface-500 flex-shrink-0">
                       {formatTime(msg.created_at)}
@@ -231,7 +232,7 @@ export default function LiveRoomChat({ sessionId }: LiveRoomChatProps) {
                   <button
                     onClick={() => handleDelete(msg.id)}
                     className="opacity-0 group-hover:opacity-100 p-1 text-surface-400 hover:text-red-500 transition-all flex-shrink-0"
-                    title="Delete message"
+                    title={t('components.live_room.LiveRoomChat.deleteMessage')}
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>
@@ -251,7 +252,7 @@ export default function LiveRoomChat({ sessionId }: LiveRoomChatProps) {
             value={input}
             onChange={(e) => setInput(e.target.value.slice(0, 500))}
             onKeyDown={handleKeyDown}
-            placeholder="Send a message..."
+            placeholder={t('components.live_room.LiveRoomChat.sendMessage')}
             maxLength={500}
             className="flex-1 px-3 py-2 text-sm rounded-lg border border-surface-200 dark:border-surface-700 bg-surface-50 dark:bg-surface-800 text-surface-900 dark:text-surface-100 placeholder-surface-400 dark:placeholder-surface-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
           />

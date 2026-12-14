@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/services/supabase';
 import { Mail, Loader2, Eye, EyeOff, Shield, CheckCircle, RefreshCw } from 'lucide-react';
 import { APP_CONFIG } from '@/config/app';
+import { t } from '@/i18n';
 
 type LoginStep = 'credentials' | '2fa' | 'email-not-confirmed';
 
@@ -48,14 +49,14 @@ export default function Login() {
 
             if (assurance.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
                 const verifiedFactor = factors.totp.find((factor) => factor.status === 'verified');
-                if (!verifiedFactor) throw new Error('Your two-factor configuration is incomplete. Contact support.');
+                if (!verifiedFactor) throw new Error(t('pages.auth.Login.twoFactorConfigurationIncompleteContact'));
                 setMfaFactorId(verifiedFactor.id);
                 setStep('2fa');
             } else {
                 navigate('/');
             }
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to sign in');
+            setError(err instanceof Error ? err.message : t('pages.auth.Login.failedSign'));
         } finally {
             setIsLoading(false);
         }
@@ -67,7 +68,7 @@ export default function Login() {
         setIsLoading(true);
 
         try {
-            if (!mfaFactorId) throw new Error('No verified authenticator was found. Sign in again.');
+            if (!mfaFactorId) throw new Error(t('pages.auth.Login.noVerifiedAuthenticatorWasFound'));
             const { error: verifyError } = await supabase.auth.mfa.challengeAndVerify({
                 factorId: mfaFactorId,
                 code: twoFactorCode,
@@ -75,7 +76,7 @@ export default function Login() {
             if (verifyError) throw verifyError;
             navigate('/');
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to verify code');
+            setError(err instanceof Error ? err.message : t('pages.auth.Login.failedVerifyCode'));
         } finally {
             setIsLoading(false);
         }
@@ -109,7 +110,7 @@ export default function Login() {
         } catch (err) {
             console.error('Error resending confirmation email:', err);
             setResendStatus('error');
-            setError(err instanceof Error ? err.message : 'Failed to resend confirmation email');
+            setError(err instanceof Error ? err.message : t('pages.auth.Login.failedResendConfirmationEmail'));
         }
     };
 
@@ -124,7 +125,7 @@ export default function Login() {
                         : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                 }`}
             >
-                Login
+                {t('pages.auth.Login.login')}
             </Link>
             {APP_CONFIG.features.signup && (
                 <Link
@@ -135,7 +136,7 @@ export default function Login() {
                             : 'text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-300'
                     }`}
                 >
-                    Sign Up
+                    {t('pages.auth.Login.signUp')}
                 </Link>
             )}
         </div>
@@ -151,10 +152,10 @@ export default function Login() {
                         <Mail className="w-8 h-8 text-amber-600 dark:text-amber-400" />
                     </div>
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">
-                        Email Not Confirmed
+                        {t('pages.auth.Login.emailNotConfirmed')}
                     </h1>
                     <p className="text-surface-500 dark:text-surface-400 mt-2 text-sm">
-                        Please confirm your email address to continue
+                        {t('pages.auth.Login.pleaseConfirmEmailAddressContinue')}
                     </p>
                 </div>
 
@@ -168,12 +169,12 @@ export default function Login() {
                 {/* Instructions */}
                 <div className="bg-surface-50 dark:bg-surface-800/50 rounded-lg p-4 mb-6">
                     <p className="text-sm text-surface-600 dark:text-surface-400 mb-3">
-                        We've sent a confirmation link to your email. Please:
+                        {t('pages.auth.Login.weVeSentConfirmationLink')}
                     </p>
                     <ol className="text-sm text-surface-600 dark:text-surface-400 space-y-2 list-decimal list-inside">
-                        <li>Check your inbox (and spam folder)</li>
-                        <li>Click the confirmation link</li>
-                        <li>Return here and try logging in again</li>
+                        <li>{t('pages.auth.Login.checkInboxSpamFolder')}</li>
+                        <li>{t('pages.auth.Login.clickConfirmationLink')}</li>
+                        <li>{t('pages.auth.Login.returnHereTryLoggingAgain')}</li>
                     </ol>
                 </div>
 
@@ -181,7 +182,7 @@ export default function Login() {
                 {resendStatus === 'sent' && (
                     <div className="flex items-center justify-center gap-2 text-green-600 dark:text-green-400 mb-4">
                         <CheckCircle className="w-5 h-5" />
-                        <span className="text-sm">Confirmation email sent!</span>
+                        <span className="text-sm">{t('pages.auth.Login.confirmationEmailSent')}</span>
                     </div>
                 )}
 
@@ -201,17 +202,17 @@ export default function Login() {
                         {resendStatus === 'sending' ? (
                             <>
                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                Sending...
+                                {t('pages.auth.Login.sending')}
                             </>
                         ) : resendStatus === 'sent' ? (
                             <>
                                 <CheckCircle className="w-4 h-4" />
-                                Email Sent
+                                {t('pages.auth.Login.emailSent')}
                             </>
                         ) : (
                             <>
                                 <RefreshCw className="w-4 h-4" />
-                                Resend Confirmation Email
+                                {t('pages.auth.Login.resendConfirmationEmail')}
                             </>
                         )}
                     </button>
@@ -220,13 +221,13 @@ export default function Login() {
                         onClick={handleBackToCredentials}
                         className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-surface-100 hover:bg-surface-200 dark:bg-surface-800 dark:hover:bg-surface-700 text-surface-700 dark:text-surface-300 rounded-lg font-medium transition-colors text-sm"
                     >
-                        Back to Login
+                        {t('pages.auth.Login.backLogin')}
                     </button>
                 </div>
 
                 {/* Help text */}
                 <p className="text-xs text-surface-500 mt-6 text-center">
-                    Didn't receive the email? Check your spam folder or try resending.
+                    {t('pages.auth.Login.didnTReceiveEmailCheck')}
                 </p>
             </div>
         );
@@ -241,11 +242,11 @@ export default function Login() {
 
                 {/* Header */}
                 <div className="text-center mb-8">
-                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{APP_CONFIG.demo.enabled ? 'Explore Roost' : 'Welcome back'}</h1>
-                    <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">{APP_CONFIG.demo.enabled ? 'A sample community, ready for you to explore.' : 'Sign in to your account to continue'}</p>
+                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{APP_CONFIG.demo.enabled ? t('pages.auth.Login.exploreRoost') : t('pages.auth.Login.welcomeBack')}</h1>
+                    <p className="text-surface-500 dark:text-surface-400 mt-1 text-sm">{APP_CONFIG.demo.enabled ? t('pages.auth.Login.sampleCommunityReadyExplore') : t('pages.auth.Login.signAccountContinue')}</p>
                 </div>
 
-                {APP_CONFIG.demo.enabled && <p className="mb-6 rounded-xl bg-primary-50 p-4 text-sm text-primary-800 dark:bg-primary-900/30 dark:text-primary-200">Use the prefilled shared login below. This demo is read-only: accounts, content, and files cannot be changed. All people and community content are examples.</p>}
+                {APP_CONFIG.demo.enabled && <p className="mb-6 rounded-xl bg-primary-50 p-4 text-sm text-primary-800 dark:bg-primary-900/30 dark:text-primary-200">{t('pages.auth.Login.usePrefilledSharedLoginBelow')}</p>}
 
                 {/* Error message */}
                 {error && (
@@ -259,7 +260,7 @@ export default function Login() {
                     {/* Email field */}
                     <div>
                         <label htmlFor="email" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                            Email
+                            {t('pages.auth.Login.email')}
                         </label>
                         <input
                             id="email"
@@ -276,7 +277,7 @@ export default function Login() {
                     {/* Password field */}
                     <div>
                         <label htmlFor="password" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                            Password
+                            {t('pages.auth.Login.password')}
                         </label>
                         <div className="relative">
                             <input
@@ -284,7 +285,7 @@ export default function Login() {
                                 type={showPassword ? 'text' : 'password'}
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
-                                placeholder="Enter your password"
+                                placeholder={t('pages.auth.Login.enterPassword')}
                                 required
                                 className="input w-full pr-10"
                                 disabled={isLoading}
@@ -309,7 +310,7 @@ export default function Login() {
                             to="/forgot-password"
                             className="text-sm text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 font-medium"
                         >
-                            Forgot password?
+                            {t('pages.auth.Login.forgotPassword')}
                         </Link>
                     </div>}
 
@@ -322,10 +323,10 @@ export default function Login() {
                         {isLoading ? (
                             <>
                                 <Loader2 className="w-4 h-4 animate-spin" />
-                                <span>Signing in...</span>
+                                <span>{t('pages.auth.Login.signing')}</span>
                             </>
                         ) : (
-                            <span>{APP_CONFIG.demo.enabled ? 'Explore the demo' : 'Sign In'}</span>
+                            <span>{APP_CONFIG.demo.enabled ? t('pages.auth.Login.exploreDemo') : t('pages.auth.Login.sign')}</span>
                         )}
                     </button>
                 </form>
@@ -342,10 +343,10 @@ export default function Login() {
                     <Shield className="w-8 h-8 text-primary-600 dark:text-primary-400" />
                 </div>
                 <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">
-                    Two-Factor Authentication
+                    {t('pages.auth.Login.twoFactorAuthentication')}
                 </h1>
                 <p className="text-surface-500 dark:text-surface-400 mt-2 text-sm">
-                    Enter the 6-digit code from your authenticator app
+                    {t('pages.auth.Login.enter6DigitCodeFrom')}
                 </p>
             </div>
 
@@ -360,7 +361,7 @@ export default function Login() {
             <form onSubmit={handle2FASubmit} className="space-y-5">
                 <div>
                         <label htmlFor="twoFactorCode" className="block text-sm font-medium text-surface-900 dark:text-surface-200 mb-1.5">
-                            Verification Code
+                            {t('pages.auth.Login.verificationCode')}
                         </label>
                         <input
                             id="twoFactorCode"
@@ -388,10 +389,10 @@ export default function Login() {
                     {isLoading ? (
                         <>
                             <Loader2 className="w-4 h-4 animate-spin" />
-                            <span>Verifying...</span>
+                            <span>{t('pages.auth.Login.verifying')}</span>
                         </>
                     ) : (
-                        <span>Verify & Sign in</span>
+                        <span>{t('pages.auth.Login.verifySign')}</span>
                     )}
                 </button>
             </form>
@@ -403,7 +404,7 @@ export default function Login() {
                     onClick={handleBackToCredentials}
                     className="text-sm text-surface-500 hover:text-surface-700 dark:text-surface-400 dark:hover:text-surface-200"
                 >
-                    &larr; Back to login
+                    {t('pages.auth.Login.backLogin2')}
                 </button>
             </div>
         </div>

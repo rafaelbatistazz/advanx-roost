@@ -11,6 +11,7 @@ import type {
     ActivationRequestStatus,
     Profile,
 } from '../types/database';
+import { t } from '@/i18n';
 
 // =============================================================================
 // TYPES
@@ -53,7 +54,7 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 async function adminProductRequest<T>(path = '', init?: RequestInit): Promise<T> {
     const { data: { session } } = await supabase.auth.getSession();
-    if (!session) throw new Error('Authentication required');
+    if (!session) throw new Error(t('services.activation.authenticationRequired'));
     const response = await fetch(`${API_URL}/api/activations/products${path}`, {
         ...init,
         headers: {
@@ -64,7 +65,7 @@ async function adminProductRequest<T>(path = '', init?: RequestInit): Promise<T>
     });
     if (!response.ok) {
         const body = await response.json().catch(() => ({}));
-        throw new Error(body.error || 'Activation product request failed');
+        throw new Error(body.error || t('services.activation.activationProductRequestFailed'));
     }
     if (response.status === 204) return undefined as T;
     return response.json() as Promise<T>;

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { X, AlertTriangle } from 'lucide-react';
 import { BAN_DURATIONS, banUser } from '../../services';
 import type { Profile } from '../../types/database';
+import { t } from '@/i18n';
 
 interface BanUserModalProps {
     user: Profile;
@@ -31,7 +32,7 @@ export default function BanUserModal({
             onBanned();
             onClose();
         } catch (err) {
-            setError(err instanceof Error ? err.message : 'Failed to ban user');
+            setError(err instanceof Error ? err.message : t('components.admin.BanUserModal.failedBanUser'));
         } finally {
             setLoading(false);
         }
@@ -46,18 +47,18 @@ export default function BanUserModal({
             />
 
             {/* Modal */}
-            <div role="dialog" aria-modal="true" aria-label="Ban User" className="relative bg-white dark:bg-surface-900 rounded-xl shadow-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6">
+            <div role="dialog" aria-modal="true" aria-label={t('components.admin.BanUserModal.banUser')} className="relative bg-white dark:bg-surface-900 rounded-xl shadow-xl max-w-md w-full max-h-[90dvh] overflow-y-auto p-6">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-3">
                         <div className="p-2 bg-red-100 dark:bg-red-900/30 rounded-lg">
                             <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
                         </div>
-                        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">Ban User</h2>
+                        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100">{t('components.admin.BanUserModal.banUser')}</h2>
                     </div>
                     <button
                         onClick={onClose}
-                        aria-label="Close ban user dialog"
+                        aria-label={t('components.admin.BanUserModal.closeBanUserDialog')}
                         className="p-2 hover:bg-gray-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
                     >
                         <X className="w-5 h-5 text-gray-500 dark:text-gray-400" />
@@ -78,7 +79,7 @@ export default function BanUserModal({
                     {/* Duration */}
                     <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Ban Duration
+                            {t('components.admin.BanUserModal.banDuration')}
                         </label>
                         <div className="grid grid-cols-2 gap-2">
                             {BAN_DURATIONS.map(({ label, value }) => (
@@ -100,12 +101,12 @@ export default function BanUserModal({
                     {/* Reason */}
                     <div>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                            Reason (optional)
+                            {t('components.admin.BanUserModal.reasonOptional')}
                         </label>
                         <textarea
                             value={reason}
                             onChange={(e) => setReason(e.target.value)}
-                            placeholder="Provide a reason for the ban..."
+                            placeholder={t('components.admin.BanUserModal.provideReasonBan')}
                             rows={3}
                             className="w-full px-4 py-2 border border-gray-200 dark:border-surface-700 rounded-lg bg-white dark:bg-surface-800 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 dark:placeholder:text-gray-500 focus:ring-2 focus:ring-red-500 focus:border-transparent resize-none"
                         />
@@ -120,7 +121,7 @@ export default function BanUserModal({
 
                     {/* Warning */}
                     <div className="p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-800 dark:text-yellow-400 text-sm rounded-lg">
-                        <strong>Warning:</strong> This will prevent the user from accessing the platform
+                        <strong>{t('components.admin.BanUserModal.warning')}</strong> {t('components.admin.BanUserModal.willPreventUserFromAccessing')}
                         {duration ? ` for ${BAN_DURATIONS.find(d => d.value === duration)?.label.toLowerCase()}` : ' permanently'}.
                     </div>
                 </div>
@@ -132,7 +133,7 @@ export default function BanUserModal({
                         onClick={onClose}
                         className="flex-1 px-4 py-2.5 text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-surface-800 rounded-lg font-medium hover:bg-gray-200 dark:hover:bg-surface-700 transition-colors"
                     >
-                        Cancel
+                        {t('components.admin.BanUserModal.cancel')}
                     </button>
                     <button
                         type="button"
@@ -140,7 +141,7 @@ export default function BanUserModal({
                         disabled={loading}
                         className="flex-1 px-4 py-2.5 text-white bg-red-600 rounded-lg font-medium hover:bg-red-700 transition-colors disabled:opacity-50"
                     >
-                        {loading ? 'Banning...' : 'Ban User'}
+                        {loading ? t('components.admin.BanUserModal.banning') : t('components.admin.BanUserModal.banUser')}
                     </button>
                 </div>
             </div>

@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { t } from '@/i18n';
 
 const API_URL = import.meta.env.VITE_API_URL || '';
 
@@ -26,7 +27,7 @@ export interface BackupListResponse {
 async function getAuthHeaders(): Promise<Record<string, string>> {
     const { data: { session } } = await supabase.auth.getSession();
     if (!session?.access_token) {
-        throw new Error('Not authenticated');
+        throw new Error(t('services.backup.notAuthenticated'));
     }
     return {
         'Content-Type': 'application/json',
@@ -48,7 +49,7 @@ export const backupService = {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.message || 'Failed to trigger backup');
+            throw new Error(data.error || data.message || t('services.backup.failedTriggerBackup'));
         }
 
         return data;
@@ -67,7 +68,7 @@ export const backupService = {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.message || 'Failed to list backups');
+            throw new Error(data.error || data.message || t('services.backup.failedListBackups'));
         }
 
         return data;
@@ -86,7 +87,7 @@ export const backupService = {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || data.message || 'Failed to get download URL');
+            throw new Error(data.error || data.message || t('services.backup.failedGetDownloadUrl'));
         }
 
         return data.downloadUrl;
@@ -99,7 +100,7 @@ export const backupService = {
         const response = await fetch(`${API_URL}/api/backup/file/${encodeURIComponent(filename)}`, {
             headers: await getAuthHeaders(),
         });
-        if (!response.ok) throw new Error('Failed to download backup');
+        if (!response.ok) throw new Error(t('services.backup.failedDownloadBackup'));
         const url = URL.createObjectURL(await response.blob());
         const link = document.createElement('a');
         link.href = url;

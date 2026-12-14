@@ -1,4 +1,5 @@
 import { Trophy } from 'lucide-react';
+import { t } from '@/i18n';
 
 interface UserRankBadgeProps {
     rank: number;
@@ -39,7 +40,7 @@ export default function UserRankBadge({ rank, size = 'md' }: UserRankBadgeProps)
                 shadow-md
                 relative
             `}
-            title={`Rank #${rank}`}
+            title={t('components.leaderboard.UserRankBadge.rankRank', { rank })}
         >
             {rank === 1 && (
                 <Trophy

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { Theme, type EmojiClickData } from 'emoji-picker-react';
 import { useTheme } from '@/contexts/ThemeContext';
+import { t } from '@/i18n';
 
 const EmojiPicker = lazy(() => import('emoji-picker-react'));
 
@@ -51,11 +52,11 @@ export default function EmojiPopover({ anchorRef, onClose, onEmojiClick }: Props
 
     if (!position) return null;
     return createPortal(<>
-        <button type="button" aria-label="Dismiss emoji picker" className="fixed inset-0 z-[100] cursor-default" onClick={onClose} />
-        <div role="dialog" aria-label="Emoji picker" style={position} className="fixed z-[101] overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 shadow-elevated">
+        <button type="button" aria-label={t('components.common.EmojiPopover.dismissEmojiPicker')} className="fixed inset-0 z-[100] cursor-default" onClick={onClose} />
+        <div role="dialog" aria-label={t('components.common.EmojiPopover.emojiPicker')} style={position} className="fixed z-[101] overflow-hidden rounded-lg border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-900 shadow-elevated">
             <div className="h-10 px-3 flex items-center justify-between text-sm font-medium text-surface-700 dark:text-surface-300">
-                <span>Choose an emoji</span>
-                <button type="button" aria-label="Close emoji picker" onClick={onClose} className="p-1 rounded hover:bg-surface-100 dark:hover:bg-surface-800"><X className="w-4 h-4" /></button>
+                <span>{t('components.common.EmojiPopover.chooseEmoji')}</span>
+                <button type="button" aria-label={t('components.common.EmojiPopover.closeEmojiPicker')} onClick={onClose} className="p-1 rounded hover:bg-surface-100 dark:hover:bg-surface-800"><X className="w-4 h-4" /></button>
             </div>
             <Suspense fallback={<div className="h-full animate-pulse bg-surface-100 dark:bg-surface-800" />}>
                 <EmojiPicker onEmojiClick={onEmojiClick} width="100%" height={position.height - 40} autoFocusSearch={false} theme={resolvedTheme === 'dark' ? Theme.DARK : Theme.LIGHT} />

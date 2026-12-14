@@ -1,3 +1,4 @@
+import { dateLocale } from '@/i18n';
 import { APP_CONFIG } from '@/config/app';
 import { ChevronUp, MessageSquare, Star } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
@@ -104,7 +105,7 @@ export default function FeatureRequestRow({
 
                     {/* Date */}
                     <span className="text-[11px] text-surface-500 dark:text-surface-400">
-                        {formatDistanceToNow(new Date(request.created_at), { addSuffix: true })}
+                        {formatDistanceToNow(new Date(request.created_at), { addSuffix: true, locale: dateLocale() })}
                     </span>
                 </div>
             </div>

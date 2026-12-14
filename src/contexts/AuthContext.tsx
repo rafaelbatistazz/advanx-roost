@@ -3,6 +3,7 @@ import type { User, Session } from '@supabase/supabase-js';
 import { supabase, auth } from '@/services/supabase';
 import type { Profile, MembershipType } from '@/types/database';
 import { cacheClear } from '@/lib/cache';
+import { t } from '@/i18n';
 
 // Ban info type
 interface BanInfo {
@@ -250,7 +251,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
     // Update profile
     const updateProfile = useCallback(async (updates: Partial<Profile>) => {
-        if (!user) throw new Error('No user logged in');
+        if (!user) throw new Error(t('contexts.AuthContext.noUserLogged'));
 
         const { error } = await supabase
             .from('profiles')

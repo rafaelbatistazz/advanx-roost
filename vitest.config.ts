@@ -6,6 +6,9 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Upstream tests assert English UI text; the app default is pt-BR.
+process.env.VITE_DEFAULT_LOCALE = 'en';
+
 export default defineConfig({
   plugins: [react()],
   test: {

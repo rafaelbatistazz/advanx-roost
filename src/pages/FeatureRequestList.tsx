@@ -19,30 +19,31 @@ import FeatureRequestRow from '@/components/feature-requests/FeatureRequestRow';
 import SubmitRequestModal from '@/components/feature-requests/SubmitRequestModal';
 import type { FeatureRequestCardData, FeatureRequestFilters } from '@/types/feature-request';
 import type { FeatureRequestStatus, FeatureRequestType } from '@/types/database';
+import { t } from '@/i18n';
 
 const PAGE_SIZE = 20;
 
 const STATUS_TABS: { value: FeatureRequestStatus | ''; label: string }[] = [
-    { value: '', label: 'All' },
-    { value: 'under_review', label: 'Under Review' },
-    { value: 'planned', label: 'Planned' },
-    { value: 'in_progress', label: 'In Progress' },
-    { value: 'released', label: 'Released' },
-    { value: 'declined', label: 'Declined' },
+    { value: '', label: t('pages.FeatureRequestList.all') },
+    { value: 'under_review', label: t('pages.FeatureRequestList.underReview') },
+    { value: 'planned', label: t('pages.FeatureRequestList.planned') },
+    { value: 'in_progress', label: t('pages.FeatureRequestList.progress') },
+    { value: 'released', label: t('pages.FeatureRequestList.released') },
+    { value: 'declined', label: t('pages.FeatureRequestList.declined') },
 ];
 
 const SORT_OPTIONS = [
-    { value: 'most_votes', label: 'Most Voted' },
-    { value: 'newest', label: 'Latest' },
-    { value: 'oldest', label: 'Oldest' },
-    { value: 'most_comments', label: 'Most Discussed' },
+    { value: 'most_votes', label: t('pages.FeatureRequestList.mostVoted') },
+    { value: 'newest', label: t('pages.FeatureRequestList.latest') },
+    { value: 'oldest', label: t('pages.FeatureRequestList.oldest') },
+    { value: 'most_comments', label: t('pages.FeatureRequestList.mostDiscussed') },
 ] as const;
 
 const TYPE_FILTER_OPTIONS: { value: string; label: string }[] = [
-    { value: '', label: 'All Types' },
-    { value: 'feature_request', label: 'Feature Request' },
-    { value: 'bug_report', label: 'Bug Report' },
-    { value: 'improvement', label: 'Improvement' },
+    { value: '', label: t('pages.FeatureRequestList.allTypes') },
+    { value: 'feature_request', label: t('pages.FeatureRequestList.featureRequest') },
+    { value: 'bug_report', label: t('pages.FeatureRequestList.bugReport') },
+    { value: 'improvement', label: t('pages.FeatureRequestList.improvement') },
 ];
 
 export default function FeatureRequestList() {
@@ -244,13 +245,13 @@ export default function FeatureRequestList() {
                     className="inline-flex items-center gap-1.5 text-sm text-surface-500 dark:text-surface-400 hover:text-surface-700 dark:hover:text-surface-200 transition-colors mb-3"
                 >
                     <ArrowLeft className="w-4 h-4" />
-                    Back to Roadmap
+                    {t('pages.FeatureRequestList.backRoadmap')}
                 </Link>
                 <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-50">
-                    All Feature Requests
+                    {t('pages.FeatureRequestList.allFeatureRequests')}
                 </h1>
                 <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                    Browse, filter, and vote on all feature requests, bug reports, and improvements.
+                    {t('pages.FeatureRequestList.browseFilterVoteAllFeature')}
                 </p>
             </div>
 
@@ -295,7 +296,7 @@ export default function FeatureRequestList() {
                         type="text"
                         value={searchInput}
                         onChange={(e) => setSearchInput(e.target.value)}
-                        placeholder="Search requests..."
+                        placeholder={t('pages.FeatureRequestList.searchRequests')}
                         className="w-full pl-9 pr-3 py-2 rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 placeholder-surface-400 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
                     />
                 </div>
@@ -347,13 +348,13 @@ export default function FeatureRequestList() {
                 {/* Submit button */}
                 <button
                     disabled={APP_CONFIG.demo.enabled}
-                    title={APP_CONFIG.demo.enabled ? 'Read-only demo' : undefined}
+                    title={APP_CONFIG.demo.enabled ? t('pages.FeatureRequestList.readOnlyDemo') : undefined}
                     onClick={() => setShowSubmitModal(true)}
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     <Plus className="w-4 h-4" />
-                    <span className="hidden sm:inline">Submit Request</span>
-                    <span className="sm:hidden">Submit</span>
+                    <span className="hidden sm:inline">{t('pages.FeatureRequestList.submitRequest')}</span>
+                    <span className="sm:hidden">{t('pages.FeatureRequestList.submit')}</span>
                 </button>
             </div>
 
@@ -366,22 +367,22 @@ export default function FeatureRequestList() {
                 <div className="text-center py-20">
                     <Lightbulb className="w-16 h-16 mx-auto text-surface-300 dark:text-surface-600 mb-4" />
                     <h3 className="text-lg font-medium text-surface-900 dark:text-surface-100 mb-2">
-                        No requests found
+                        {t('pages.FeatureRequestList.noRequestsFound')}
                     </h3>
                     <p className="text-surface-500 dark:text-surface-400 mb-6">
                         {filters.search || filters.type || filters.status
-                            ? 'Try adjusting your filters or search term.'
-                            : 'Be the first to submit a feature request or bug report!'}
+                            ? t('pages.FeatureRequestList.tryAdjustingFiltersSearchTerm')
+                            : t('pages.FeatureRequestList.firstSubmitFeatureRequestBug')}
                     </p>
                     {!filters.search && !filters.type && !filters.status && (
                         <button
                             disabled={APP_CONFIG.demo.enabled}
-                            title={APP_CONFIG.demo.enabled ? 'Read-only demo' : undefined}
+                            title={APP_CONFIG.demo.enabled ? t('pages.FeatureRequestList.readOnlyDemo') : undefined}
                             onClick={() => setShowSubmitModal(true)}
                             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                             <Plus className="w-4 h-4" />
-                            Submit Request
+                            {t('pages.FeatureRequestList.submitRequest')}
                         </button>
                     )}
                 </div>
@@ -405,11 +406,11 @@ export default function FeatureRequestList() {
                     {isLoadingMore ? (
                         <div className="flex items-center justify-center gap-2 text-surface-500 dark:text-surface-400">
                             <Loader2 className="w-5 h-5 animate-spin" />
-                            <span className="text-sm">Loading more...</span>
+                            <span className="text-sm">{t('pages.FeatureRequestList.loadingMore')}</span>
                         </div>
                     ) : (
                         <span className="text-sm text-surface-400 dark:text-surface-500">
-                            Scroll for more
+                            {t('pages.FeatureRequestList.scrollMore')}
                         </span>
                     )}
                 </div>

@@ -11,6 +11,7 @@ import {
     type SearchResultPost,
     type SearchResultGroup,
 } from '@/services/search';
+import { t } from '@/i18n';
 
 interface GlobalSearchProps {
     className?: string;
@@ -21,7 +22,7 @@ interface GlobalSearchProps {
 
 export default function GlobalSearch({
     className = '',
-    placeholder = 'Search...',
+    placeholder = t('components.search.GlobalSearch.search3'),
     onClose,
     autoFocus = false,
 }: GlobalSearchProps) {
@@ -185,11 +186,11 @@ export default function GlobalSearch({
                 />
                 {/* Loading indicator or clear button */}
                 {isSearching && (
-                    <Loader2 aria-label="Searching" className="absolute right-9 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-500 dark:text-surface-400 animate-spin" />
+                    <Loader2 aria-label={t('components.search.GlobalSearch.searching')} className="absolute right-9 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-500 dark:text-surface-400 animate-spin" />
                 )}
                 {query.length > 0 && (
                     <button
-                        aria-label="Clear search"
+                        aria-label={t('components.search.GlobalSearch.clearSearch')}
                         onClick={handleClear}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-surface-400 hover:text-surface-600 dark:hover:text-surface-300"
                     >
@@ -207,11 +208,11 @@ export default function GlobalSearch({
                     {isSearching && !hasResults ? (
                         <div className="p-4 text-center text-surface-500 dark:text-surface-400">
                             <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2" />
-                            <span className="text-sm">Searching...</span>
+                            <span className="text-sm">{t('components.search.GlobalSearch.searching2')}</span>
                         </div>
                     ) : !hasResults ? (
                         <div className="p-4 text-center text-surface-500 dark:text-surface-400 text-sm">
-                            No results found for "{query}"
+                            {t('components.search.GlobalSearch.noResultsFound')}{query}"
                         </div>
                     ) : (
                         <div className="py-2">
@@ -219,7 +220,7 @@ export default function GlobalSearch({
                             {results.users.length > 0 && (
                                 <div>
                                     <div className="px-3 py-1.5 text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wide">
-                                        Members
+                                        {t('components.search.GlobalSearch.members')}
                                     </div>
                                     {results.users.map((user) => (
                                         <UserResult
@@ -238,7 +239,7 @@ export default function GlobalSearch({
                                         <div className="border-t border-surface-100 dark:border-surface-700 my-1" />
                                     )}
                                     <div className="px-3 py-1.5 text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wide">
-                                        Posts
+                                        {t('components.search.GlobalSearch.posts')}
                                     </div>
                                     {results.posts.map((post) => (
                                         <PostResult
@@ -257,7 +258,7 @@ export default function GlobalSearch({
                                         <div className="border-t border-surface-100 dark:border-surface-700 my-1" />
                                     )}
                                     <div className="px-3 py-1.5 text-xs font-semibold text-surface-500 dark:text-surface-400 uppercase tracking-wide">
-                                        Classrooms
+                                        {t('components.search.GlobalSearch.classrooms')}
                                     </div>
                                     {results.groups.map((group) => (
                                         <GroupResult
@@ -339,10 +340,10 @@ function PostResult({
                     {post.title || truncateText(post.content, 50)}
                 </div>
                 <div className="text-xs text-surface-500 dark:text-surface-400 truncate flex items-center gap-1">
-                    <span>by {post.author.display_name}</span>
+                    <span>{t('components.search.GlobalSearch.by')} {post.author.display_name}</span>
                     {post.group_name && (
                         <>
-                            <span>in</span>
+                            <span>{t('components.search.GlobalSearch.in')}</span>
                             <span className="font-medium">{post.group_name}</span>
                             {post.group_is_premium && (
                                 <Crown className="w-3 h-3 text-amber-500" />
@@ -395,12 +396,12 @@ function GroupResult({
                     {group.name}
                     {isLocked && (
                         <span className="text-xs font-normal text-amber-600 dark:text-amber-400">
-                            (Premium)
+                            {t('components.search.GlobalSearch.premium')}
                         </span>
                     )}
                 </div>
                 <div className="text-xs text-surface-500 dark:text-surface-400 truncate">
-                    {group.member_count} {group.member_count === 1 ? 'member' : 'members'}
+                    {t('components.search.GlobalSearch.memberCount', { count: group.member_count })}
                     {group.description && ` • ${truncateText(group.description, 40)}`}
                 </div>
             </div>

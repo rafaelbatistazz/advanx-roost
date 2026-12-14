@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Download, Loader2, FileText } from 'lucide-react';
 import DOMPurify from 'dompurify';
+import { t } from '@/i18n';
 
 interface MarkdownPreviewModalProps {
     isOpen: boolean;
@@ -26,13 +27,13 @@ export default function MarkdownPreviewModal({
         try {
             const response = await fetch(fileUrl);
             if (!response.ok) {
-                throw new Error('Failed to fetch file');
+                throw new Error(t('components.groups.MarkdownPreviewModal.failedFetchFile'));
             }
             const text = await response.text();
             setContent(text);
         } catch (err) {
             console.error('Error fetching markdown:', err);
-            setError('Failed to load file content');
+            setError(t('components.groups.MarkdownPreviewModal.failedLoadFileContent'));
         } finally {
             setIsLoading(false);
         }
@@ -261,14 +262,14 @@ export default function MarkdownPreviewModal({
                             href={fileUrl}
                             download={fileName}
                             className="p-2 text-surface-500 dark:text-surface-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
-                            title="Download"
+                            title={t('components.groups.MarkdownPreviewModal.download')}
                         >
                             <Download className="w-5 h-5" />
                         </a>
                         <button
                             onClick={onClose}
                             className="p-2 hover:bg-surface-100 dark:hover:bg-surface-800 rounded-lg transition-colors"
-                            title="Close"
+                            title={t('components.groups.MarkdownPreviewModal.close')}
                         >
                             <X className="w-5 h-5 text-surface-500 dark:text-surface-400" />
                         </button>

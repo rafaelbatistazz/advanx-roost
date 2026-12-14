@@ -8,6 +8,7 @@ import { createFeatureRequest } from '@/services/feature-request';
 import { uploadImage, createAsset, linkAssetsToFeatureRequest, deleteFile, deleteAssetRecord } from '@/services';
 import type { Asset } from '@/services/asset';
 import type { FeatureRequestType } from '@/types/database';
+import { t } from '@/i18n';
 
 interface SubmitRequestModalProps {
     isOpen: boolean;
@@ -16,9 +17,9 @@ interface SubmitRequestModalProps {
 }
 
 const REQUEST_TYPES: { value: FeatureRequestType; label: string; icon: typeof Lightbulb; description: string }[] = [
-    { value: 'feature_request', label: 'Feature Request', icon: Lightbulb, description: 'Suggest a new feature' },
-    { value: 'bug_report', label: 'Bug Report', icon: Bug, description: 'Report something broken' },
-    { value: 'improvement', label: 'Improvement', icon: Sparkles, description: 'Improve existing functionality' },
+    { value: 'feature_request', label: t('components.feature_requests.SubmitRequestModal.featureRequest'), icon: Lightbulb, description: t('components.feature_requests.SubmitRequestModal.suggestNewFeature') },
+    { value: 'bug_report', label: t('components.feature_requests.SubmitRequestModal.bugReport'), icon: Bug, description: t('components.feature_requests.SubmitRequestModal.reportSomethingBroken') },
+    { value: 'improvement', label: t('components.feature_requests.SubmitRequestModal.improvement'), icon: Sparkles, description: t('components.feature_requests.SubmitRequestModal.improveExistingFunctionality') },
 ];
 
 export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: SubmitRequestModalProps) {
@@ -53,7 +54,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                 }
 
                 if (file.size > 10 * 1024 * 1024) {
-                    setError(`File ${file.name} is too large. Maximum size is 10MB.`);
+                    setError(t('components.feature_requests.SubmitRequestModal.fileNameTooLargeMaximum', { name: file.name }));
                     continue;
                 }
 
@@ -76,7 +77,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
             }
         } catch (err) {
             console.error('Upload failed:', err);
-            setError(err instanceof Error ? err.message : 'Failed to upload images');
+            setError(err instanceof Error ? err.message : t('components.feature_requests.SubmitRequestModal.failedUploadImages'));
         } finally {
             setIsUploading(false);
             setUploadProgress(0);
@@ -136,7 +137,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
             onClose();
         } catch (err) {
             console.error('Error submitting request:', err);
-            setError('Failed to submit request. Please try again.');
+            setError(t('components.feature_requests.SubmitRequestModal.failedSubmitRequestPleaseTry'));
         } finally {
             setIsSubmitting(false);
         }
@@ -153,15 +154,15 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
             />
 
             {/* Modal */}
-            <div role="dialog" aria-modal="true" aria-label="Submit Request" className="relative bg-white dark:bg-surface-900 rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+            <div role="dialog" aria-modal="true" aria-label={t('components.feature_requests.SubmitRequestModal.submitRequest')} className="relative bg-white dark:bg-surface-900 rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
                 {/* Header */}
                 <div className="flex items-center justify-between px-6 py-4 border-b border-surface-200 dark:border-surface-700">
                     <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">
-                        Submit Request
+                        {t('components.feature_requests.SubmitRequestModal.submitRequest')}
                     </h2>
                     <button
                         onClick={onClose}
-                        aria-label="Close request dialog"
+                        aria-label={t('components.feature_requests.SubmitRequestModal.closeRequestDialog')}
                         className="p-1.5 rounded-lg hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-500 transition-colors"
                     >
                         <X className="w-5 h-5" />
@@ -175,7 +176,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                     {/* Type selector */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Type
+                            {t('components.feature_requests.SubmitRequestModal.type')}
                         </label>
                         <div className="grid grid-cols-3 gap-2">
                             {REQUEST_TYPES.map((rt) => {
@@ -204,40 +205,40 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                     {/* Title */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Title
+                            {t('components.feature_requests.SubmitRequestModal.title')}
                         </label>
                         <input
                             type="text"
                             value={title}
                             onChange={(e) => setTitle(e.target.value)}
-                            placeholder="Brief summary of your request..."
+                            placeholder={t('components.feature_requests.SubmitRequestModal.briefSummaryRequest')}
                             maxLength={255}
                             className="w-full px-3 py-2.5 rounded-lg border border-surface-300 dark:border-surface-600 bg-white dark:bg-surface-800 text-surface-900 dark:text-surface-100 placeholder-surface-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors"
                         />
                         <p className="text-xs text-surface-400 mt-1">
-                            {title.length}/255 characters (min 5)
+                            {title.length}{t('components.feature_requests.SubmitRequestModal.n255CharactersMin5')}
                         </p>
                     </div>
 
                     {/* Description */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Description
+                            {t('components.feature_requests.SubmitRequestModal.description')}
                         </label>
                         <RichTextEditor
                             value={description}
                             onChange={setDescription}
-                            placeholder="Describe your request in detail..."
+                            placeholder={t('components.feature_requests.SubmitRequestModal.describeRequestDetail')}
                         />
                         <p className="text-xs text-surface-400 mt-1">
-                            Min 20 characters of text
+                            {t('components.feature_requests.SubmitRequestModal.min20CharactersText')}
                         </p>
                     </div>
 
                     {/* Image Upload Zone */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1.5">
-                            Screenshots (optional)
+                            {t('components.feature_requests.SubmitRequestModal.screenshotsOptional')}
                         </label>
                         <div
                             onClick={open}
@@ -255,17 +256,17 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                                     <>
                                         <Loader2 className="w-6 h-6 text-primary-500 animate-spin" />
                                         <p className="text-sm text-surface-600 dark:text-surface-400">
-                                            Uploading... {uploadProgress}%
+                                            {t('components.feature_requests.SubmitRequestModal.uploading')} {uploadProgress}%
                                         </p>
                                     </>
                                 ) : (
                                     <>
                                         <Upload className={`w-6 h-6 ${isDragActive ? 'text-primary-500' : 'text-surface-400 dark:text-surface-500'}`} />
                                         <p className="text-sm text-surface-600 dark:text-surface-400">
-                                            {isDragActive ? 'Drop images here' : 'Drag & drop images, or click to select'}
+                                            {isDragActive ? t('components.feature_requests.SubmitRequestModal.dropImagesHere') : t('components.feature_requests.SubmitRequestModal.dragDropImagesClickSelect')}
                                         </p>
                                         <p className="text-xs text-surface-400 dark:text-surface-500">
-                                            PNG, JPG, GIF, WebP up to 10MB each
+                                            {t('components.feature_requests.SubmitRequestModal.pngJpgGifWebpUp')}
                                         </p>
                                     </>
                                 )}
@@ -310,7 +311,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                     <div className="flex items-center gap-2">
                         {assets.length > 0 && (
                             <span className="text-xs text-surface-500 dark:text-surface-400">
-                                {assets.length} image{assets.length !== 1 ? 's' : ''} attached
+                                {t('components.feature_requests.SubmitRequestModal.imagesAttached', { count: assets.length })}
                             </span>
                         )}
                     </div>
@@ -319,7 +320,7 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                             onClick={onClose}
                             className="px-4 py-2 rounded-lg text-sm font-medium text-surface-700 dark:text-surface-300 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors"
                         >
-                            Cancel
+                            {t('components.feature_requests.SubmitRequestModal.cancel')}
                         </button>
                         <button
                             onClick={handleSubmit}
@@ -329,10 +330,10 @@ export default function SubmitRequestModal({ isOpen, onClose, onSuccess }: Submi
                             {isSubmitting ? (
                                 <>
                                     <Loader2 className="w-4 h-4 animate-spin" />
-                                    Submitting...
+                                    {t('components.feature_requests.SubmitRequestModal.submitting')}
                                 </>
                             ) : (
-                                'Submit Request'
+                                t('components.feature_requests.SubmitRequestModal.submitRequest')
                             )}
                         </button>
                     </div>

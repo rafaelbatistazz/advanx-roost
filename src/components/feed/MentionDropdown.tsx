@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Loader2 } from 'lucide-react';
 import { searchUsers, SearchResultUser } from '@/services/search';
+import { t } from '@/i18n';
 
 interface MentionDropdownProps {
     query: string;
@@ -70,16 +71,16 @@ export default function MentionDropdown({ query, onSelect, onClose }: MentionDro
     return (
         <div
             ref={dropdownRef}
-            aria-label="Mention suggestions"
+            aria-label={t('components.feed.MentionDropdown.mentionSuggestions')}
             className="absolute bottom-full left-0 mb-1 w-72 max-w-full bg-white dark:bg-surface-800 rounded-lg shadow-elevated dark:shadow-elevated-dark border border-surface-200 dark:border-surface-700 z-50 overflow-hidden"
         >
             {isLoading ? (
                 <div className="flex items-center justify-center p-3">
-                    <Loader2 aria-label="Searching members" className="w-4 h-4 animate-spin text-primary-600 dark:text-primary-400" />
+                    <Loader2 aria-label={t('components.feed.MentionDropdown.searchingMembers')} className="w-4 h-4 animate-spin text-primary-600 dark:text-primary-400" />
                 </div>
             ) : results.length === 0 ? (
                 <div className="p-3 text-sm text-surface-500 dark:text-surface-400 text-center">
-                    No users found
+                    {t('components.feed.MentionDropdown.noUsersFound')}
                 </div>
             ) : (
                 <div className="py-1 max-h-48 overflow-y-auto">

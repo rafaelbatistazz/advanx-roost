@@ -13,6 +13,7 @@ import FeatureRequestComments from '@/components/feature-requests/FeatureRequest
 import MediaGallery from '@/components/feed/MediaGallery';
 import type { Asset } from '@/services/asset';
 import type { FeatureRequestWithDetails, FeatureRequestCommentWithAuthor } from '@/types/feature-request';
+import { t } from '@/i18n';
 
 export default function FeatureRequestDetailPage() {
     const { id } = useParams<{ id: string }>();
@@ -103,14 +104,14 @@ export default function FeatureRequestDetailPage() {
                     className="inline-flex items-center gap-2 text-sm text-surface-500 hover:text-surface-700 dark:hover:text-surface-300 mb-6 transition-colors"
                 >
                     <ArrowLeft className="w-4 h-4" />
-                    Back to Roadmap
+                    {t('pages.FeatureRequestDetail.backRoadmap')}
                 </button>
                 <div className="text-center py-20">
                     <h2 className="text-lg font-medium text-surface-900 dark:text-surface-100 mb-2">
-                        Feature request not found
+                        {t('pages.FeatureRequestDetail.featureRequestNotFound')}
                     </h2>
                     <p className="text-surface-500">
-                        The feature request you're looking for doesn't exist or was deleted.
+                        {t('pages.FeatureRequestDetail.featureRequestReLookingDoesn')}
                     </p>
                 </div>
             </div>
@@ -125,7 +126,7 @@ export default function FeatureRequestDetailPage() {
                 className="inline-flex items-center gap-2 text-sm text-surface-500 hover:text-surface-700 dark:hover:text-surface-300 mb-6 transition-colors"
             >
                 <ArrowLeft className="w-4 h-4" />
-                Back to Roadmap
+                {t('pages.FeatureRequestDetail.backRoadmap')}
             </button>
 
             {/* Detail view */}

@@ -4,6 +4,7 @@ import { searchUsers } from '../../services/message';
 import type { Profile } from '../../types/database';
 import debounce from 'lodash/debounce';
 import OnlineIndicator from '../common/OnlineIndicator';
+import { t } from '@/i18n';
 
 interface UserSearchInputProps {
   id?: string;
@@ -11,7 +12,7 @@ interface UserSearchInputProps {
   placeholder?: string;
 }
 
-export default function UserSearchInput({ id, onUserSelect, placeholder = 'Search users...' }: UserSearchInputProps) {
+export default function UserSearchInput({ id, onUserSelect, placeholder = t('components.messages.UserSearchInput.searchUsers') }: UserSearchInputProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Pick<Profile, 'id' | 'username' | 'display_name' | 'avatar_url' | 'is_online' | 'membership_type'>[]>([]);
   const [isSearching, setIsSearching] = useState(false);
@@ -78,7 +79,7 @@ export default function UserSearchInput({ id, onUserSelect, placeholder = 'Searc
         />
         {query && (
           <button
-            aria-label="Clear user search"
+            aria-label={t('components.messages.UserSearchInput.clearUserSearch')}
             onClick={() => {
               setQuery('');
               setResults([]);
@@ -100,11 +101,11 @@ export default function UserSearchInput({ id, onUserSelect, placeholder = 'Searc
           <div className="absolute top-full left-0 right-0 mt-1 bg-white dark:bg-surface-900 border border-surface-200 dark:border-surface-700 rounded-lg shadow-elevated z-20 max-h-80 overflow-y-auto">
             {isSearching ? (
               <div className="flex items-center justify-center p-8">
-                <Loader2 aria-label="Searching users" className="w-6 h-6 text-primary-600 dark:text-primary-400 animate-spin" />
+                <Loader2 aria-label={t('components.messages.UserSearchInput.searchingUsers')} className="w-6 h-6 text-primary-600 dark:text-primary-400 animate-spin" />
               </div>
             ) : results.length === 0 ? (
               <div className="p-8 text-center text-sm text-surface-500 dark:text-surface-400">
-                {query.length < 2 ? 'Type at least 2 characters to search' : 'No users found'}
+                {query.length < 2 ? t('components.messages.UserSearchInput.typeLeast2CharactersSearch') : t('components.messages.UserSearchInput.noUsersFound')}
               </div>
             ) : (
               <div className="py-1">

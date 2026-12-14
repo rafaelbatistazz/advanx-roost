@@ -2,6 +2,7 @@ import { formatDistanceToNow } from 'date-fns';
 import { ChevronDown, Shield, SlidersHorizontal } from 'lucide-react';
 import { useState, useRef, useEffect } from 'react';
 import { Category } from '@/types';
+import { t, dateLocale } from '@/i18n';
 
 export type SortOption = 'newest' | 'popular' | 'trending';
 
@@ -16,9 +17,9 @@ interface CategoryFilterProps {
 }
 
 const SORT_LABELS: Record<SortOption, string> = {
-    newest: 'Newest',
-    popular: 'Popular',
-    trending: 'Trending',
+    newest: t('components.feed.CategoryFilter.newest'),
+    popular: t('components.feed.CategoryFilter.popular'),
+    trending: t('components.feed.CategoryFilter.trending'),
 };
 
 export default function CategoryFilter({
@@ -50,7 +51,7 @@ export default function CategoryFilter({
     }, []);
 
     const selectedCategory = categories.find(c => c.id === selectedCategoryId);
-    const topicLabel = selectedCategory ? selectedCategory.name : 'All Topics';
+    const topicLabel = selectedCategory ? selectedCategory.name : t('components.feed.CategoryFilter.allTopics');
 
     return (
         <div className="flex items-center gap-2 flex-wrap">
@@ -82,7 +83,7 @@ export default function CategoryFilter({
                                     : 'text-surface-700 dark:text-surface-300 hover:bg-surface-50 dark:hover:bg-surface-700'
                             }`}
                         >
-                            All Topics
+                            {t('components.feed.CategoryFilter.allTopics')}
                         </button>
                         {categories.map(category => (
                             <button
@@ -141,9 +142,9 @@ export default function CategoryFilter({
                                 >
                                     {SORT_LABELS[option]}
                                     <span className="block text-xs text-surface-400 dark:text-surface-500 mt-0.5">
-                                        {option === 'newest' && 'Most recent posts'}
-                                        {option === 'popular' && 'Most reactions'}
-                                        {option === 'trending' && 'Most commented'}
+                                        {option === 'newest' && t('components.feed.CategoryFilter.mostRecentPosts')}
+                                        {option === 'popular' && t('components.feed.CategoryFilter.mostReactions')}
+                                        {option === 'trending' && t('components.feed.CategoryFilter.mostCommented')}
                                     </span>
                                 </button>
                             ))}
@@ -166,7 +167,7 @@ export default function CategoryFilter({
                     `}
                 >
                     <Shield className="w-3.5 h-3.5" />
-                    Admin Posts
+                    {t('components.feed.CategoryFilter.adminPosts')}
                 </button>
             )}
         </div>
@@ -175,5 +176,5 @@ export default function CategoryFilter({
 
 // Helper to format relative time
 export function formatRelativeTime(date: string): string {
-    return formatDistanceToNow(new Date(date), { addSuffix: true });
+    return formatDistanceToNow(new Date(date), { addSuffix: true, locale: dateLocale() });
 }

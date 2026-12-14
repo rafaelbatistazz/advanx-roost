@@ -4,6 +4,7 @@ import type { ShowcaseCategory, ShowcaseTag } from '@/types/database';
 import type { ShowcaseFilters as Filters } from '@/types/showcase';
 import { SHOWCASE_CATEGORY_INFO } from '@/types/showcase';
 import { getAllTags } from '@/services/showcase';
+import { t } from '@/i18n';
 
 interface ShowcaseFilterSidebarProps {
     filters: Filters;
@@ -13,10 +14,10 @@ interface ShowcaseFilterSidebarProps {
 }
 
 const SORT_OPTIONS = [
-    { value: 'newest', label: 'Newest' },
-    { value: 'votes', label: 'Most Votes' },
-    { value: 'rating', label: 'Highest Rated' },
-    { value: 'featured', label: 'Featured' },
+    { value: 'newest', label: t('components.showcase.ShowcaseFilterSidebar.newest') },
+    { value: 'votes', label: t('components.showcase.ShowcaseFilterSidebar.mostVotes') },
+    { value: 'rating', label: t('components.showcase.ShowcaseFilterSidebar.highestRated') },
+    { value: 'featured', label: t('components.showcase.ShowcaseFilterSidebar.featured') },
 ] as const;
 
 const CATEGORY_OPTIONS = Object.entries(SHOWCASE_CATEGORY_INFO).map(([value, info]) => ({
@@ -98,7 +99,7 @@ export default function ShowcaseFilterSidebar({
                         <button
                             onClick={onToggle}
                             className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-100 dark:hover:bg-surface-800 text-surface-600 dark:text-surface-400 relative"
-                            title="Show filters"
+                            title={t('components.showcase.ShowcaseFilterSidebar.showFilters')}
                         >
                             <SlidersHorizontal className="w-5 h-5" />
                             {activeFilterCount > 0 && (
@@ -115,11 +116,11 @@ export default function ShowcaseFilterSidebar({
                     <div className="p-4 space-y-6">
                         {/* Header */}
                         <div className="flex items-center justify-between">
-                            <h3 className="font-semibold text-surface-900 dark:text-surface-100">Filters</h3>
+                            <h3 className="font-semibold text-surface-900 dark:text-surface-100">{t('components.showcase.ShowcaseFilterSidebar.filters')}</h3>
                             <button
                                 onClick={onToggle}
                                 className="p-1 hover:bg-surface-100 dark:hover:bg-surface-800 rounded"
-                                title="Hide filters"
+                                title={t('components.showcase.ShowcaseFilterSidebar.hideFilters')}
                             >
                                 <ChevronLeft className="w-5 h-5 text-surface-500 rotate-180" />
                             </button>
@@ -128,13 +129,13 @@ export default function ShowcaseFilterSidebar({
                     {/* Search */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Search
+                            {t('components.showcase.ShowcaseFilterSidebar.search')}
                         </label>
                         <div className="relative">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-surface-400" />
                             <input
                                 type="text"
-                                placeholder="Search projects..."
+                                placeholder={t('components.showcase.ShowcaseFilterSidebar.searchProjects')}
                                 value={searchInput}
                                 onChange={(e) => setSearchInput(e.target.value)}
                                 className="w-full pl-9 pr-4 py-2 bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
@@ -153,7 +154,7 @@ export default function ShowcaseFilterSidebar({
                     {/* Sort */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Sort By
+                            {t('components.showcase.ShowcaseFilterSidebar.sort')}
                         </label>
                         <select
                             value={filters.sortBy || 'newest'}
@@ -171,14 +172,14 @@ export default function ShowcaseFilterSidebar({
                     {/* Categories */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Category
+                            {t('components.showcase.ShowcaseFilterSidebar.category')}
                         </label>
                         <select
                             value={filters.category || ''}
                             onChange={(e) => handleCategoryChange(e.target.value as ShowcaseCategory || undefined)}
                             className="w-full px-3 py-2 bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
                         >
-                            <option value="">All Categories</option>
+                            <option value="">{t('components.showcase.ShowcaseFilterSidebar.allCategories')}</option>
                             {CATEGORY_OPTIONS.map((category) => (
                                 <option key={category.value} value={category.value}>
                                     {category.label}
@@ -191,7 +192,7 @@ export default function ShowcaseFilterSidebar({
                     {tags.length > 0 && (
                         <div>
                             <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                                Tags
+                                {t('components.showcase.ShowcaseFilterSidebar.tags')}
                             </label>
                             <div className="flex flex-wrap gap-2">
                                 {tags.map((tag) => {
@@ -228,7 +229,7 @@ export default function ShowcaseFilterSidebar({
                             className="w-full flex items-center justify-center gap-2 px-4 py-2 text-sm text-surface-600 dark:text-surface-400 hover:text-surface-900 dark:hover:text-surface-100 border border-surface-200 dark:border-surface-700 rounded-lg hover:bg-surface-50 dark:hover:bg-surface-800 transition-colors"
                         >
                             <X className="w-4 h-4" />
-                            Clear all filters
+                            {t('components.showcase.ShowcaseFilterSidebar.clearAllFilters')}
                         </button>
                     )}
                 </div>

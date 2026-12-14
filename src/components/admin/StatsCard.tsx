@@ -1,3 +1,4 @@
+import { locale } from '@/i18n';
 import { ReactNode } from 'react';
 import { LucideIcon } from 'lucide-react';
 
@@ -37,7 +38,7 @@ export default function StatsCard({
                 <div className="flex-1">
                     <p className="text-sm font-medium text-gray-500 dark:text-gray-400">{title}</p>
                     <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-gray-100">
-                        {typeof value === 'number' ? value.toLocaleString() : value}
+                        {typeof value === 'number' ? value.toLocaleString(locale()) : value}
                     </p>
                     {trend && (
                         <p className="mt-2 text-sm">

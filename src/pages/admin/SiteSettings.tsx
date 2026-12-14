@@ -17,18 +17,19 @@ import {
     Rocket,
 } from 'lucide-react';
 import type { FeatureAccess } from '@/contexts/SiteSettingsContext';
+import { t } from '@/i18n';
 
 const COLOR_PRESETS = [
-    { name: 'Sky Blue', value: '#0ea5e9' },
-    { name: 'Indigo', value: '#6366f1' },
-    { name: 'Emerald', value: '#10b981' },
-    { name: 'Rose', value: '#f43f5e' },
-    { name: 'Amber', value: '#f59e0b' },
-    { name: 'Purple', value: '#8b5cf6' },
-    { name: 'Teal', value: '#14b8a6' },
-    { name: 'Orange', value: '#f97316' },
-    { name: 'Cyan', value: '#06b6d4' },
-    { name: 'Slate', value: '#64748b' },
+    { name: t('pages.admin.SiteSettings.colorSkyBlue'), value: '#0ea5e9' },
+    { name: t('pages.admin.SiteSettings.colorIndigo'), value: '#6366f1' },
+    { name: t('pages.admin.SiteSettings.colorEmerald'), value: '#10b981' },
+    { name: t('pages.admin.SiteSettings.colorRose'), value: '#f43f5e' },
+    { name: t('pages.admin.SiteSettings.colorAmber'), value: '#f59e0b' },
+    { name: t('pages.admin.SiteSettings.colorPurple'), value: '#8b5cf6' },
+    { name: t('pages.admin.SiteSettings.colorTeal'), value: '#14b8a6' },
+    { name: t('pages.admin.SiteSettings.colorOrange'), value: '#f97316' },
+    { name: t('pages.admin.SiteSettings.colorCyan'), value: '#06b6d4' },
+    { name: t('pages.admin.SiteSettings.colorSlate'), value: '#64748b' },
 ];
 
 export default function AdminSiteSettings() {
@@ -58,9 +59,9 @@ export default function AdminSiteSettings() {
                 feature_roadmap: form.feature_roadmap,
                 feature_showcase: form.feature_showcase,
             });
-            setMessage({ type: 'success', text: 'Settings saved successfully!' });
+            setMessage({ type: 'success', text: t('pages.admin.SiteSettings.settingsSavedSuccessfully') });
         } catch (err) {
-            setMessage({ type: 'error', text: err instanceof Error ? err.message : 'Failed to save settings' });
+            setMessage({ type: 'error', text: err instanceof Error ? err.message : t('pages.admin.SiteSettings.failedSaveSettings') });
         } finally {
             setIsSaving(false);
         }
@@ -73,9 +74,9 @@ export default function AdminSiteSettings() {
             const url = await uploadBrandingAsset(file, type);
             const key = type === 'logo' ? 'logo_url' : type === 'logo_dark' ? 'logo_dark_url' : 'favicon_url';
             setForm(prev => ({ ...prev, [key]: url }));
-            setMessage({ type: 'success', text: `${type === 'favicon' ? 'Favicon' : 'Logo'} uploaded!` });
+            setMessage({ type: 'success', text: t('pages.admin.SiteSettings.valueUploaded', { value: type === 'favicon' ? 'Favicon' : 'Logo' }) });
         } catch (err) {
-            setMessage({ type: 'error', text: err instanceof Error ? err.message : 'Upload failed' });
+            setMessage({ type: 'error', text: err instanceof Error ? err.message : t('pages.admin.SiteSettings.uploadFailed') });
         } finally {
             setIsUploading(null);
         }
@@ -92,9 +93,9 @@ export default function AdminSiteSettings() {
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>
-                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">Site Settings</h1>
+                    <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100">{t('pages.admin.SiteSettings.siteSettings')}</h1>
                     <p className="text-sm text-surface-500 dark:text-surface-400 mt-1">
-                        Customize your community's branding and appearance
+                        {t('pages.admin.SiteSettings.customizeCommunitySBrandingAppearance')}
                     </p>
                 </div>
                 <button
@@ -103,7 +104,7 @@ export default function AdminSiteSettings() {
                     className="inline-flex items-center gap-2 px-4 py-2 bg-primary-500 hover:bg-primary-600 text-white rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
                 >
                     {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
-                    Save Changes
+                    {t('pages.admin.SiteSettings.saveChanges')}
                 </button>
             </div>
 
@@ -123,46 +124,46 @@ export default function AdminSiteSettings() {
             <div className="card p-6">
                 <div className="flex items-center gap-2 mb-4">
                     <Type className="w-5 h-5 text-primary-500" />
-                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">Site Identity</h2>
+                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">{t('pages.admin.SiteSettings.siteIdentity')}</h2>
                 </div>
 
                 <div className="space-y-4">
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                            Site Name
+                            {t('pages.admin.SiteSettings.siteName')}
                         </label>
                         <input
                             type="text"
                             value={form.site_name}
                             onChange={e => setForm(prev => ({ ...prev, site_name: e.target.value }))}
                             className="w-full px-3 py-2 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                            placeholder="My Community"
+                            placeholder={t('pages.admin.SiteSettings.myCommunity')}
                         />
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                            Tagline
+                            {t('pages.admin.SiteSettings.tagline')}
                         </label>
                         <input
                             type="text"
                             value={form.site_tagline}
                             onChange={e => setForm(prev => ({ ...prev, site_tagline: e.target.value }))}
                             className="w-full px-3 py-2 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                            placeholder="Learn, Build, Grow Together"
+                            placeholder={t('pages.admin.SiteSettings.learnBuildGrowTogether')}
                         />
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                            Description
+                            {t('pages.admin.SiteSettings.description')}
                         </label>
                         <textarea
                             value={form.site_description}
                             onChange={e => setForm(prev => ({ ...prev, site_description: e.target.value }))}
                             rows={2}
                             className="w-full px-3 py-2 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
-                            placeholder="A community platform for learning and growing together."
+                            placeholder={t('pages.admin.SiteSettings.communityPlatformLearningGrowingTogether')}
                         />
                     </div>
                 </div>
@@ -172,18 +173,18 @@ export default function AdminSiteSettings() {
             <div className="card p-6">
                 <div className="flex items-center gap-2 mb-4">
                     <Image className="w-5 h-5 text-primary-500" />
-                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">Logos</h2>
+                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">{t('pages.admin.SiteSettings.logos')}</h2>
                 </div>
 
                 <div className="grid md:grid-cols-3 gap-6">
                     {/* Light Logo */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Logo (Light Theme)
+                            {t('pages.admin.SiteSettings.logoLightTheme')}
                         </label>
                         <div className="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-lg p-4 text-center">
                             {form.logo_url ? (
-                                <img src={form.logo_url} alt="Logo" className="h-16 mx-auto mb-2 object-contain" />
+                                <img src={form.logo_url} alt={t('pages.admin.SiteSettings.logo')} className="h-16 mx-auto mb-2 object-contain" />
                             ) : (
                                 <div className="h-16 flex items-center justify-center text-surface-400">
                                     <Image className="w-8 h-8" />
@@ -196,7 +197,7 @@ export default function AdminSiteSettings() {
                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-surface-100 dark:bg-surface-800 hover:bg-surface-200 dark:hover:bg-surface-700 text-surface-700 dark:text-surface-300 rounded-md transition-colors disabled:opacity-50"
                             >
                                 {isUploading === 'logo' ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />}
-                                Upload
+                                {t('pages.admin.SiteSettings.upload')}
                             </button>
                         </div>
                     </div>
@@ -204,11 +205,11 @@ export default function AdminSiteSettings() {
                     {/* Dark Logo */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Logo (Dark Theme)
+                            {t('pages.admin.SiteSettings.logoDarkTheme')}
                         </label>
                         <div className="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-lg p-4 text-center bg-surface-900 dark:bg-surface-800">
                             {form.logo_dark_url ? (
-                                <img src={form.logo_dark_url} alt="Dark Logo" className="h-16 mx-auto mb-2 object-contain" />
+                                <img src={form.logo_dark_url} alt={t('pages.admin.SiteSettings.darkLogo')} className="h-16 mx-auto mb-2 object-contain" />
                             ) : (
                                 <div className="h-16 flex items-center justify-center text-surface-500">
                                     <Image className="w-8 h-8" />
@@ -221,7 +222,7 @@ export default function AdminSiteSettings() {
                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-surface-700 hover:bg-surface-600 text-surface-200 rounded-md transition-colors disabled:opacity-50"
                             >
                                 {isUploading === 'logo_dark' ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />}
-                                Upload
+                                {t('pages.admin.SiteSettings.upload')}
                             </button>
                         </div>
                     </div>
@@ -229,11 +230,11 @@ export default function AdminSiteSettings() {
                     {/* Favicon */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Favicon
+                            {t('pages.admin.SiteSettings.favicon')}
                         </label>
                         <div className="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-lg p-4 text-center">
                             {form.favicon_url ? (
-                                <img src={form.favicon_url} alt="Favicon" className="h-16 w-16 mx-auto mb-2 object-contain" />
+                                <img src={form.favicon_url} alt={t('pages.admin.SiteSettings.favicon')} className="h-16 w-16 mx-auto mb-2 object-contain" />
                             ) : (
                                 <div className="h-16 flex items-center justify-center text-surface-400">
                                     <Globe className="w-8 h-8" />
@@ -246,10 +247,10 @@ export default function AdminSiteSettings() {
                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-surface-100 dark:bg-surface-800 hover:bg-surface-200 dark:hover:bg-surface-700 text-surface-700 dark:text-surface-300 rounded-md transition-colors disabled:opacity-50"
                             >
                                 {isUploading === 'favicon' ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />}
-                                Upload
+                                {t('pages.admin.SiteSettings.upload')}
                             </button>
                         </div>
-                        <p className="text-xs text-surface-400 mt-1">Recommended: 32x32 or 64x64 PNG</p>
+                        <p className="text-xs text-surface-400 mt-1">{t('pages.admin.SiteSettings.recommended32x3264x64Png')}</p>
                     </div>
                 </div>
             </div>
@@ -258,14 +259,14 @@ export default function AdminSiteSettings() {
             <div className="card p-6">
                 <div className="flex items-center gap-2 mb-4">
                     <Palette className="w-5 h-5 text-primary-500" />
-                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">Brand Color</h2>
+                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">{t('pages.admin.SiteSettings.brandColor')}</h2>
                 </div>
 
                 <div className="space-y-4">
                     {/* Color presets */}
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-2">
-                            Presets
+                            {t('pages.admin.SiteSettings.presets')}
                         </label>
                         <div className="flex flex-wrap gap-2">
                             {COLOR_PRESETS.map(preset => (
@@ -292,7 +293,7 @@ export default function AdminSiteSettings() {
                     {/* Custom color */}
                     <div className="flex items-center gap-3">
                         <label className="text-sm font-medium text-surface-700 dark:text-surface-300">
-                            Custom
+                            {t('pages.admin.SiteSettings.custom')}
                         </label>
                         <input
                             type="color"
@@ -314,18 +315,18 @@ export default function AdminSiteSettings() {
                         />
                         {/* Preview */}
                         <div className="flex items-center gap-2 ml-4">
-                            <span className="text-xs text-surface-500">Preview:</span>
+                            <span className="text-xs text-surface-500">{t('pages.admin.SiteSettings.preview')}</span>
                             <button
                                 className="px-4 py-1.5 rounded-lg text-white text-xs font-medium"
                                 style={{ backgroundColor: form.primary_color }}
                             >
-                                Button
+                                {t('pages.admin.SiteSettings.button')}
                             </button>
                             <span
                                 className="text-sm font-medium"
                                 style={{ color: form.primary_color }}
                             >
-                                Link text
+                                {t('pages.admin.SiteSettings.linkText')}
                             </span>
                         </div>
                     </div>
@@ -336,13 +337,13 @@ export default function AdminSiteSettings() {
             <div className="card p-6">
                 <div className="flex items-center gap-2 mb-4">
                     <Globe className="w-5 h-5 text-primary-500" />
-                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">Support</h2>
+                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">{t('pages.admin.SiteSettings.support')}</h2>
                 </div>
 
                 <div className="grid md:grid-cols-2 gap-4">
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                            Support Email
+                            {t('pages.admin.SiteSettings.supportEmail')}
                         </label>
                         <input
                             type="email"
@@ -355,7 +356,7 @@ export default function AdminSiteSettings() {
 
                     <div>
                         <label className="block text-sm font-medium text-surface-700 dark:text-surface-300 mb-1">
-                            Support URL
+                            {t('pages.admin.SiteSettings.supportUrl')}
                         </label>
                         <input
                             type="url"
@@ -372,18 +373,18 @@ export default function AdminSiteSettings() {
             <div className="card p-6">
                 <div className="flex items-center gap-2 mb-4">
                     <Puzzle className="w-5 h-5 text-primary-500" />
-                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">Feature Modules</h2>
+                    <h2 className="text-lg font-semibold text-surface-900 dark:text-surface-100">{t('pages.admin.SiteSettings.featureModules')}</h2>
                 </div>
                 <p className="text-sm text-surface-500 dark:text-surface-400 mb-4">
-                    Enable or disable features and control who can access them.
+                    {t('pages.admin.SiteSettings.enableDisableFeaturesControlWho')}
                 </p>
 
                 <div className="space-y-3">
                     {([
-                        { key: 'feature_live_room' as const, name: 'Live Room', description: 'Live streaming sessions with chat', icon: Radio },
-                        { key: 'feature_activations' as const, name: 'Activations', description: 'Product activation and license management', icon: Key },
-                        { key: 'feature_roadmap' as const, name: 'Roadmap & Issues', description: 'Feature requests and bug reports from users', icon: Lightbulb },
-                        { key: 'feature_showcase' as const, name: 'Showcase', description: 'Member project gallery with reviews and voting', icon: Rocket },
+                        { key: 'feature_live_room' as const, name: t('pages.admin.SiteSettings.featureLiveRoom'), description: t('pages.admin.SiteSettings.liveStreamingSessionsChat'), icon: Radio },
+                        { key: 'feature_activations' as const, name: t('pages.admin.SiteSettings.featureActivations'), description: t('pages.admin.SiteSettings.productActivationLicenseManagement'), icon: Key },
+                        { key: 'feature_roadmap' as const, name: t('pages.admin.SiteSettings.featureRoadmap'), description: t('pages.admin.SiteSettings.featureRequestsBugReportsFrom'), icon: Lightbulb },
+                        { key: 'feature_showcase' as const, name: t('pages.admin.SiteSettings.featureShowcase'), description: t('pages.admin.SiteSettings.memberProjectGalleryReviewsVoting'), icon: Rocket },
                     ]).map(feature => {
                         const Icon = feature.icon;
                         const value = (form[feature.key] || 'all') as FeatureAccess;
@@ -403,9 +404,9 @@ export default function AdminSiteSettings() {
                                     onChange={e => setForm(prev => ({ ...prev, [feature.key]: e.target.value as FeatureAccess }))}
                                     className="px-3 py-1.5 bg-white dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-lg text-sm focus:ring-2 focus:ring-primary-500 focus:border-transparent"
                                 >
-                                    <option value="all">Everyone</option>
-                                    <option value="premium_only">Premium Only</option>
-                                    <option value="disabled">Disabled</option>
+                                    <option value="all">{t('pages.admin.SiteSettings.everyone')}</option>
+                                    <option value="premium_only">{t('pages.admin.SiteSettings.premiumOnly')}</option>
+                                    <option value="disabled">{t('pages.admin.SiteSettings.disabled')}</option>
                                 </select>
                             </div>
                         );

@@ -2,7 +2,8 @@ import { APP_CONFIG } from '@/config/app';
 import { Calendar as BigCalendar, dateFnsLocalizer } from 'react-big-calendar';
 import type { View } from 'react-big-calendar';
 import { format, parse, startOfWeek, getDay } from 'date-fns';
-import { enUS } from 'date-fns/locale';
+import { enUS, ptBR } from 'date-fns/locale';
+import { t, locale } from '@/i18n';
 import { useState } from 'react';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import type { CalendarEvent, EventWithDetails } from '../../types';
@@ -17,8 +18,24 @@ const localizer = dateFnsLocalizer({
     parse,
     startOfWeek,
     getDay,
-    locales: { 'en-US': enUS },
+    locales: { 'en-US': enUS, 'pt-BR': ptBR },
 });
+
+const calendarMessages = {
+    today: t('components.calendar.CalendarView.today'),
+    previous: t('components.calendar.CalendarView.back'),
+    next: t('components.calendar.CalendarView.next'),
+    month: t('components.calendar.CalendarView.month'),
+    week: t('components.calendar.CalendarView.week'),
+    day: t('components.calendar.CalendarView.day'),
+    agenda: t('components.calendar.CalendarView.agenda'),
+    date: t('components.calendar.CalendarView.date'),
+    time: t('components.calendar.CalendarView.time'),
+    event: t('components.calendar.CalendarView.event'),
+    allDay: t('components.calendar.CalendarView.allDay'),
+    noEventsInRange: t('components.calendar.CalendarView.noEventsInRange'),
+    showMore: (total: number) => t('components.calendar.CalendarView.showMore', { total }),
+};
 
 interface CalendarViewProps {
     events: EventWithDetails[];
@@ -288,6 +305,8 @@ export default function CalendarView({ events, onCreateEvent, onRefresh, onRange
             `}</style>
             <BigCalendar
                 localizer={localizer}
+                culture={locale()}
+                messages={calendarMessages}
                 events={calendarEvents}
                 startAccessor="start"
                 endAccessor="end"

@@ -2,6 +2,7 @@ import { APP_CONFIG } from '@/config/app';
 import { useState, useRef, KeyboardEvent } from 'react';
 import { Send, Loader2, Image as ImageIcon, X } from 'lucide-react';
 import { useDropzone } from 'react-dropzone';
+import { t } from '@/i18n';
 
 interface MessageInputProps {
   onSend: (content: string, files?: File[]) => Promise<void>;
@@ -11,7 +12,7 @@ interface MessageInputProps {
 
 export default function MessageInput({
   onSend,
-  placeholder = 'Type a message...',
+  placeholder = t('components.messages.MessageInput.typeMessage'),
   disabled = false
 }: MessageInputProps) {
   disabled = disabled || APP_CONFIG.demo.enabled;
@@ -113,7 +114,7 @@ export default function MessageInput({
             onClick={open}
             disabled={disabled || isSubmitting}
             className="flex-shrink-0 p-2 text-surface-500 dark:text-surface-400 hover:text-primary-600 dark:hover:text-primary-400 hover:bg-primary-50 dark:hover:bg-primary-900/30 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-            title="Attach images"
+            title={t('components.messages.MessageInput.attachImages')}
           >
             <ImageIcon className="w-5 h-5" />
           </button>
@@ -124,7 +125,7 @@ export default function MessageInput({
             value={content}
             onChange={handleInput}
             onKeyDown={handleKeyDown}
-            placeholder={APP_CONFIG.demo.enabled ? 'Read-only demo conversation' : placeholder}
+            placeholder={APP_CONFIG.demo.enabled ? t('components.messages.MessageInput.readOnlyDemoConversation') : placeholder}
             disabled={disabled || isSubmitting}
             rows={1}
             className="flex-1 resize-none bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 rounded-xl px-4 py-2.5 text-sm text-surface-900 dark:text-surface-100 placeholder-surface-400 dark:placeholder-surface-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed"
@@ -134,7 +135,7 @@ export default function MessageInput({
           {/* Send button */}
           <button
             type="button"
-            aria-label="Send message"
+            aria-label={t('components.messages.MessageInput.sendMessage')}
             onClick={handleSubmit}
             disabled={(!content.trim() && files.length === 0) || isSubmitting || disabled}
             className="flex-shrink-0 btn btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
@@ -150,11 +151,11 @@ export default function MessageInput({
         {/* Helper text */}
         <div className="flex items-center justify-between mt-2">
           <span className="text-xs text-surface-400 dark:text-surface-500">
-            {APP_CONFIG.demo.enabled ? 'Messages and attachments are read-only in this demo.' : 'Press Ctrl+Enter to send'}
+            {APP_CONFIG.demo.enabled ? t('components.messages.MessageInput.messagesAttachmentsReadOnlyDemo') : t('components.messages.MessageInput.pressCtrlEnterSend')}
           </span>
           {content.length > 4500 && (
             <span className={`text-xs ${content.length > 5000 ? 'text-error' : 'text-warning'}`}>
-              {5000 - content.length} characters remaining
+              {5000 - content.length} {t('components.messages.MessageInput.charactersRemaining')}
             </span>
           )}
         </div>

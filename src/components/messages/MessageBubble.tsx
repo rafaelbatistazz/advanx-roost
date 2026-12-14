@@ -4,22 +4,23 @@ import { Image as ImageIcon, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useAssetUrl } from '@/hooks/useAssetUrl';
 import type { Asset } from '@/types/database';
+import { t, dateLocale } from '@/i18n';
 
 function MessageAttachment({ asset, isSent, onOpen }: { asset: Asset; isSent: boolean; onOpen: (url: string) => void }) {
   const { url, error, isLoading } = useAssetUrl(asset.file_url);
   if (isLoading) return <div className="h-20 rounded-lg animate-pulse bg-black/10" />;
-  if (error || !url) return <p className="text-xs opacity-80">Attachment unavailable</p>;
+  if (error || !url) return <p className="text-xs opacity-80">{t('components.messages.MessageBubble.attachmentUnavailable')}</p>;
   if (asset.asset_type === 'image') {
     return (
       <button onClick={() => onOpen(url)} className="block rounded-lg overflow-hidden hover:opacity-90 transition-opacity">
-        <img src={url} alt={asset.filename || 'Attachment'} className="max-w-full h-auto max-h-64 object-cover" />
+        <img src={url} alt={asset.filename || t('components.messages.MessageBubble.attachment')} className="max-w-full h-auto max-h-64 object-cover" />
       </button>
     );
   }
   return (
     <a href={url} download={asset.filename || undefined} className={`flex items-center gap-2 p-2 rounded-lg ${isSent ? 'bg-primary-700' : 'bg-surface-50 dark:bg-surface-700'} hover:opacity-80 transition-opacity`}>
       <ImageIcon className="w-4 h-4" />
-      <span className="text-xs truncate">{asset.filename ?? 'File'}</span>
+      <span className="text-xs truncate">{asset.filename ?? t('components.messages.MessageBubble.file')}</span>
     </a>
   );
 }
@@ -45,11 +46,11 @@ export default function MessageBubble({ message, isSent, showTimestamp = true }:
     const messageDate = new Date(date);
 
     if (isToday(messageDate)) {
-      return format(messageDate, 'h:mm a');
+      return format(messageDate, 'p', { locale: dateLocale() });
     } else if (isYesterday(messageDate)) {
-      return `Yesterday ${format(messageDate, 'h:mm a')}`;
+      return t('components.messages.MessageBubble.yesterdayValue', { value: format(messageDate, 'p', { locale: dateLocale() }) });
     } else {
-      return format(messageDate, 'MMM d, h:mm a');
+      return format(messageDate, t('formats.monthDayTime'), { locale: dateLocale() });
     }
   };
 
@@ -89,16 +90,16 @@ export default function MessageBubble({ message, isSent, showTimestamp = true }:
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Image preview"
+          aria-label={t('components.messages.MessageBubble.imagePreview')}
           className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
           onClick={() => setSelectedImage(null)}
         >
-          <button type="button" aria-label="Close image preview" onClick={() => setSelectedImage(null)} className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 text-white hover:bg-white/20">
+          <button type="button" aria-label={t('components.messages.MessageBubble.closeImagePreview')} onClick={() => setSelectedImage(null)} className="absolute top-4 right-4 z-10 p-2 rounded-full bg-white/10 text-white hover:bg-white/20">
             <X className="w-6 h-6" />
           </button>
           <img
             src={selectedImage}
-            alt="Full size"
+            alt={t('components.messages.MessageBubble.fullSize')}
             className="max-w-full max-h-full object-contain"
             onClick={(e) => e.stopPropagation()}
           />

@@ -7,6 +7,7 @@ import { getGroupBySlug, joinGroup, leaveGroup } from '@/services/group';
 import type { GroupWithDetails } from '@/services/group';
 import { DefaultGroupLayout, SidebarGroupLayout, LearnGroupLayout } from '@/components/groups';
 import type { TabValue } from '@/components/groups/GroupTabs';
+import { t } from '@/i18n';
 
 export default function GroupDetail() {
     const { slug } = useParams<{ slug: string }>();
@@ -27,13 +28,13 @@ export default function GroupDetail() {
             setError(null);
             const data = await getGroupBySlug(slug, user?.id);
             if (!data) {
-                setError('Classroom not found');
+                setError(t('pages.GroupDetail.classroomNotFound'));
             } else {
                 setGroup(data);
             }
         } catch (err) {
             console.error('Error fetching group:', err);
-            setError('Failed to load classroom');
+            setError(t('pages.GroupDetail.failedLoadClassroom'));
         } finally {
             setIsLoading(false);
         }
@@ -58,7 +59,7 @@ export default function GroupDetail() {
             } : null);
         } catch (err) {
             console.error('Error joining group:', err);
-            alert('Failed to join classroom');
+            alert(t('pages.GroupDetail.failedJoinClassroom'));
         } finally {
             setIsJoining(false);
         }
@@ -67,7 +68,7 @@ export default function GroupDetail() {
     const handleLeave = async () => {
         if (!user || !group) return;
 
-        if (!confirm('Are you sure you want to leave this classroom?')) return;
+        if (!confirm(t('pages.GroupDetail.sureWantLeaveClassroom'))) return;
 
         try {
             setIsLeaving(true);
@@ -81,7 +82,7 @@ export default function GroupDetail() {
             } : null);
         } catch (err) {
             console.error('Error leaving group:', err);
-            alert(err instanceof Error ? err.message : 'Failed to leave classroom');
+            alert(err instanceof Error ? err.message : t('pages.GroupDetail.failedLeaveClassroom'));
         } finally {
             setIsLeaving(false);
         }
@@ -100,16 +101,16 @@ export default function GroupDetail() {
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <div className="text-center py-12">
                     <h2 className="text-xl font-semibold text-surface-900 dark:text-surface-50 mb-2">
-                        {error || 'Classroom not found'}
+                        {error || t('pages.GroupDetail.classroomNotFound')}
                     </h2>
                     <p className="text-surface-500 dark:text-surface-400 mb-4">
-                        The classroom you're looking for doesn't exist or you don't have access.
+                        {t('pages.GroupDetail.classroomReLookingDoesnT')}
                     </p>
                     <button
                         onClick={() => navigate('/classrooms')}
                         className="px-4 py-2 text-primary-600 dark:text-primary-400 font-medium hover:bg-primary-50 dark:hover:bg-primary-900/20 rounded-lg transition-colors"
                     >
-                        Browse Classrooms
+                        {t('pages.GroupDetail.browseClassrooms')}
                     </button>
                 </div>
             </div>
@@ -129,13 +130,13 @@ export default function GroupDetail() {
                         <Crown className="w-10 h-10 text-white" />
                     </div>
                     <h1 className="text-2xl font-bold text-surface-900 dark:text-surface-100 mb-2">
-                        Premium Classroom
+                        {t('pages.GroupDetail.premiumClassroom')}
                     </h1>
                     <p className="text-surface-500 dark:text-surface-400 mb-2">
-                        <span className="font-semibold text-surface-700 dark:text-surface-300">{group.name}</span> is a premium-only classroom.
+                        <span className="font-semibold text-surface-700 dark:text-surface-300">{group.name}</span> {t('pages.GroupDetail.premiumOnlyClassroom')}
                     </p>
                     <p className="text-surface-500 dark:text-surface-400 mb-6">
-                        Upgrade to premium to access this classroom and all its content.
+                        {t('pages.GroupDetail.upgradePremiumAccessClassroomAll')}
                     </p>
 
                     {group.description && (
@@ -152,14 +153,14 @@ export default function GroupDetail() {
                             className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold rounded-lg transition-all"
                         >
                             <Crown className="w-5 h-5" />
-                            <span>Upgrade to Premium</span>
+                            <span>{t('pages.GroupDetail.upgradePremium')}</span>
                         </Link>
                         <button
                             onClick={() => navigate('/classrooms')}
                             className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-surface-100 dark:bg-surface-800 text-surface-700 dark:text-surface-300 font-medium rounded-lg hover:bg-surface-200 dark:hover:bg-surface-700 transition-colors"
                         >
                             <ArrowLeft className="w-5 h-5" />
-                            <span>Back to Classrooms</span>
+                            <span>{t('pages.GroupDetail.backClassrooms')}</span>
                         </button>
                     </div>
                 </div>
