@@ -102,7 +102,11 @@ Arquivos novos:
 
 Gancho no original: `server/src/index.ts` (import + `app.use('/api/webhooks', express.raw(...), pagamentosBrRouter)` logo após a rota Stripe, para ter o corpo cru da assinatura Eduzz).
 
-Banco (só acrescenta): tabelas `external_subscriptions` e `external_webhook_logs`; funções `has_active_external_subscription` e `sync_external_membership`; gatilhos que ligam a assinatura pendente quando o e-mail se cadastra **e confirma**, e que mantêm `premium` se o webhook Stripe tentar pôr `free` com assinatura externa ativa. `has_active_subscription` e `has_premium_access` ganham "OU assinatura externa ativa". Efeitos: admin não consegue pôr `free` quem tem externa ativa; cancelamento externo põe `free` mesmo quem era premium manual.
+Banco (só acrescenta): tabelas `external_subscriptions` e `external_webhook_logs`; funções `has_active_external_subscription` e `sync_external_membership`; gatilhos que ligam a assinatura pendente quando o e-mail se cadastra **e confirma**, e que mantêm `premium` se o webhook Stripe tentar pôr `free` com assinatura externa ativa. `has_active_subscription` e `has_premium_access` ganham "OU assinatura externa ativa". Efeitos: admin não consegue pôr `free` quem tem externa ativa. Coluna `profiles.premium_manual`: premium dado pelo admin não é tirado por nenhum webhook (Stripe ou externo). Cobrança paga atrasada não reativa assinatura cancelada/reembolsada/chargeback; período = vencimento + 1 mês.
+
+Antes de aplicar a migração (backfill marca como manual todo premium sem Stripe ativo/trialing, e isso fica para sempre): rodar `SELECT id FROM profiles p WHERE membership_type='premium' AND NOT EXISTS (SELECT 1 FROM stripe_subscriptions s WHERE s.user_id=p.id AND s.status IN ('active','trialing'))` e o Rafael conferir a lista (quem estiver com Stripe `past_due`/`canceled` sai do backfill à mão).
+
+Runbook Asaas: assinatura reativada com o mesmo id depois de `SUBSCRIPTION_INACTIVATED` tem o pagamento novo ignorado ("late charge"); o cliente paga e fica sem acesso. Raro; resolver dando premium manual no admin.
 
 Env novas (sem segredo + lista de produtos, a rota responde 503):
 - Cakto: `CAKTO_WEBHOOK_SECRET`, `CAKTO_PRODUCT_IDS` (id ou short_id, vírgula).

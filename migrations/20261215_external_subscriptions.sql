@@ -74,7 +74,7 @@ WHERE p.membership_type = 'premium' AND NOT p.premium_manual
   AND NOT EXISTS (SELECT 1 FROM stripe_subscriptions s WHERE s.user_id = p.id AND s.status IN ('active', 'trialing'));
 
 CREATE OR REPLACE FUNCTION public.mark_premium_manual()
-RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $
+RETURNS TRIGGER LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp AS $$
 BEGIN
     IF auth.uid() IS NULL THEN RETURN NEW; END IF;  -- server/webhooks: keep whatever is there
     IF TG_OP = 'INSERT' THEN
@@ -85,7 +85,7 @@ BEGIN
         NEW.premium_manual := OLD.premium_manual;  -- users cannot set the flag themselves
     END IF;
     RETURN NEW;
-END $;
+END $$;
 
 DROP TRIGGER IF EXISTS mark_premium_manual ON public.profiles;
 CREATE TRIGGER mark_premium_manual
