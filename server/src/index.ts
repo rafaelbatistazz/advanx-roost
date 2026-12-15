@@ -18,6 +18,7 @@ import { liveRoomRouter } from './routes/live-room.js';
 import { siteSettingsRouter } from './routes/site-settings.js';
 import { manageRouter } from './routes/manage/index.js';
 import { pagamentosBrRouter } from './routes/pagamentos-br/index.js';
+import { startExternalAccessExpiry } from './routes/pagamentos-br/expiry.js';
 import { initRedis, closeRedis, isRedisAvailable, isRedisConfigured } from './lib/redis.js';
 import {
   apiRateLimiter,
@@ -172,6 +173,7 @@ async function startServer() {
   await initRedis();
   console.log(`[Cache] Redis available: ${isRedisAvailable()}`);
   const stopDemoMaintenance = startDemoMaintenance(supabaseAdmin, process.env);
+  const stopExternalAccessExpiry = startExternalAccessExpiry(supabaseAdmin); // Advanx T197
 
   const server = app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
@@ -183,6 +185,7 @@ async function startServer() {
   async function gracefulShutdown(signal: string) {
     console.log(`${signal} received, shutting down gracefully...`);
     stopDemoMaintenance();
+    stopExternalAccessExpiry();
     server.close(async () => {
       console.log('HTTP server closed');
       await closeRedis();

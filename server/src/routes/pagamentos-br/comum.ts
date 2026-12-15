@@ -20,7 +20,12 @@ export type Decision =
       requireExisting?: boolean;
       /** true = event about one charge (not the subscription itself): a late one must not revive an ended subscription. */
       fromCharge?: boolean;
+      /** true = one-time purchase (order/charge, no subscription): the first period end is kept, never extended. */
+      oneTime?: boolean;
     };
+
+/** Months of access bought by a one-time payment (community: R$ 297 = 6 months). */
+export const ACCESS_MONTHS = 6;
 
 export interface ParsedEvent {
   eventId: string;
@@ -71,13 +76,24 @@ export function sha256Hex(value: string): string {
 /** periodEnd for a paid charge: due date + 1 month (all plans here are monthly). */
 // atalho: assumes a monthly cycle; read the cycle from the subscription if other plans appear.
 export function plusOneMonth(value: unknown): string | null {
+  return plusMonths(value, 1);
+}
+
+export function plusMonths(value: unknown, months: number): string | null {
   const iso = isoDate(value);
   if (!iso) return null;
   const d = new Date(iso);
   const day = d.getUTCDate();
-  d.setUTCMonth(d.getUTCMonth() + 1);
+  d.setUTCMonth(d.getUTCMonth() + months);
   if (d.getUTCDate() !== day) d.setUTCDate(0); // Jan 31 -> Feb 28/29, not Mar 3
   return d.toISOString();
+}
+
+/** Access end of a one-time purchase: first valid payment date + ACCESS_MONTHS, else now + ACCESS_MONTHS.
+ *  Never null: a null period end means access forever. */
+export function oneTimePeriodEnd(...dates: unknown[]): string {
+  const paid = dates.map(isoDate).find(Boolean) || new Date().toISOString();
+  return plusMonths(paid, ACCESS_MONTHS)!;
 }
 
 const ENDED = new Set(['cancelled', 'refunded', 'chargeback']);

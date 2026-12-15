@@ -1,7 +1,7 @@
 // Advanx T197 etapa 5: Eduzz webhook (docs: https://developers.eduzz.com/docs/webhook,
 // payloads in https://developers.eduzz.com/api/openapi -> webhooks "myeduzz.*").
 // Body: { id, event, sentDate, data }. Header x-signature = hmac('sha256', secret, raw body).
-import { csvSet, hmacSha256Hex, isoDate, normalizeEmail, obj, plusOneMonth, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
+import { csvSet, hmacSha256Hex, isoDate, normalizeEmail, obj, oneTimePeriodEnd, plusOneMonth, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
 
 export function eduzzConfigured(): boolean {
   return Boolean(process.env.EDUZZ_WEBHOOK_SECRET) && csvSet(process.env.EDUZZ_PRODUCT_IDS).size > 0;
@@ -70,10 +70,25 @@ export function parseEduzz(body: unknown, allowedProducts = csvSet(process.env.E
   };
   const status = invoiceStatus[eventType];
   if (!status) return decide({ action: 'ignore', reason: `event ${eventType} not handled` });
-  if (!externalId) return decide({ action: 'ignore', reason: 'invoice without contract (single sale)' });
   const items = Array.isArray(data.items) ? data.items.map(obj) : [];
   const productId = items.map((i) => str(i.productId)).find((id) => id && allowedProducts.has(id)) || null;
   if (!productId) return decide({ action: 'ignore', reason: 'product not in EDUZZ_PRODUCT_IDS' });
+  if (!externalId) {
+    // Single sale (no contract): the invoice grants ACCESS_MONTHS from paidAt. Prefixed so an
+    // invoice id never collides with a contract id (both numeric) in the same table.
+    const invoiceId = str(data.id);
+    if (!invoiceId) return decide({ action: 'ignore', reason: 'invoice without id' });
+    return decide({
+      action: 'upsert',
+      externalId: `invoice-${invoiceId}`,
+      status,
+      email: normalizeEmail(obj(data.buyer).email),
+      productId,
+      periodEnd: status === 'active' ? oneTimePeriodEnd(data.paidAt, data.createdAt) : null,
+      fromCharge: true,
+      oneTime: true,
+    });
+  }
   return decide({
     action: 'upsert',
     externalId,

@@ -1,7 +1,7 @@
 // Advanx T197 etapa 5: Cakto webhook (docs: https://cakto-dece4a15.mintlify.app/webhooks/visao-geral).
 // Body: { secret, event, data }. The secret configured on the Cakto webhook comes in the body.
 // Cakto treats any response as delivered (no retry): failures stay in external_webhook_logs.
-import { csvSet, normalizeEmail, isoDate, obj, safeEqual, sha256Hex, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
+import { csvSet, normalizeEmail, isoDate, obj, oneTimePeriodEnd, safeEqual, sha256Hex, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
 
 export function caktoConfigured(): boolean {
   return Boolean(process.env.CAKTO_WEBHOOK_SECRET) && csvSet(process.env.CAKTO_PRODUCT_IDS).size > 0;
@@ -49,7 +49,22 @@ export function parseCakto(body: unknown, allowedProducts = csvSet(process.env.C
 
   const subscription = obj(data.subscription);
   const externalId = str(subscription.id);
-  if (!externalId) return decide({ action: 'ignore', reason: 'not a subscription order' });
+  if (!externalId) {
+    // One-time purchase (product type "unique"): the order itself grants ACCESS_MONTHS from paidAt.
+    // Refund/chargeback of the same order (same data.id) end it.
+    const orderId = str(data.id);
+    if (!orderId || eventType.startsWith('subscription_')) return decide({ action: 'ignore', reason: 'order without id or subscription' });
+    return decide({
+      action: 'upsert',
+      externalId: orderId,
+      status,
+      email: normalizeEmail(obj(data.customer).email),
+      productId,
+      periodEnd: status === 'active' ? oneTimePeriodEnd(data.paidAt, data.createdAt) : null,
+      fromCharge: true,
+      oneTime: true,
+    });
+  }
 
   return decide({
     action: 'upsert',
