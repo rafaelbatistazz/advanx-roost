@@ -41,7 +41,8 @@ async function applyDecision(provider: Provider, d: Upsert, eventType: string, p
   if (email) row.email = email;
   if (d.customerId) row.external_customer_id = d.customerId;
   if (d.productId) row.product_id = d.productId;
-  const periodEnd = laterPeriodEnd(existing?.current_period_end, d.periodEnd);
+  // One-time purchase: the first paid event sets the end; resent/later events never extend it.
+  const periodEnd = d.oneTime && existing?.current_period_end ? null : laterPeriodEnd(existing?.current_period_end, d.periodEnd);
   if (periodEnd) row.current_period_end = periodEnd;
 
   const { data: saved, error: upsertError } = await supabaseAdmin

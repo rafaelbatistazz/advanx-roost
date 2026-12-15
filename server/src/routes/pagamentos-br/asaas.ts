@@ -2,7 +2,7 @@
 // payment-events, subscription-events). Body: { id, event, dateCreated, payment | subscription }.
 // Auth: header asaas-access-token = authToken set on the Asaas webhook. Delivery is at-least-once;
 // after 15 consecutive failures Asaas pauses this webhook's queue.
-import { csvSet, obj, plusOneMonth, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
+import { csvSet, obj, oneTimePeriodEnd, plusOneMonth, safeEqual, str, type Decision, type ExternalStatus, type ParsedEvent } from './comum.js';
 
 export function asaasConfigured(): boolean {
   return (process.env.ASAAS_WEBHOOK_TOKEN || '').length >= 32 && csvSet(process.env.ASAAS_PAYMENT_LINK_IDS).size > 0;
@@ -51,10 +51,27 @@ export function parseAsaas(body: unknown, allowedLinks = csvSet(process.env.ASAA
   const resource = obj(isSubscriptionEvent ? root.subscription : root.payment);
   // Asaas notifies per charge: a payment belongs to a subscription through payment.subscription.
   const externalId = isSubscriptionEvent ? str(resource.id) : str(resource.subscription);
-  if (!externalId) return decide({ action: 'ignore', reason: 'charge without subscription' });
-
   const link = str(resource.paymentLink);
   const productId = link && allowedLinks.has(link) ? link : null;
+  if (!externalId) {
+    // One-time charge from an allowed payment link (DETACHED): ACCESS_MONTHS from the payment date.
+    // Card installments share payment.installment, so one purchase = one row; refund/chargeback of it ends access.
+    const chargeId = !isSubscriptionEvent && productId ? str(resource.installment) || str(resource.id) : null;
+    if (!chargeId) return decide({ action: 'ignore', reason: 'charge without subscription' });
+    return decide({
+      action: 'upsert',
+      externalId: chargeId,
+      status,
+      email: null,
+      customerId: str(resource.customer),
+      productId,
+      periodEnd: status === 'active' ? oneTimePeriodEnd(resource.confirmedDate, resource.paymentDate, resource.clientPaymentDate, root.dateCreated) : null,
+      fromCharge: true,
+      oneTime: true,
+      requireExisting: false,
+    });
+  }
+
   return decide({
     action: 'upsert',
     externalId,

@@ -1,7 +1,7 @@
 // Run: cd server && npx tsx --test src/routes/pagamentos-br/pagamentos-br.test.ts
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { hmacSha256Hex, isStaleReactivation, laterPeriodEnd, plusOneMonth } from './comum.js';
+import { ACCESS_MONTHS, hmacSha256Hex, isStaleReactivation, laterPeriodEnd, oneTimePeriodEnd, plusOneMonth } from './comum.js';
 import { mapCaktoEvent, parseCakto, verifyCakto } from './cakto.js';
 import { mapEduzzContractStatus, parseEduzz, verifyEduzz } from './eduzz.js';
 import { asaasConfigured, mapAsaasEvent, parseAsaas, verifyAsaas } from './asaas.js';
@@ -42,8 +42,28 @@ test('Cakto: only subscriptions of allowed products', () => {
     productId: '6dRMZ6z', periodEnd: '2025-04-08T17:43:39.724Z', fromCharge: true,
   });
   assert.equal(parseCakto(body, new Set(['outro'])).decision.action, 'ignore');
-  const single = { ...body, data: { ...body.data, subscription: undefined } };
-  assert.equal(parseCakto(single, new Set(['6dRMZ6z'])).decision.action, 'ignore');
+  assert.equal(parseCakto({ ...body, data: { ...body.data, subscription: undefined } }, new Set(['6dRMZ6z'])).decision.action, 'upsert'); // one-time, below
+});
+
+test('Cakto: one-time purchase = order id, paidAt + ACCESS_MONTHS; refund of the order ends it', () => {
+  const order = (event: string) => ({
+    secret: SECRET, event,
+    data: {
+      id: 'order-9', paidAt: '2026-01-31T11:39:57.113068-03:00', customer: { email: 'B@x.com' },
+      product: { id: 'a1393494-f665-4dfb-a0e8-a230efa9dccd', type: 'unique' }, subscription: null,
+    },
+  });
+  const allowed = new Set(['a1393494-f665-4dfb-a0e8-a230efa9dccd']);
+  assert.deepEqual(parseCakto(order('purchase_approved'), allowed).decision, {
+    action: 'upsert', externalId: 'order-9', status: 'active', email: 'b@x.com',
+    productId: 'a1393494-f665-4dfb-a0e8-a230efa9dccd', periodEnd: '2026-07-31T14:39:57.113Z', fromCharge: true, oneTime: true,
+  });
+  const refund = parseCakto(order('refund'), allowed).decision;
+  assert.equal(refund.action === 'upsert' && `${refund.externalId}:${refund.status}:${refund.periodEnd}`, 'order-9:refunded:null');
+  const chargeback = parseCakto(order('chargeback'), allowed).decision;
+  assert.equal(chargeback.action === 'upsert' && chargeback.status, 'chargeback');
+  assert.equal(parseCakto(order('subscription_canceled'), allowed).decision.action, 'ignore');
+  assert.equal(parseCakto(order('purchase_approved'), new Set(['outro'])).decision.action, 'ignore');
 });
 
 test('Cakto: event without data.id gets a body hash, not a shared "sem-id" key', () => {
@@ -103,8 +123,22 @@ test('Eduzz: contract and invoice events', () => {
     action: 'upsert', externalId: '3456', status: 'active', email: 'x@y.com', productId: '1234',
     periodEnd: '2025-02-28T10:00:00.000Z', fromCharge: true,
   });
-  const single = parseEduzz({ id: 'evt-3', event: 'myeduzz.invoice_paid', data: { contract: null, items: [{ productId: '1234' }] } }, new Set(['1234']));
-  assert.equal(single.decision.action, 'ignore');
+  const noId = parseEduzz({ id: 'evt-3', event: 'myeduzz.invoice_paid', data: { contract: null, items: [{ productId: '1234' }] } }, new Set(['1234']));
+  assert.equal(noId.decision.action, 'ignore');
+});
+
+test('Eduzz: single sale (no contract) = invoice id, paidAt + ACCESS_MONTHS; refund ends it', () => {
+  const invoice = (event: string) => ({
+    id: `evt-${event}`, event,
+    data: { id: '777', contract: null, paidAt: '2026-08-31T10:00:00.000Z', buyer: { email: 'c@x.com' }, items: [{ productId: '1234' }] },
+  });
+  assert.deepEqual(parseEduzz(invoice('myeduzz.invoice_paid'), new Set(['1234'])).decision, {
+    action: 'upsert', externalId: 'invoice-777', status: 'active', email: 'c@x.com', productId: '1234',
+    periodEnd: '2027-02-28T10:00:00.000Z', fromCharge: true, oneTime: true,
+  });
+  const refund = parseEduzz(invoice('myeduzz.invoice_refunded'), new Set(['1234'])).decision;
+  assert.equal(refund.action === 'upsert' && `${refund.externalId}:${refund.status}`, 'invoice-777:refunded');
+  assert.equal(parseEduzz(invoice('myeduzz.invoice_paid'), new Set(['outro'])).decision.action, 'ignore');
 });
 
 test('Asaas: asaas-access-token header must match ASAAS_WEBHOOK_TOKEN', () => {
@@ -146,7 +180,34 @@ test('Asaas: charge -> subscription, filtered by payment link', () => {
   const other = parseAsaas(evt(null), new Set(['link-1']));
   assert.equal(other.decision.action === 'upsert' && other.decision.requireExisting, true);
   const oneOff = parseAsaas({ id: 'evt_2', event: 'PAYMENT_RECEIVED', payment: { id: 'pay_2' } }, new Set(['link-1']));
-  assert.equal(oneOff.decision.action, 'ignore');
+  assert.equal(oneOff.decision.action, 'ignore'); // one-off charge outside our payment link
+});
+
+test('Asaas: one-time charge from the DETACHED link = charge id, payment date + ACCESS_MONTHS; refund ends it', () => {
+  const links = new Set(['jh7rqfw2rtlrnm4c']);
+  const evt = (event: string, extra: Record<string, unknown> = {}) => ({
+    id: `evt_${event}`, event, dateCreated: '2026-03-02 10:00:00',
+    payment: { id: 'pay_9', customer: 'cus_9', subscription: null, paymentLink: 'jh7rqfw2rtlrnm4c', dueDate: '2026-03-05', confirmedDate: '2026-03-01', ...extra },
+  });
+  assert.deepEqual(parseAsaas(evt('PAYMENT_CONFIRMED'), links).decision, {
+    action: 'upsert', externalId: 'pay_9', status: 'active', email: null, customerId: 'cus_9', productId: 'jh7rqfw2rtlrnm4c',
+    periodEnd: '2026-09-01T00:00:00.000Z', fromCharge: true, oneTime: true, requireExisting: false,
+  });
+  const received = parseAsaas(evt('PAYMENT_RECEIVED', { paymentDate: '2026-04-02' }), links).decision;
+  assert.equal(received.action === 'upsert' && received.periodEnd, '2026-09-01T00:00:00.000Z'); // confirmedDate first: same end
+  const installment = parseAsaas(evt('PAYMENT_CONFIRMED', { installment: 'ins_1' }), links).decision;
+  assert.equal(installment.action === 'upsert' && installment.externalId, 'ins_1'); // 12x card = one purchase
+  const refund = parseAsaas(evt('PAYMENT_REFUNDED'), links).decision;
+  assert.equal(refund.action === 'upsert' && `${refund.externalId}:${refund.status}:${refund.periodEnd}`, 'pay_9:refunded:null');
+  const chargeback = parseAsaas(evt('PAYMENT_CHARGEBACK_REQUESTED'), links).decision;
+  assert.equal(chargeback.action === 'upsert' && chargeback.status, 'chargeback');
+});
+
+test('One-time period end is never null (null = access forever)', () => {
+  assert.equal(ACCESS_MONTHS, 6);
+  assert.equal(oneTimePeriodEnd(null, 'x', '2026-01-10T00:00:00Z'), '2026-07-10T00:00:00.000Z');
+  const fallback = new Date(oneTimePeriodEnd(null)).getTime() - Date.now();
+  assert.ok(fallback > 180 * 864e5 && fallback < 185 * 864e5);
 });
 
 test('Late paid charge never revives an ended subscription', () => {

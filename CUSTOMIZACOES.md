@@ -108,6 +108,10 @@ Antes de aplicar a migração (backfill marca como manual todo premium sem Strip
 
 Runbook Asaas: assinatura reativada com o mesmo id depois de `SUBSCRIPTION_INACTIVATED` tem o pagamento novo ignorado ("late charge"); o cliente paga e fica sem acesso. Raro; resolver dando premium manual no admin.
 
+Compra única (comunidade: R$ 297 = 6 meses, `ACCESS_MONTHS` em `comum.ts`): pedido Cakto sem `subscription`, cobrança Asaas sem assinatura vinda de link em `ASAAS_PAYMENT_LINK_IDS` (parcelas do cartão = uma linha, pelo `installment`) e fatura Eduzz sem contrato viram uma linha em `external_subscriptions` com `external_id` = pedido / cobrança / `invoice-<id>`, `current_period_end` = data do pagamento + 6 meses. Reembolso e chargeback do mesmo pedido tiram o acesso; evento repetido não estica o prazo.
+
+Fim do acesso: `migrations/20261216_external_access_expiry.sql` cria `expire_external_subscriptions()` (marca `expired` quem passou de `current_period_end` + 3 dias e volta o perfil para `free`, exceto Stripe ativo, outra externa ativa ou premium manual). O servidor chama a função na subida e a cada hora (`pagamentos-br/expiry.ts`, gancho em `server/src/index.ts`). Sem isso, `profiles.membership_type='premium'` ficava para sempre e `has_premium_access` seguia `true`.
+
 Env novas (sem segredo + lista de produtos, a rota responde 503):
 - Cakto: `CAKTO_WEBHOOK_SECRET`, `CAKTO_PRODUCT_IDS` (id ou short_id, vírgula).
 - Eduzz: `EDUZZ_WEBHOOK_SECRET`, `EDUZZ_PRODUCT_IDS` (id do produto ou do plano).
